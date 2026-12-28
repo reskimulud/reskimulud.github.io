@@ -4,16 +4,21 @@ import path from "node:path";
 const USERNAME = process.env.GITHUB_USERNAME || "reskimulud";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 
-const headers = {
+const baseHeaders = {
   Accept: "application/vnd.github+json",
   "User-Agent": "reskimulud-gado-gado-hub",
+};
+
+const authHeaders = {
+  ...baseHeaders,
   ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
 };
 
-async function fetchJson(url) {
-  const res = await fetch(url, { headers });
+async function fetchJson(url, useAuth = true) {
+  const res = await fetch(url, { headers: useAuth ? authHeaders : baseHeaders });
   if (!res.ok) {
-    throw new Error(`GitHub API ${res.status} for ${url}`);
+    const body = await res.text();
+    throw new Error(`GitHub API ${res.status} for ${url}: ${body}`);
   }
   return res.json();
 }
@@ -37,7 +42,10 @@ async function main() {
   const [profile, repos, gists] = await Promise.all([
     fetchJson(`https://api.github.com/users/${USERNAME}`),
     fetchAllRepos(),
-    fetchJson(`https://api.github.com/users/${USERNAME}/gists?per_page=6`),
+    fetchJson(`https://api.github.com/users/${USERNAME}/gists?per_page=6`, false).catch((err) => {
+      console.warn("Skip gists:", err.message);
+      return [];
+    }),
   ]);
 
   const ownRepos = repos.filter((r) => !r.fork);
@@ -50,9 +58,10 @@ async function main() {
     .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
     .map((r) => ({
       name: r.name,
-      url: r.homepage && r.homepage.startsWith("http")
-        ? r.homepage
-        : `https://${USERNAME}.github.io/${r.name}/`,
+      url:
+        r.homepage && r.homepage.startsWith("http")
+          ? r.homepage
+          : `https://${USERNAME}.github.io/${r.name}/`,
       repoUrl: r.html_url,
       description: r.description || "Tanpa deskripsi.",
       language: r.language || "Web",
