@@ -1076,6 +1076,12 @@ h1 {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
 }
 
+.giscus,
+.giscus-frame {
+  width: 100%;
+  border: none;
+}
+
 /* Tablet & Mobile Responsive */
 @media (max-width: 960px) {
   .mobile-topbar {
