@@ -771,9 +771,9 @@
   position: fixed;
   left: 0;
   bottom: 6px;
-  z-index: 34;
-  width: 42px;
-  height: 28px;
+  z-index: 100;
+  width: 60px;
+  height: 40px;
   padding: 0;
   border: none;
   background: none;
@@ -793,8 +793,8 @@
 
 .cat-sprite {
   display: block;
-  width: 42px;
-  height: 28px;
+  width: 60px;
+  height: 40px;
 }
 
 .cat-sprite svg {
@@ -802,6 +802,17 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+}
+
+.cat-pose {
+  display: none;
+}
+
+.site-cat[data-pose="walk"] .cat-pose-walk,
+.site-cat[data-pose="sit"] .cat-pose-sit,
+.site-cat[data-pose="sleep"] .cat-pose-sleep,
+.site-cat[data-pose="jump"] .cat-pose-jump {
+  display: inline;
 }
 
 .cat-tail {
@@ -821,6 +832,11 @@
   animation: cat-blink 5.5s infinite;
 }
 
+.cat-sleep-eye {
+  stroke: #0b0d12;
+  fill: none;
+}
+
 .cat-nose {
   fill: var(--accent-2);
 }
@@ -829,24 +845,37 @@
   transform-box: fill-box;
 }
 
-.site-cat.walking .cat-sprite svg {
+.site-cat[data-pose="walk"] .cat-sprite svg {
   animation: cat-bob 0.36s steps(2) infinite;
 }
 
-.site-cat.walking .cat-tail {
+.site-cat[data-pose="walk"] .cat-tail {
   animation-duration: 0.7s;
 }
 
-.site-cat.walking .cat-leg-a {
+.site-cat[data-pose="walk"] .cat-leg-a {
   animation: cat-step 0.36s steps(2) infinite;
 }
 
-.site-cat.walking .cat-leg-b {
+.site-cat[data-pose="walk"] .cat-leg-b {
   animation: cat-step 0.36s steps(2) infinite reverse;
 }
 
-.site-cat.sleeping .cat-tail {
+.site-cat[data-pose="sit"] .cat-tail {
+  animation-duration: 2.8s;
+}
+
+.site-cat[data-pose="sleep"] .cat-sprite svg {
+  transform-origin: 50% 100%;
+  animation: cat-breathe 3.4s ease-in-out infinite;
+}
+
+.site-cat[data-pose="sleep"] .cat-tail {
   animation: none;
+}
+
+.site-cat[data-pose="jump"] .cat-sprite svg {
+  animation: cat-jump 0.46s cubic-bezier(0.3, 0.7, 0.4, 1);
 }
 
 @keyframes cat-tail {
@@ -887,18 +916,40 @@
   }
 }
 
+@keyframes cat-breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.045);
+  }
+}
+
+@keyframes cat-jump {
+  0% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-18px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
 .cat-bubble {
   position: absolute;
   left: 50%;
   bottom: calc(100% + 4px);
   transform: translateX(-50%);
-  padding: 3px 7px;
+  padding: 4px 8px;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--sidebar-bg);
   color: var(--text);
   font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.4;
   white-space: nowrap;
   pointer-events: none;
@@ -918,7 +969,7 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1;
   color: var(--accent-2);
   pointer-events: none;

@@ -1,7 +1,7 @@
 import { byId } from "./utils.js";
 
 const CAT_STORAGE_KEY = "gado-cat";
-export const CAT_WIDTH = 44;
+export const CAT_WIDTH = 64;
 const MIN_SPEED = 45;
 const MAX_SPEED = 70;
 const CAT_LINES = ["meow", "mrrp", "purr…", "feed me commits", "npm i treats", "pet me again"];
@@ -29,6 +29,14 @@ export function pickTargetX(currentX, viewportWidth, rng = Math.random) {
   return target;
 }
 
+export function pickRestState(rng = Math.random) {
+  const roll = rng();
+  if (roll < 0.45) return "sleep";
+  if (roll < 0.8) return "sit";
+  if (roll < 0.92) return "jump";
+  return "walk";
+}
+
 export function setupCat() {
   const btn = byId("site-cat");
   const sprite = byId("cat-sprite");
@@ -47,9 +55,11 @@ export function setupCat() {
   let targetX = x;
   let dir = 1;
   let speed = MIN_SPEED;
+  let pose = "sit";
   let rafId = null;
   let timerId = null;
   let petTimer = null;
+  let jumpTimer = null;
   let lastTs = 0;
 
   const render = () => {
@@ -61,6 +71,11 @@ export function setupCat() {
     sprite.style.transform = `scaleX(${dir})`;
   };
 
+  const setPose = (next) => {
+    pose = next;
+    btn.dataset.pose = next;
+  };
+
   const showBubble = (text) => {
     bubble.textContent = text;
     bubble.classList.remove("hidden");
@@ -68,15 +83,19 @@ export function setupCat() {
 
   const hideBubble = () => bubble.classList.add("hidden");
 
-  const stopMotion = () => {
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = null;
+  const clearTimers = () => {
     clearTimeout(timerId);
     timerId = null;
     clearTimeout(petTimer);
     petTimer = null;
-    btn.classList.remove("walking", "sleeping");
-    btn.classList.add("idle");
+    clearTimeout(jumpTimer);
+    jumpTimer = null;
+  };
+
+  const stopMotion = () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    clearTimers();
   };
 
   const walk = (ts) => {
@@ -99,37 +118,66 @@ export function setupCat() {
 
   const startWalk = () => {
     if (!enabled || document.hidden) return;
-    clearTimeout(timerId);
-    timerId = null;
-    clearTimeout(petTimer);
-    petTimer = null;
-    btn.classList.remove("idle", "sleeping");
+    stopMotion();
+    hideBubble();
     x = clampCatX(x, window.innerWidth);
     render();
-    if (reducedMotion) return;
+    if (reducedMotion) {
+      setPose("sit");
+      return;
+    }
     targetX = pickTargetX(x, window.innerWidth);
     setDir(targetX >= x ? 1 : -1);
     speed = MIN_SPEED + Math.random() * (MAX_SPEED - MIN_SPEED);
-    btn.classList.add("walking");
+    setPose("walk");
     lastTs = 0;
-    if (!rafId) rafId = requestAnimationFrame(walk);
+    rafId = requestAnimationFrame(walk);
+  };
+
+  const startSit = (duration, onDone) => {
+    setPose("sit");
+    timerId = setTimeout(() => {
+      timerId = null;
+      onDone();
+    }, duration);
+  };
+
+  const startJump = (onDone) => {
+    setPose("jump");
+    jumpTimer = setTimeout(() => {
+      jumpTimer = null;
+      onDone();
+    }, 480);
+  };
+
+  const afterRest = () => {
+    if (!enabled || document.hidden || reducedMotion) return;
+    if (Math.random() < 0.2) startJump(startWalk);
+    else startWalk();
+  };
+
+  const startSleep = () => {
+    setPose("sleep");
+    showBubble("💤");
+    const duration = 6000 + Math.random() * 10000;
+    timerId = setTimeout(() => {
+      timerId = null;
+      hideBubble();
+      if (!enabled || document.hidden || reducedMotion) {
+        setPose("sit");
+        return;
+      }
+      startSit(800 + Math.random() * 900, afterRest);
+    }, duration);
   };
 
   const rest = () => {
-    btn.classList.remove("walking");
-    btn.classList.add("idle");
     if (!enabled || reducedMotion) return;
-    if (Math.random() < 0.22) {
-      btn.classList.add("sleeping");
-      showBubble("💤");
-      timerId = setTimeout(() => {
-        hideBubble();
-        btn.classList.remove("sleeping");
-        startWalk();
-      }, 5000 + Math.random() * 5000);
-    } else {
-      timerId = setTimeout(startWalk, 2000 + Math.random() * 4000);
-    }
+    const next = pickRestState();
+    if (next === "sleep") startSleep();
+    else if (next === "sit") startSit(2000 + Math.random() * 3000, afterRest);
+    else if (next === "jump") startJump(afterRest);
+    else startWalk();
   };
 
   const spawnHearts = () => {
@@ -138,7 +186,7 @@ export function setupCat() {
       heart.className = "cat-heart";
       heart.textContent = "♥";
       heart.setAttribute("aria-hidden", "true");
-      heart.style.setProperty("--hx", `${(Math.random() - 0.5) * 26}px`);
+      heart.style.setProperty("--hx", `${(Math.random() - 0.5) * 30}px`);
       heart.style.animationDelay = `${i * 70}ms`;
       heartsEl.appendChild(heart);
       setTimeout(() => heart.remove(), 1200 + i * 70);
@@ -147,18 +195,32 @@ export function setupCat() {
 
   const pet = () => {
     if (!enabled) return;
+    const wasSleeping = pose === "sleep";
     stopMotion();
+    setPose("sit");
     spawnHearts();
-    showBubble(CAT_LINES[Math.floor(Math.random() * CAT_LINES.length)]);
+    showBubble(wasSleeping ? "mrrp?" : CAT_LINES[Math.floor(Math.random() * CAT_LINES.length)]);
     if (reducedMotion) {
-      clearTimeout(petTimer);
       petTimer = setTimeout(hideBubble, 1600);
       return;
     }
     petTimer = setTimeout(() => {
+      petTimer = null;
       hideBubble();
-      startWalk();
+      if (!enabled || document.hidden) return;
+      if (wasSleeping) startSit(700, afterRest);
+      else startWalk();
     }, 1600);
+  };
+
+  const jumpNow = () => {
+    if (!enabled || reducedMotion) return;
+    stopMotion();
+    hideBubble();
+    startJump(() => {
+      if (!enabled || document.hidden) return;
+      startSit(700 + Math.random() * 600, afterRest);
+    });
   };
 
   const applyEnabled = (state, persist = true) => {
@@ -173,6 +235,7 @@ export function setupCat() {
     if (!enabled) {
       stopMotion();
       hideBubble();
+      setPose("sit");
       btn.classList.add("hidden");
       return false;
     }
@@ -183,19 +246,14 @@ export function setupCat() {
   };
 
   btn.addEventListener("click", pet);
+  btn.addEventListener("dblclick", jumpNow);
 
   document.addEventListener("visibilitychange", () => {
     if (!enabled) return;
     if (document.hidden) {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = null;
-      clearTimeout(timerId);
-      timerId = null;
-      clearTimeout(petTimer);
-      petTimer = null;
+      stopMotion();
       hideBubble();
-      btn.classList.remove("walking", "sleeping");
-      btn.classList.add("idle");
+      setPose("sit");
     } else {
       startWalk();
     }
@@ -212,6 +270,7 @@ export function setupCat() {
   });
 
   setDir(1);
+  setPose("sit");
   applyEnabled(enabled, false);
 
   return {

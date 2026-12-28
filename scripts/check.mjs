@@ -11,7 +11,7 @@ import {
   formatWib,
   generateUuid,
 } from "../js/devtools.js";
-import { clampCatX, pickDirection, pickTargetX, CAT_WIDTH } from "../js/cat.js";
+import { clampCatX, pickDirection, pickTargetX, pickRestState, CAT_WIDTH } from "../js/cat.js";
 
 // --- Typing prompts ---
 assert.ok(TYPING_PROMPTS.length >= 10, "expected at least 10 prompts");
@@ -111,5 +111,9 @@ const catTarget = pickTargetX(200, 400, () => 0.5);
 assert.ok(catTarget >= 4 && catTarget <= 400 - CAT_WIDTH - 4);
 assert.notEqual(catTarget, 200);
 assert.ok(pickTargetX(4, 400, () => 0.3) > 4);
+assert.equal(pickRestState(() => 0.1), "sleep");
+assert.equal(pickRestState(() => 0.5), "sit");
+assert.equal(pickRestState(() => 0.85), "jump");
+assert.equal(pickRestState(() => 0.95), "walk");
 
 console.log("all checks passed");

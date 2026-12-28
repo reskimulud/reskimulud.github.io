@@ -600,29 +600,99 @@
     </button>
 
     <!-- Wandering Cat -->
-    <button type="button" id="site-cat" class="site-cat hidden" aria-label="Pet the cat" title="Click to pet">
+    <button
+      type="button"
+      id="site-cat"
+      class="site-cat hidden"
+      data-pose="sit"
+      aria-label="Pet the cat (double-click to make it jump)"
+      title="Click to pet · double-click to jump"
+    >
       <span id="cat-bubble" class="cat-bubble hidden" aria-hidden="true"></span>
       <span id="cat-hearts" class="cat-hearts" aria-hidden="true"></span>
       <span id="cat-sprite" class="cat-sprite" aria-hidden="true">
-        <svg viewBox="0 0 48 32" width="42" height="28" fill="none">
-          <path
-            class="cat-tail"
-            d="M12 20c-5 0-8-3-6.5-7 .5-1.6 1.5-3 2.8-4"
-            stroke="currentColor"
-            stroke-width="2.4"
-            stroke-linecap="round"
-          />
-          <rect class="cat-leg cat-leg-a" x="13" y="22" width="3.2" height="5.5" rx="1.6" fill="currentColor" />
-          <rect class="cat-leg cat-leg-b" x="20" y="22" width="3.2" height="5.5" rx="1.6" fill="currentColor" />
-          <rect class="cat-leg cat-leg-a" x="27" y="22" width="3.2" height="5.5" rx="1.6" fill="currentColor" />
-          <rect class="cat-leg cat-leg-b" x="32" y="22" width="3.2" height="5" rx="1.6" fill="currentColor" />
-          <rect x="11" y="14" width="23" height="11" rx="5.5" fill="currentColor" />
-          <path d="M32 9l1.5-6 4 4.5z" fill="currentColor" />
-          <path d="M38 7.5l4-5.5 2.5 6z" fill="currentColor" />
-          <circle cx="36.5" cy="13" r="6.5" fill="currentColor" />
-          <path class="cat-collar" d="M32.5 17.2c2.2 1.6 5.2 1.6 7.2 0" stroke-width="2" stroke-linecap="round" />
-          <circle class="cat-eye" cx="39" cy="12.3" r="1.1" />
-          <circle class="cat-nose" cx="42.3" cy="14.2" r="0.9" />
+        <svg viewBox="0 0 48 32" width="60" height="40" fill="none">
+          <!-- Walk -->
+          <g class="cat-pose cat-pose-walk">
+            <path
+              class="cat-tail"
+              d="M12 20c-5 0-8-3-6.5-7 .5-1.6 1.5-3 2.8-4"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <rect class="cat-leg cat-leg-a" x="13" y="22" width="3.2" height="5.5" rx="1.6" fill="currentColor" />
+            <rect class="cat-leg cat-leg-b" x="20" y="22" width="3.2" height="5.5" rx="1.6" fill="currentColor" />
+            <rect class="cat-leg cat-leg-a" x="27" y="22" width="3.2" height="5.5" rx="1.6" fill="currentColor" />
+            <rect class="cat-leg cat-leg-b" x="32" y="22" width="3.2" height="5" rx="1.6" fill="currentColor" />
+            <rect x="11" y="14" width="23" height="11" rx="5.5" fill="currentColor" />
+            <path d="M32 9l1.5-6 4 4.5z" fill="currentColor" />
+            <path d="M38 7.5l4-5.5 2.5 6z" fill="currentColor" />
+            <circle cx="36.5" cy="13" r="6.5" fill="currentColor" />
+            <path class="cat-collar" d="M32.5 17.2c2.2 1.6 5.2 1.6 7.2 0" stroke-width="2" stroke-linecap="round" />
+            <circle class="cat-eye" cx="39" cy="12.3" r="1.1" />
+            <circle class="cat-nose" cx="42.3" cy="14.2" r="0.9" />
+          </g>
+
+          <!-- Sit -->
+          <g class="cat-pose cat-pose-sit">
+            <path
+              class="cat-tail"
+              d="M15 26c-5 .5-8 1.5-8 3 0 1.2 2.5 1.4 5 .7"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <rect x="13" y="12" width="18" height="17" rx="8" fill="currentColor" />
+            <rect x="25" y="14" width="8.5" height="15" rx="4" fill="currentColor" />
+            <path d="M29.3 26v2.4" stroke="#0b0d12" stroke-width="1" stroke-linecap="round" opacity="0.55" />
+            <path d="M28.5 7l1.2-6 4 4z" fill="currentColor" />
+            <path d="M34.5 5l4-5 2.5 5.5z" fill="currentColor" />
+            <circle cx="33" cy="10.5" r="6.5" fill="currentColor" />
+            <path class="cat-collar" d="M29.3 14.8c2.2 1.5 4.8 1.5 6.8 0" stroke-width="2" stroke-linecap="round" />
+            <circle class="cat-eye" cx="36" cy="10" r="1.1" />
+            <circle class="cat-nose" cx="39" cy="11.8" r="0.9" />
+          </g>
+
+          <!-- Sleep -->
+          <g class="cat-pose cat-pose-sleep">
+            <rect x="7" y="17" width="30" height="11.5" rx="5.75" fill="currentColor" />
+            <path
+              class="cat-tail"
+              d="M10 19c-4 0-6.5 2-6 4.5.4 2.2 3 3.4 6 3.2"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path d="M29.5 19l.8-5.2 3.6 3.2z" fill="currentColor" />
+            <path d="M35 17.2l3.4-4.5 2 5.2z" fill="currentColor" />
+            <circle cx="34.5" cy="22.5" r="6.2" fill="currentColor" />
+            <path class="cat-collar" d="M29 24.6c2 1.5 4.8 1.5 6.8 0" stroke-width="2" stroke-linecap="round" />
+            <path class="cat-sleep-eye" d="M36 22.3c.8.9 1.9.9 2.7 0" stroke-width="1.2" stroke-linecap="round" />
+            <circle class="cat-nose" cx="39.7" cy="24.3" r="0.85" />
+          </g>
+
+          <!-- Jump -->
+          <g class="cat-pose cat-pose-jump">
+            <path
+              class="cat-tail"
+              d="M12 18c-5 0-8-2-8-5.5 0-1.8.8-3.4 2-4.5"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path d="M14 21l-4 4.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M18 22l-2.5 5" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M30 21l4 4" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M33 20l4.5 3" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <rect x="11" y="12" width="23" height="10" rx="5" fill="currentColor" />
+            <path d="M32 7.5l1.5-6 4 4.5z" fill="currentColor" />
+            <path d="M38 6l4-5.5 2.5 6z" fill="currentColor" />
+            <circle cx="36.5" cy="11.5" r="6.5" fill="currentColor" />
+            <path class="cat-collar" d="M32.5 15.7c2.2 1.6 5.2 1.6 7.2 0" stroke-width="2" stroke-linecap="round" />
+            <circle class="cat-eye" cx="39" cy="10.8" r="1.1" />
+            <circle class="cat-nose" cx="42.3" cy="12.7" r="0.9" />
+          </g>
         </svg>
       </span>
     </button>
