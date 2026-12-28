@@ -10,7 +10,7 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com https://github-readme-stats.vercel.app https://streak-stats.demolab.com https://ghchart.rshah.org https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev; connect-src 'self'; base-uri 'self'; form-action 'none';"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com https://github-stats-extended.vercel.app https://streak-stats.demolab.com https://ghchart.rshah.org https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev; connect-src 'self'; base-uri 'self'; form-action 'none';"
     />
     <meta name="referrer" content="no-referrer" />
     <link
@@ -85,27 +85,7 @@
         </section>
       </header>
 
-      <!-- GitHub Pages Auto-Directory -->
-      <section class="card section-card">
-        <div class="section-head">
-          <div>
-            <h2 class="card-label">AUTO-DIRECTORY</h2>
-            <h3 class="section-title">All GitHub Pages</h3>
-          </div>
-          <input
-            type="search"
-            id="pages-search"
-            class="search-input"
-            placeholder="Filter by repo or language…"
-            aria-label="Filter GitHub Pages"
-          />
-        </div>
-        <div id="pages-list" class="pages-grid">
-          <p class="empty">Loading GitHub Pages…</p>
-        </div>
-      </section>
-
-      <!-- Open-Source GitHub Graphs & Widgets -->
+      <!-- Open-Source GitHub Graphs & Widgets (Above Auto-Directory) -->
       <section class="card section-card">
         <div class="section-head">
           <div>
@@ -117,15 +97,43 @@
         <div class="charts-row">
           <div class="chart-box">
             <img
-              src="https://github-readme-stats.vercel.app/api?username=reskimulud&show_icons=true&hide_border=true&bg_color=0f131b&title_color=38bdf8&icon_color=a78bfa&text_color=d1d5db"
+              src="https://github-stats-extended.vercel.app/api?username=reskimulud&show_icons=true&hide_border=true&bg_color=0f131b&title_color=38bdf8&icon_color=a78bfa&text_color=d1d5db"
               alt="GitHub Stats Card for reskimulud"
               loading="lazy"
             />
           </div>
           <div class="chart-box">
             <img
+              src="https://github-stats-extended.vercel.app/api/top-langs/?username=reskimulud&layout=compact&langs_count=8&hide_border=true&bg_color=0f131b&title_color=38bdf8&text_color=d1d5db"
+              alt="Top Languages Card for reskimulud"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="chart-box chart-wide">
+          <p class="chart-caption">Contribution Snake (Generated locally by GitHub Actions)</p>
+          <img
+            id="snake-img"
+            src="./data/snake.svg"
+            alt="GitHub Contribution Snake animation"
+            class="snake-img"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="charts-row chart-wide">
+          <div class="chart-box">
+            <img
               src="https://streak-stats.demolab.com?user=reskimulud&hide_border=true&background=0f131b&ring=38bdf8&fire=a78bfa&currStreakLabel=38bdf8&sideNums=f3f4f6&currStreakNum=f3f4f6&sideLabels=9ca3af&dates=9ca3af"
               alt="GitHub Streak Stats for reskimulud"
+              loading="lazy"
+            />
+          </div>
+          <div class="chart-box">
+            <img
+              src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=reskimulud&bg_color=0f131b&color=d1d5db&line=38bdf8&point=a78bfa&area=true&hide_border=true&custom_title=31-Day%20Activity%20Graph"
+              alt="GitHub 31-Day Activity Graph for reskimulud"
               loading="lazy"
             />
           </div>
@@ -140,13 +148,64 @@
             loading="lazy"
           />
         </div>
+      </section>
 
-        <div class="chart-box chart-wide">
-          <img
-            src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=reskimulud&bg_color=0f131b&color=d1d5db&line=38bdf8&point=a78bfa&area=true&hide_border=true&custom_title=31-Day%20Activity%20Graph"
-            alt="GitHub 31-Day Activity Graph for reskimulud"
-            loading="lazy"
+      <!-- Fun Corner: Now Card + Copyable Terminal -->
+      <section class="bento-grid two-col">
+        <div class="card">
+          <h2 class="card-label">NOW / CURRENTLY INTO</h2>
+          <h3 class="section-title">What's Cooking</h3>
+          <ul class="now-list">
+            <li><span>⚡</span> Tinkering with AI agents, MCP, and interactive web toys</li>
+            <li><span>🤖</span> Shipping native Android/Kotlin &amp; full-stack TypeScript stuff</li>
+            <li><span>☕</span> Status: it works on my machine. Nobody touch anything.</li>
+          </ul>
+        </div>
+
+        <div class="card terminal-card">
+          <div class="terminal-head">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-title">quick-copy.sh</span>
+            <button type="button" id="copy-cmd-btn" class="copy-btn">Copy</button>
+          </div>
+          <pre class="terminal-body"><code id="terminal-cmd">curl -sL https://reskimulud.github.io/data/github.json | jq '.profile'</code></pre>
+          <p class="terminal-note">Peek at this hub's raw JSON snapshot straight from your terminal.</p>
+        </div>
+      </section>
+
+      <!-- Topic Cloud -->
+      <section class="card section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="card-label">EXPLORE BY TOPIC</h2>
+            <h3 class="section-title">Topic Cloud</h3>
+          </div>
+          <button type="button" id="clear-topic-btn" class="chip-btn hidden">Clear filter</button>
+        </div>
+        <div id="topics-list" class="topic-cloud">
+          <p class="empty">Loading topics…</p>
+        </div>
+      </section>
+
+      <!-- GitHub Pages Auto-Directory -->
+      <section class="card section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="card-label">AUTO-DIRECTORY</h2>
+            <h3 class="section-title">All GitHub Pages</h3>
+          </div>
+          <input
+            type="search"
+            id="pages-search"
+            class="search-input"
+            placeholder="Filter by repo, topic, or language…"
+            aria-label="Filter GitHub Pages"
           />
+        </div>
+        <div id="pages-list" class="pages-grid">
+          <p class="empty">Loading GitHub Pages…</p>
         </div>
       </section>
 

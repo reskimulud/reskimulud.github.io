@@ -25,12 +25,19 @@ jobs:
           GITHUB_USERNAME: reskimulud
         run: node scripts/sync.mjs
 
+      - name: Generate contribution snake SVG
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: reskimulud
+          outputs: |
+            data/snake.svg?palette=github-dark&color_snake=38bdf8
+
       - name: Commit updated data
         run: |
-          if [ -n "$(git status --porcelain data/github.json)" ]; then
+          if [ -n "$(git status --porcelain data/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/github.json
-            git commit -m "chore: sync github data"
+            git add data/github.json data/snake.svg
+            git commit -m "chore: sync github data and snake"
             git push
           fi

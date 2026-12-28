@@ -33,6 +33,21 @@ function formatDate(iso) {
 
 let allPages = [];
 let allSites = [];
+let activeTopic = "";
+
+function matchesFilter(item, query) {
+  const topics = Array.isArray(item.topics) ? item.topics : [];
+  if (activeTopic && !topics.map((t) => String(t).toLowerCase()).includes(activeTopic)) {
+    return false;
+  }
+  if (!query) return true;
+  return (
+    String(item.name || "").toLowerCase().includes(query) ||
+    String(item.description || "").toLowerCase().includes(query) ||
+    String(item.language || "").toLowerCase().includes(query) ||
+    topics.some((t) => String(t).toLowerCase().includes(query))
+  );
+}
 
 function renderTiles(containerId, items, emptyMessage) {
   const container = byId(containerId);
@@ -62,6 +77,49 @@ function renderTiles(containerId, items, emptyMessage) {
       </a>`;
     })
     .join("");
+}
+
+function applyDirectoryFilters() {
+  const pagesQuery = byId("pages-search").value.trim().toLowerCase();
+  const sitesQuery = byId("sites-search").value.trim().toLowerCase();
+
+  renderTiles(
+    "pages-list",
+    allPages.filter((p) => matchesFilter(p, pagesQuery)),
+    "No matching GitHub Pages found."
+  );
+  renderTiles(
+    "sites-list",
+    allSites.filter((s) => matchesFilter(s, sitesQuery)),
+    "No matching live URLs found."
+  );
+}
+
+function renderTopics(items) {
+  const container = byId("topics-list");
+  if (!items.length) {
+    container.innerHTML = `<p class="empty">No public topics found yet.</p>`;
+    return;
+  }
+
+  container.innerHTML = items
+    .map(
+      (t) =>
+        `<button type="button" class="topic-pill${
+          activeTopic === t.name ? " active" : ""
+        }" data-topic="${escapeHtml(t.name)}">#${escapeHtml(t.name)} (${Number(t.count) || 0})</button>`
+    )
+    .join("");
+
+  container.querySelectorAll(".topic-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = btn.dataset.topic || "";
+      activeTopic = activeTopic === selected ? "" : selected;
+      byId("clear-topic-btn").classList.toggle("hidden", !activeTopic);
+      renderTopics(items);
+      applyDirectoryFilters();
+    });
+  });
 }
 
 function renderLanguages(items) {
@@ -128,6 +186,8 @@ function renderGists(items) {
 }
 
 async function init() {
+  let topics = [];
+
   try {
     const res = await fetch("./data/github.json", { cache: "no-store" });
     if (!res.ok) throw new Error("data/github.json is not available yet");
@@ -153,10 +213,11 @@ async function init() {
 
     allPages = Array.isArray(data.pages) ? data.pages : [];
     allSites = Array.isArray(data.sites) ? data.sites : [];
+    topics = Array.isArray(data.topics) ? data.topics : [];
 
     byId("stat-pages").textContent = allPages.length;
-    renderTiles("pages-list", allPages, "No matching GitHub Pages found.");
-    renderTiles("sites-list", allSites, "No other repositories with live URLs found.");
+    renderTopics(topics);
+    applyDirectoryFilters();
     renderLanguages(Array.isArray(data.languages) ? data.languages : []);
     renderRecent(Array.isArray(data.recent) ? data.recent : []);
     renderGists(Array.isArray(data.gists) ? data.gists : []);
@@ -173,26 +234,14 @@ async function init() {
       `<p class="empty"><code>data/github.json</code> is missing. Run the <strong>Sync GitHub Data</strong> workflow in the Actions tab first.</p>`;
   }
 
-  byId("pages-search").addEventListener("input", (e) => {
-    const q = e.target.value.trim().toLowerCase();
-    const filtered = allPages.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
-        p.language.toLowerCase().includes(q)
-    );
-    renderTiles("pages-list", filtered, "No matching GitHub Pages found.");
-  });
+  byId("pages-search").addEventListener("input", applyDirectoryFilters);
+  byId("sites-search").addEventListener("input", applyDirectoryFilters);
 
-  byId("sites-search").addEventListener("input", (e) => {
-    const q = e.target.value.trim().toLowerCase();
-    const filtered = allSites.filter(
-      (s) =>
-        s.name.toLowerCase().includes(q) ||
-        s.description.toLowerCase().includes(q) ||
-        s.language.toLowerCase().includes(q)
-    );
-    renderTiles("sites-list", filtered, "No matching live URLs found.");
+  byId("clear-topic-btn").addEventListener("click", () => {
+    activeTopic = "";
+    byId("clear-topic-btn").classList.add("hidden");
+    renderTopics(topics);
+    applyDirectoryFilters();
   });
 
   byId("surprise-btn").addEventListener("click", () => {
@@ -200,6 +249,23 @@ async function init() {
     if (!pool.length) return;
     const pick = pool[Math.floor(Math.random() * pool.length)];
     window.open(safeUrl(pick.url), "_blank", "noopener,noreferrer");
+  });
+
+  byId("copy-cmd-btn").addEventListener("click", async () => {
+    const btn = byId("copy-cmd-btn");
+    const text = byId("terminal-cmd").textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "Copied!";
+      setTimeout(() => {
+        btn.textContent = "Copy";
+      }, 1600);
+    } catch {
+      btn.textContent = "Failed";
+      setTimeout(() => {
+        btn.textContent = "Copy";
+      }, 1600);
+    }
   });
 }
 

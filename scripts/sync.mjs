@@ -107,6 +107,7 @@ async function main() {
         repoUrl: r.html_url,
         description: r.description || "No description provided.",
         language: r.language || "Web",
+        topics: Array.isArray(r.topics) ? r.topics.slice(0, 6) : [],
         stars: r.stargazers_count || 0,
         pushedAt: r.pushed_at,
         isPrivate: false,
@@ -133,6 +134,8 @@ async function main() {
       repoUrl: r.private ? null : r.html_url,
       description: r.description || "No description provided.",
       language: r.private ? "Live" : r.language || "Web",
+      // Never leak private repo topics
+      topics: r.private ? [] : Array.isArray(r.topics) ? r.topics.slice(0, 6) : [],
       stars: r.private ? 0 : r.stargazers_count || 0,
       pushedAt: r.pushed_at,
       isPrivate: Boolean(r.private),
@@ -153,6 +156,21 @@ async function main() {
       count,
       percent: Math.round((count / totalWithLang) * 100),
     }));
+
+  // Public-only topic cloud (top 16)
+  const topicCount = {};
+  for (const r of ownPublicRepos) {
+    if (!Array.isArray(r.topics)) continue;
+    for (const t of r.topics) {
+      const clean = String(t).trim().toLowerCase();
+      if (!clean) continue;
+      topicCount[clean] = (topicCount[clean] || 0) + 1;
+    }
+  }
+  const topics = Object.entries(topicCount)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 16)
+    .map(([name, count]) => ({ name, count }));
 
   // 6 most recently pushed public repos
   const recent = ownPublicRepos.slice(0, 6).map((r) => ({
@@ -194,6 +212,7 @@ async function main() {
     pages,
     sites,
     languages,
+    topics,
     recent,
     gists: recentGists,
   };
@@ -202,7 +221,7 @@ async function main() {
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
   console.log(
-    `Synced ${pages.length} GitHub Pages, ${sites.length} other live URLs, and ${ownPublicRepos.length} public repos.`
+    `Synced ${pages.length} GitHub Pages, ${sites.length} other live URLs, ${topics.length} topics, and ${ownPublicRepos.length} public repos.`
   );
 }
 
