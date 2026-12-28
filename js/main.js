@@ -1,5 +1,5 @@
 import { byId, applyTheme } from "./utils.js";
-import { initData, getLinkPool, openSurprise } from "./data.js";
+import { initData, getLinkPool, openSurprise, randomQuote, openRandomBookmark } from "./data.js";
 import {
   setupDrawers,
   setupScrollToTop,
@@ -36,6 +36,8 @@ async function init() {
     toggleLofi: lofi.toggle,
     toggleCursor: cursor.toggle,
     openSurprise,
+    randomQuote,
+    randomBookmark: openRandomBookmark,
     getLinks: getLinkPool,
   });
   setupEasterEggs();

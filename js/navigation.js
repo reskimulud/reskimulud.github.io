@@ -155,6 +155,8 @@ export function setupCommandPalette({
   toggleLofi,
   toggleCursor,
   openSurprise,
+  randomQuote,
+  randomBookmark,
   getLinks,
 }) {
   const modal = byId("cmd-modal");
@@ -175,6 +177,8 @@ export function setupCommandPalette({
     { label: "Toggle Dev Cursor", meta: "UI", run: toggleCursor },
     { label: "Scroll to Top", meta: "Action", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
     { label: "Surprise Me (Random Repo)", meta: "Action", run: openSurprise },
+    { label: "Shuffle Quote", meta: "Action", run: randomQuote },
+    { label: "Open Random Bookmark", meta: "Action", run: randomBookmark },
     { label: "Theme: Midnight", meta: "Theme", run: () => applyTheme("midnight") },
     { label: "Theme: Tokyo Night", meta: "Theme", run: () => applyTheme("tokyo") },
     { label: "Theme: Catppuccin", meta: "Theme", run: () => applyTheme("catppuccin") },

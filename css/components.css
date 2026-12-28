@@ -366,6 +366,41 @@ h1 {
   font-family: "JetBrains Mono", monospace;
 }
 
+.quote-foot {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quote-foot cite {
+  margin-top: 0;
+}
+
+.quote-shuffle-btn {
+  padding: 2px 7px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.quote-shuffle-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.section-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .terminal-card {
   display: flex;
   flex-direction: column;

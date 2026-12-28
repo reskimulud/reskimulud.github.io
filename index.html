@@ -282,7 +282,18 @@
             </ul>
             <blockquote class="quote-box">
               <p id="daily-quote">“Replies arrive at roughly the speed of a Gradle sync.”</p>
-              <cite id="daily-quote-author">— reskimulud</cite>
+              <div class="quote-foot">
+                <cite id="daily-quote-author">— reskimulud</cite>
+                <button
+                  type="button"
+                  id="shuffle-quote-btn"
+                  class="quote-shuffle-btn"
+                  title="Random quote"
+                  aria-label="Show random quote"
+                >
+                  🎲
+                </button>
+              </div>
             </blockquote>
           </div>
 
@@ -411,7 +422,10 @@
               <h2 class="card-label">CURATED LINKS</h2>
               <h3 class="section-title">Internet Rabbit Hole</h3>
             </div>
-            <div id="bookmark-filters" class="bookmark-filters"></div>
+            <div class="section-head-actions">
+              <button type="button" id="random-bookmark-btn" class="chip-btn">🎲 Random</button>
+              <div id="bookmark-filters" class="bookmark-filters"></div>
+            </div>
           </div>
           <div id="bookmarks-list" class="pages-grid">
             <p class="empty">Loading bookmarks…</p>

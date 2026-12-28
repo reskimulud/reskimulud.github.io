@@ -1,4 +1,19 @@
-import { byId, escapeHtml, safeUrl, formatDate } from "./utils.js";
+import { byId, escapeHtml, safeUrl, formatDate, showToast } from "./utils.js";
+
+const QUOTES = [
+  { text: "Replies arrive at roughly the speed of a Gradle sync.", author: "reskimulud" },
+  { text: "It works on my machine — and that machine is sacred.", author: "Anonymous dev" },
+  { text: "There is no place like 127.0.0.1.", author: "Anonymous dev" },
+  { text: "A clean commit history is a love letter to your future self.", author: "Anonymous dev" },
+  { text: "Read the error message before rewriting the whole project.", author: "Anonymous dev" },
+  { text: "Make it work, make it right, make it fast — in that order.", author: "Kent Beck (paraphrased)" },
+  { text: "Weeks of coding can save you hours of planning.", author: "Anonymous dev" },
+  { text: "Deleted code is debugged code.", author: "Jeff Sickel" },
+  { text: "Simplicity is prerequisite for reliability.", author: "Edsger W. Dijkstra" },
+  { text: "Premature optimization is the root of all evil.", author: "Donald Knuth (paraphrased)" },
+  { text: "The best error message is the one that never shows up.", author: "Thomas Fuchs" },
+  { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" },
+];
 
 let allPages = [];
 let allSites = [];
@@ -357,12 +372,35 @@ export function openSurprise() {
   window.open(safeUrl(pick.url), "_blank", "noopener,noreferrer");
 }
 
+export function randomQuote() {
+  if (!QUOTES.length) return null;
+  const current = byId("daily-quote").textContent;
+  const pool = QUOTES.filter((q) => `“${q.text}”` !== current);
+  const pick = pool[Math.floor(Math.random() * pool.length)] || QUOTES[0];
+  byId("daily-quote").textContent = `“${pick.text}”`;
+  byId("daily-quote-author").textContent = `— ${pick.author}`;
+  return pick;
+}
+
+export function openRandomBookmark() {
+  const pool = allBookmarks.filter((b) => safeUrl(b.url) !== "#");
+  if (!pool.length) {
+    showToast("No bookmarks to pick from yet.");
+    return null;
+  }
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  window.open(safeUrl(pick.url), "_blank", "noopener,noreferrer");
+  return pick;
+}
+
 function setupDirectoryControls() {
   byId("pages-search").addEventListener("input", applyDirectoryFilters);
   byId("sites-search").addEventListener("input", applyDirectoryFilters);
   byId("pages-sort").addEventListener("change", applyDirectoryFilters);
   byId("hide-archived").addEventListener("change", applyDirectoryFilters);
   byId("surprise-btn").addEventListener("click", openSurprise);
+  byId("shuffle-quote-btn").addEventListener("click", randomQuote);
+  byId("random-bookmark-btn").addEventListener("click", openRandomBookmark);
 
   byId("clear-topic-btn").addEventListener("click", () => {
     activeTopic = "";
