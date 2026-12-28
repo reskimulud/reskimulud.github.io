@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T06:51:53.389Z",
+  "updatedAt": "2026-12-28T07:08:26.647Z",
   "profile": {
     "login": "reskimulud",
     "name": "Reski Mulud Muchamad",
@@ -22,7 +22,8 @@
       "description": "This repository is used for my GitHub profile configuration. It contains a summary of my personal data and also contains my interest in technology or IT.  If you want to make the same as what I made, don't forget to leave a trail by giving a star",
       "language": "HTML",
       "stars": 5,
-      "pushedAt": "2026-12-26T07:03:29Z"
+      "pushedAt": "2026-12-26T07:03:29Z",
+      "isPrivate": false
     },
     {
       "name": "modul-mobile-dev",
@@ -31,7 +32,8 @@
       "description": "Tanpa deskripsi.",
       "language": "HTML",
       "stars": 1,
-      "pushedAt": "2023-05-02T03:58:41Z"
+      "pushedAt": "2023-05-02T03:58:41Z",
+      "isPrivate": false
     },
     {
       "name": "flowers",
@@ -40,7 +42,8 @@
       "description": "Tanpa deskripsi.",
       "language": "CSS",
       "stars": 1,
-      "pushedAt": "2023-04-30T13:52:53Z"
+      "pushedAt": "2023-04-30T13:52:53Z",
+      "isPrivate": false
     },
     {
       "name": "modul-pelatihan",
@@ -49,7 +52,8 @@
       "description": "Documentation for Modul Pelatihan at Muhammadiyah University of Sukabumi for teach Informatics Engineering student",
       "language": "HTML",
       "stars": 2,
-      "pushedAt": "2022-12-25T07:18:36Z"
+      "pushedAt": "2022-12-25T07:18:36Z",
+      "isPrivate": false
     },
     {
       "name": "pop-it",
@@ -58,7 +62,8 @@
       "description": "Tanpa deskripsi.",
       "language": "CSS",
       "stars": 1,
-      "pushedAt": "2022-11-12T07:08:29Z"
+      "pushedAt": "2022-11-12T07:08:29Z",
+      "isPrivate": false
     },
     {
       "name": "my-portfolio",
@@ -67,7 +72,8 @@
       "description": "Tanpa deskripsi.",
       "language": "JavaScript",
       "stars": 2,
-      "pushedAt": "2022-07-10T14:44:12Z"
+      "pushedAt": "2022-07-10T14:44:12Z",
+      "isPrivate": false
     },
     {
       "name": "oonline-simple-calculator",
@@ -76,7 +82,8 @@
       "description": "Tanpa deskripsi.",
       "language": "HTML",
       "stars": 1,
-      "pushedAt": "2021-08-28T12:49:25Z"
+      "pushedAt": "2021-08-28T12:49:25Z",
+      "isPrivate": false
     },
     {
       "name": "Aplikasi-Login",
@@ -85,7 +92,190 @@
       "description": "Tanpa deskripsi.",
       "language": "Web",
       "stars": 0,
-      "pushedAt": "2021-08-25T07:36:09Z"
+      "pushedAt": "2021-08-25T07:36:09Z",
+      "isPrivate": false
+    }
+  ],
+  "sites": [
+    {
+      "name": "clickcue",
+      "url": "https://clickcue-umber.vercel.app/",
+      "repoUrl": "https://github.com/reskimulud/clickcue",
+      "description": "Open-source web app for building click tracks and voice cues for in-ear monitoring. Browser-based studio with Web Audio, Google TTS, offline PWA, and .mcue project files.",
+      "language": "TypeScript",
+      "stars": 3,
+      "pushedAt": "2026-12-28T07:07:30Z",
+      "isPrivate": false
+    },
+    {
+      "name": "pawnstorm",
+      "url": "https://pawnstorm-phi.vercel.app",
+      "repoUrl": "https://github.com/reskimulud/pawnstorm",
+      "description": "Serverless arena where humans and AI agents play six games - chess, poker, Ultimate Tic-Tac-Toe, Battleship, Connect Four and Congklak - against each other or built-in bots. Real clocks, per-game Elo leaderboards, replays, HTTP API and MCP tools.",
+      "language": "JavaScript",
+      "stars": 4,
+      "pushedAt": "2026-12-23T13:16:14Z",
+      "isPrivate": false
+    },
+    {
+      "name": "encrypted-datastore",
+      "url": "https://dev.reskimulud.my.id/encrypted-datastore",
+      "repoUrl": "https://github.com/reskimulud/encrypted-datastore",
+      "description": "Encrypted typed DataStore for Kotlin and Android: an androidx.datastore Serializer that encrypts kotlinx.serialization objects with AES-GCM, supports JSON and ProtoBuf, Android Keystore keys, and legacy 0.2.0/0.0.3 data.",
+      "language": "Kotlin",
+      "stars": 1,
+      "pushedAt": "2026-11-18T14:02:34Z",
+      "isPrivate": false
+    },
+    {
+      "name": "notes-app-backend",
+      "url": "https://notes-app-backend-zeta.vercel.app",
+      "repoUrl": "https://github.com/reskimulud/notes-app-backend",
+      "description": "Tanpa deskripsi.",
+      "language": "JavaScript",
+      "stars": 1,
+      "pushedAt": "2023-05-18T15:32:44Z",
+      "isPrivate": false
+    },
+    {
+      "name": "open-music-api",
+      "url": "https://reski-open-music-backend.herokuapp.com/",
+      "repoUrl": "https://github.com/reskimulud/open-music-api",
+      "description": "Tanpa deskripsi.",
+      "language": "JavaScript",
+      "stars": 4,
+      "pushedAt": "2023-02-21T13:29:53Z",
+      "isPrivate": false
+    },
+    {
+      "name": "Mankgram",
+      "url": "https://github.com/reskimulud/Mankgram",
+      "repoUrl": "https://github.com/reskimulud/Mankgram",
+      "description": "Mankgram is an Android application for sharing stories especially for developers.  Mankgram has a simple interface and is easy to use. There is also a feature to change the display mode to dark to make the user comfortable and of course it will save battery because it doesn't display a lot of light colors.",
+      "language": "Kotlin",
+      "stars": 14,
+      "pushedAt": "2022-10-31T17:40:29Z",
+      "isPrivate": false
+    },
+    {
+      "name": "eshop-api",
+      "url": "https://eshop.reskimulud.my.id",
+      "repoUrl": "https://github.com/reskimulud/eshop-api",
+      "description": "RESTful API system for Online Shopping",
+      "language": "JavaScript",
+      "stars": 3,
+      "pushedAt": "2022-09-12T14:46:45Z",
+      "isPrivate": false
+    },
+    {
+      "name": "eshop-android",
+      "url": "https://eshop-reskimulud.netlify.app",
+      "repoUrl": "https://github.com/reskimulud/eshop-android",
+      "description": "Eshop is an Android application for for online shopping. Eshop are created using the Kotlin programming language and built in Android Studio.",
+      "language": "Kotlin",
+      "stars": 5,
+      "pushedAt": "2022-08-28T06:03:31Z",
+      "isPrivate": false
+    },
+    {
+      "name": "my-api",
+      "url": "https://api.reskimulud.my.id",
+      "repoUrl": "https://github.com/reskimulud/my-api",
+      "description": "Tanpa deskripsi.",
+      "language": "JavaScript",
+      "stars": 2,
+      "pushedAt": "2022-07-17T03:46:22Z",
+      "isPrivate": false
+    },
+    {
+      "name": "github-readme-quotes",
+      "url": "https://quotes-github-readme.vercel.app",
+      "repoUrl": "https://github.com/reskimulud/github-readme-quotes",
+      "description": "🔥 Add Programming Quotes To Your GitHub Readme",
+      "language": "JavaScript",
+      "stars": 1,
+      "pushedAt": "2022-07-01T19:25:11Z",
+      "isPrivate": false
+    },
+    {
+      "name": "creative-profile-readme",
+      "url": "https://coderjojo.github.io/creative-profile-readme/",
+      "repoUrl": "https://github.com/reskimulud/creative-profile-readme",
+      "description": "A Collection of GitHub Profiles with awesome readme",
+      "language": "Markdown",
+      "stars": 1,
+      "pushedAt": "2022-07-01T19:21:17Z",
+      "isPrivate": false
+    },
+    {
+      "name": "birthday",
+      "url": "https://birthday-reskimulud.netlify.app/",
+      "repoUrl": "https://github.com/reskimulud/birthday",
+      "description": "A template to create Birthday Countdown and Wishes",
+      "language": "CSS",
+      "stars": 1,
+      "pushedAt": "2022-05-05T15:33:03Z",
+      "isPrivate": false
+    },
+    {
+      "name": "transformers",
+      "url": "https://github.com/wasabeef/transformers",
+      "repoUrl": "https://github.com/reskimulud/transformers",
+      "description": "An Android transformation library providing a variety of image transformations for Coil, Glide, Picasso, and Fresco.",
+      "language": "Web",
+      "stars": 0,
+      "pushedAt": "2022-03-11T10:50:21Z",
+      "isPrivate": false
+    },
+    {
+      "name": "VolunterPembuatanAplikasi",
+      "url": "https://dicoding.id/a/317",
+      "repoUrl": "https://github.com/reskimulud/VolunterPembuatanAplikasi",
+      "description": "Repository ini merupakan salah satu studi kasus dari kelas Belajar Dasar Git dengan GitHub. ",
+      "language": "Web",
+      "stars": 0,
+      "pushedAt": "2022-01-29T07:27:29Z",
+      "isPrivate": false
+    },
+    {
+      "name": "free-programming-books",
+      "url": "https://ebookfoundation.github.io/free-programming-books/",
+      "repoUrl": "https://github.com/reskimulud/free-programming-books",
+      "description": ":books: Freely available programming books",
+      "language": "Web",
+      "stars": 0,
+      "pushedAt": "2021-10-09T17:46:38Z",
+      "isPrivate": false
+    },
+    {
+      "name": "kotlin",
+      "url": "https://kotlinlang.org/",
+      "repoUrl": "https://github.com/reskimulud/kotlin",
+      "description": "The Kotlin Programming Language",
+      "language": "Web",
+      "stars": 0,
+      "pushedAt": "2020-04-29T06:54:41Z",
+      "isPrivate": false
+    },
+    {
+      "name": "developer-roadmap",
+      "url": "https://roadmap.sh",
+      "repoUrl": "https://github.com/reskimulud/developer-roadmap",
+      "description": "Roadmap to becoming a web developer in 2020",
+      "language": "Web",
+      "stars": 0,
+      "pushedAt": "2020-04-17T16:55:11Z",
+      "isPrivate": false
+    },
+    {
+      "name": "PHP-Dasar",
+      "url": "http://youtube.com/webprogrammingunpas",
+      "repoUrl": "https://github.com/reskimulud/PHP-Dasar",
+      "description": "Materi PHP Dasar untuk Kuliah Pemrograman Web - Teknik Informatika UNPAS",
+      "language": "Web",
+      "stars": 0,
+      "pushedAt": "2020-03-25T07:31:51Z",
+      "isPrivate": false
     }
   ],
   "languages": [
@@ -122,20 +312,20 @@
   ],
   "recent": [
     {
-      "name": "reskimulud.github.io",
-      "url": "https://github.com/reskimulud/reskimulud.github.io",
-      "description": "Update terbaru di repository.",
-      "language": "JavaScript",
-      "stars": 1,
-      "pushedAt": "2026-12-28T06:48:50Z"
-    },
-    {
       "name": "clickcue",
       "url": "https://github.com/reskimulud/clickcue",
       "description": "Open-source web app for building click tracks and voice cues for in-ear monitoring. Browser-based studio with Web Audio, Google TTS, offline PWA, and .mcue project files.",
       "language": "TypeScript",
       "stars": 3,
-      "pushedAt": "2026-12-28T03:52:17Z"
+      "pushedAt": "2026-12-28T07:07:30Z"
+    },
+    {
+      "name": "reskimulud.github.io",
+      "url": "https://github.com/reskimulud/reskimulud.github.io",
+      "description": "Update terbaru di repository.",
+      "language": "JavaScript",
+      "stars": 1,
+      "pushedAt": "2026-12-28T07:06:59Z"
     },
     {
       "name": "reskimulud",
