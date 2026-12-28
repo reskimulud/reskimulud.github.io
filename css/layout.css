@@ -377,17 +377,6 @@
   color: var(--muted);
 }
 
-.right-panel-foot {
-  margin-top: auto;
-  flex-shrink: 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10.5px;
-  color: var(--muted);
-  text-align: center;
-}
-
 /* Main Container */
 .container {
   position: relative;
