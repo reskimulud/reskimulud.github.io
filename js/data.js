@@ -48,14 +48,79 @@ function sortItems(items, mode) {
   return copy.sort((a, b) => new Date(b.pushedAt) - new Date(a.pushedAt));
 }
 
-function renderTiles(containerId, items, emptyMessage) {
+const PAGE_SIZES = {
+  "awards-list": 6,
+  "pages-list": 6,
+  "sites-list": 6,
+  "bookmarks-list": 6,
+  "releases-list": 5,
+  "recent-list": 5,
+  "gists-list": 5,
+};
+const pagerPages = new Map();
+
+export function paginateItems(items, page, pageSize) {
+  const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+  const current = Math.min(Math.max(1, page), totalPages);
+  const start = (current - 1) * pageSize;
+  return { page: current, totalPages, items: items.slice(start, start + pageSize) };
+}
+
+export function resetPage(containerId) {
+  pagerPages.delete(containerId);
+}
+
+// Renders one page of items and injects a pager sibling after the container.
+function renderPaginated(containerId, items, renderSlice, emptyMessage) {
   const container = byId(containerId);
+  let pager = byId(`${containerId}-pager`);
+  if (!pager) {
+    pager = document.createElement("nav");
+    pager.id = `${containerId}-pager`;
+    pager.className = "pager hidden";
+    pager.setAttribute("aria-label", "Pagination");
+    container.insertAdjacentElement("afterend", pager);
+  }
   if (!items.length) {
     container.innerHTML = `<p class="empty">${escapeHtml(emptyMessage)}</p>`;
+    pager.classList.add("hidden");
+    pager.replaceChildren();
     return;
   }
 
-  container.innerHTML = items
+  const pageSize = PAGE_SIZES[containerId] || 6;
+  const { page, totalPages, items: slice } = paginateItems(
+    items,
+    pagerPages.get(containerId) || 1,
+    pageSize
+  );
+  pagerPages.set(containerId, page);
+  container.innerHTML = renderSlice(slice);
+
+  if (totalPages <= 1) {
+    pager.classList.add("hidden");
+    pager.replaceChildren();
+    return;
+  }
+  pager.classList.remove("hidden");
+  pager.innerHTML = `
+    <button type="button" class="pager-btn" data-dir="-1" aria-label="Previous page"${
+      page === 1 ? " disabled" : ""
+    }>‹</button>
+    <span class="pager-info">${page} / ${totalPages}</span>
+    <button type="button" class="pager-btn" data-dir="1" aria-label="Next page"${
+      page === totalPages ? " disabled" : ""
+    }>›</button>`;
+  pager.querySelectorAll(".pager-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      pagerPages.set(containerId, page + Number(btn.dataset.dir));
+      renderPaginated(containerId, items, renderSlice, emptyMessage);
+    });
+  });
+}
+
+function tilesHtml(items) {
+  return items
     .map((item) => {
       const href = escapeHtml(safeUrl(item.url));
       const badge = item.isPrivate ? "Private" : escapeHtml(item.language);
@@ -95,8 +160,8 @@ function applyDirectoryFilters() {
   );
   const filteredSites = allSites.filter((s) => matchesFilter(s, sitesQuery, hideArchived));
 
-  renderTiles("pages-list", filteredPages, "No matching GitHub Pages found.");
-  renderTiles("sites-list", filteredSites, "No matching live URLs found.");
+  renderPaginated("pages-list", filteredPages, tilesHtml, "No matching GitHub Pages found.");
+  renderPaginated("sites-list", filteredSites, tilesHtml, "No matching live URLs found.");
 }
 
 function buildFallbackAwards(data) {
@@ -165,21 +230,22 @@ function buildFallbackAwards(data) {
 }
 
 function renderAwards(items) {
-  const container = byId("awards-list");
-  if (!items.length) {
-    container.innerHTML = `<p class="empty">Run Actions sync to calculate Repo Awards.</p>`;
-    return;
-  }
-  container.innerHTML = items
-    .map(
-      (a) => `
+  renderPaginated(
+    "awards-list",
+    items,
+    (slice) =>
+      slice
+        .map(
+          (a) => `
       <a class="award-card" href="${escapeHtml(safeUrl(a.url))}" target="_blank" rel="noopener noreferrer">
         <span class="award-badge">${escapeHtml(a.icon || "🏆")} ${escapeHtml(a.badge)}</span>
         <strong class="award-repo">${escapeHtml(a.repo)}</strong>
         <span class="award-detail">${escapeHtml(a.detail)}</span>
       </a>`
-    )
-    .join("");
+        )
+        .join(""),
+    "Run Actions sync to calculate Repo Awards."
+  );
 }
 
 function renderTopics(items) {
@@ -203,6 +269,8 @@ function renderTopics(items) {
       const selected = btn.dataset.topic || "";
       activeTopic = activeTopic === selected ? "" : selected;
       byId("clear-topic-btn").classList.toggle("hidden", !activeTopic);
+      resetPage("pages-list");
+      resetPage("sites-list");
       renderTopics(items);
       applyDirectoryFilters();
     });
@@ -210,14 +278,13 @@ function renderTopics(items) {
 }
 
 function renderReleases(items) {
-  const container = byId("releases-list");
-  if (!items.length) {
-    container.innerHTML = `<p class="empty">No published releases found yet.</p>`;
-    return;
-  }
-  container.innerHTML = items
-    .map(
-      (rel) => `
+  renderPaginated(
+    "releases-list",
+    items,
+    (slice) =>
+      slice
+        .map(
+          (rel) => `
       <a class="mini-item" href="${escapeHtml(safeUrl(rel.url))}" target="_blank" rel="noopener noreferrer">
         <div>
           <strong>${escapeHtml(rel.repo)} · ${escapeHtml(rel.tag)}</strong>
@@ -225,8 +292,10 @@ function renderReleases(items) {
         </div>
         <span class="pill">${formatDate(rel.publishedAt)}</span>
       </a>`
-    )
-    .join("");
+        )
+        .join(""),
+    "No published releases found yet."
+  );
 }
 
 function renderLanguages(items) {
@@ -253,14 +322,13 @@ function renderLanguages(items) {
 }
 
 function renderRecent(items) {
-  const container = byId("recent-list");
-  if (!items.length) {
-    container.innerHTML = `<p class="empty">No recent repository activity yet.</p>`;
-    return;
-  }
-  container.innerHTML = items
-    .map(
-      (r) => `
+  renderPaginated(
+    "recent-list",
+    items,
+    (slice) =>
+      slice
+        .map(
+          (r) => `
       <a class="mini-item" href="${escapeHtml(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">
         <div>
           <strong>${escapeHtml(r.name)}</strong>
@@ -268,19 +336,20 @@ function renderRecent(items) {
         </div>
         <span class="pill">${formatDate(r.pushedAt)}</span>
       </a>`
-    )
-    .join("");
+        )
+        .join(""),
+    "No recent repository activity yet."
+  );
 }
 
 function renderGists(items) {
-  const container = byId("gists-list");
-  if (!items.length) {
-    container.innerHTML = `<p class="empty">No public gists yet.</p>`;
-    return;
-  }
-  container.innerHTML = items
-    .map(
-      (g) => `
+  renderPaginated(
+    "gists-list",
+    items,
+    (slice) =>
+      slice
+        .map(
+          (g) => `
       <a class="mini-item" href="${escapeHtml(safeUrl(g.url))}" target="_blank" rel="noopener noreferrer">
         <div>
           <strong>${escapeHtml(g.title)}</strong>
@@ -288,8 +357,10 @@ function renderGists(items) {
         </div>
         <span class="pill">Gist ↗</span>
       </a>`
-    )
-    .join("");
+        )
+        .join(""),
+    "No public gists yet."
+  );
 }
 
 function renderBookmarkFilters(categories) {
@@ -306,6 +377,7 @@ function renderBookmarkFilters(categories) {
   wrap.querySelectorAll(".topic-pill").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeBookmarkCat = btn.dataset.cat || "All";
+      resetPage("bookmarks-list");
       renderBookmarkFilters(categories);
       renderBookmarks();
     });
@@ -313,20 +385,18 @@ function renderBookmarkFilters(categories) {
 }
 
 function renderBookmarks() {
-  const container = byId("bookmarks-list");
   const filtered =
     activeBookmarkCat === "All"
       ? allBookmarks
       : allBookmarks.filter((b) => b.category === activeBookmarkCat);
 
-  if (!filtered.length) {
-    container.innerHTML = `<p class="empty">No bookmarks in this category yet.</p>`;
-    return;
-  }
-
-  container.innerHTML = filtered
-    .map(
-      (b) => `
+  renderPaginated(
+    "bookmarks-list",
+    filtered,
+    (slice) =>
+      slice
+        .map(
+          (b) => `
       <a class="page-tile" href="${escapeHtml(safeUrl(b.url))}" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="page-tile-top">
@@ -340,8 +410,10 @@ function renderBookmarks() {
           <span>Visit ↗</span>
         </div>
       </a>`
-    )
-    .join("");
+        )
+        .join(""),
+    "No bookmarks in this category yet."
+  );
 }
 
 async function loadBookmarks() {
@@ -394,10 +466,23 @@ export function openRandomBookmark() {
 }
 
 function setupDirectoryControls() {
-  byId("pages-search").addEventListener("input", applyDirectoryFilters);
-  byId("sites-search").addEventListener("input", applyDirectoryFilters);
-  byId("pages-sort").addEventListener("change", applyDirectoryFilters);
-  byId("hide-archived").addEventListener("change", applyDirectoryFilters);
+  byId("pages-search").addEventListener("input", () => {
+    resetPage("pages-list");
+    applyDirectoryFilters();
+  });
+  byId("sites-search").addEventListener("input", () => {
+    resetPage("sites-list");
+    applyDirectoryFilters();
+  });
+  byId("pages-sort").addEventListener("change", () => {
+    resetPage("pages-list");
+    applyDirectoryFilters();
+  });
+  byId("hide-archived").addEventListener("change", () => {
+    resetPage("pages-list");
+    resetPage("sites-list");
+    applyDirectoryFilters();
+  });
   byId("surprise-btn").addEventListener("click", openSurprise);
   byId("shuffle-quote-btn").addEventListener("click", randomQuote);
   byId("random-bookmark-btn").addEventListener("click", openRandomBookmark);
@@ -405,6 +490,8 @@ function setupDirectoryControls() {
   byId("clear-topic-btn").addEventListener("click", () => {
     activeTopic = "";
     byId("clear-topic-btn").classList.add("hidden");
+    resetPage("pages-list");
+    resetPage("sites-list");
     renderTopics(topics);
     applyDirectoryFilters();
   });

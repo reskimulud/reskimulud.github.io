@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { TYPING_PROMPTS, pickPrompt, diffKeystrokes, computeTypingStats } from "../js/typing.js";
 import { parseLautTime, formatTrack } from "../js/tools.js";
 import { getMoonPhase, getSunTimes, formatWibClock, getYearProgress } from "../js/astro.js";
+import { paginateItems } from "../js/data.js";
 
 // --- Typing prompts ---
 assert.ok(TYPING_PROMPTS.length >= 10, "expected at least 10 prompts");
@@ -61,5 +62,12 @@ const ypEnd = getYearProgress(new Date("2026-12-31T23:59:00+07:00"));
 assert.equal(ypEnd.year, 2026);
 assert.equal(ypEnd.daysLeft, 0);
 assert.ok(ypEnd.pct > 99.9);
+
+// --- Pagination ---
+const list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+assert.deepEqual(paginateItems(list, 1, 6), { page: 1, totalPages: 2, items: [1, 2, 3, 4, 5, 6] });
+assert.deepEqual(paginateItems(list, 2, 6), { page: 2, totalPages: 2, items: [7, 8, 9, 10] });
+assert.equal(paginateItems(list, 99, 6).page, 2, "page clamps to last page");
+assert.deepEqual(paginateItems([], 1, 6), { page: 1, totalPages: 1, items: [] });
 
 console.log("all checks passed");
