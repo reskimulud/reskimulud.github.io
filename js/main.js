@@ -11,6 +11,9 @@ import {
 import { setupLofiRadio, setupPomodoro, setupDevCursor } from "./tools.js";
 import { setupAstroWidgets } from "./astro.js";
 import { setupTypingTest } from "./typing.js";
+import { setupDevToolbox } from "./devtools.js";
+import { setupTerminal } from "./terminal.js";
+import { setupSketchpad } from "./sketch.js";
 
 async function init() {
   try {
@@ -30,9 +33,29 @@ async function init() {
   const pomo = setupPomodoro(closeRight);
   const typing = setupTypingTest(closeRight);
   const cursor = setupDevCursor();
+  const toolbox = setupDevToolbox();
+  const sketch = setupSketchpad();
+  const terminal = setupTerminal({
+    applyTheme,
+    toggleLofi: lofi.toggle,
+    openTyping: typing.openModal,
+    openPomodoro: pomo.openModal,
+    openToolbox: toolbox.open,
+    openSketch: sketch.open,
+    toggleCursor: cursor.toggle,
+    randomQuote,
+    openSurprise,
+    randomBookmark: openRandomBookmark,
+  });
+  byId("open-toolbox-btn").addEventListener("click", () => toolbox.open());
+  byId("open-sketch-btn").addEventListener("click", () => sketch.open());
+  byId("open-terminal-btn").addEventListener("click", () => terminal.open());
   setupCommandPalette({
     openPomodoro: pomo.openModal,
     openTyping: typing.openModal,
+    openToolbox: toolbox.open,
+    openSketch: sketch.open,
+    openTerminal: terminal.open,
     toggleLofi: lofi.toggle,
     toggleCursor: cursor.toggle,
     openSurprise,

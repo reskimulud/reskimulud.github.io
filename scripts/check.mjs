@@ -3,6 +3,14 @@ import { TYPING_PROMPTS, pickPrompt, diffKeystrokes, computeTypingStats } from "
 import { parseLautTime, formatTrack } from "../js/tools.js";
 import { getMoonPhase, getSunTimes, formatWibClock, getYearProgress } from "../js/astro.js";
 import { paginateItems } from "../js/data.js";
+import {
+  encodeBase64,
+  decodeBase64,
+  parseUnixInput,
+  wibInputToMs,
+  formatWib,
+  generateUuid,
+} from "../js/devtools.js";
 
 // --- Typing prompts ---
 assert.ok(TYPING_PROMPTS.length >= 10, "expected at least 10 prompts");
@@ -69,5 +77,25 @@ assert.deepEqual(paginateItems(list, 1, 6), { page: 1, totalPages: 2, items: [1,
 assert.deepEqual(paginateItems(list, 2, 6), { page: 2, totalPages: 2, items: [7, 8, 9, 10] });
 assert.equal(paginateItems(list, 99, 6).page, 2, "page clamps to last page");
 assert.deepEqual(paginateItems([], 1, 6), { page: 1, totalPages: 1, items: [] });
+
+// --- Dev toolbox helpers ---
+assert.equal(encodeBase64("hello"), "aGVsbG8=");
+assert.equal(decodeBase64("aGVsbG8="), "hello");
+const unicode = "café — 日本語";
+assert.equal(decodeBase64(encodeBase64(unicode)), unicode);
+assert.throws(() => decodeBase64("!!!"));
+
+assert.equal(parseUnixInput("0").getTime(), 0);
+assert.equal(parseUnixInput("1798500000").getTime(), 1798500000000);
+assert.equal(parseUnixInput("1798500000000").getTime(), 1798500000000);
+assert.equal(parseUnixInput("abc"), null);
+assert.equal(parseUnixInput(""), null);
+
+assert.equal(wibInputToMs("2026-12-29T12:00"), Date.UTC(2026, 11, 29, 5, 0, 0));
+assert.equal(formatWib(Date.UTC(2026, 11, 29, 5, 0, 0)), "2026-12-29 12:00:00 WIB");
+
+const uuid = generateUuid();
+assert.match(uuid, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+assert.notEqual(uuid, generateUuid());
 
 console.log("all checks passed");

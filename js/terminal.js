@@ -1,0 +1,149 @@
+import { byId, setupModal } from "./utils.js";
+import { getMoonPhase, getSunTimes, formatWibClock, getYearProgress } from "./astro.js";
+import { formatWib } from "./devtools.js";
+
+const THEMES = ["midnight", "tokyo", "catppuccin", "amber"];
+
+export function setupTerminal(actions) {
+  const modal = byId("terminal-modal");
+  const output = byId("terminal-output");
+  const form = byId("terminal-form");
+  const input = byId("terminal-input");
+  const { open, close } = setupModal(modal, byId("terminal-close"));
+  const history = [];
+  let historyIdx = 0;
+
+  const print = (text, cls = "") => {
+    const line = document.createElement("div");
+    line.className = "terminal-line" + (cls ? ` ${cls}` : "");
+    line.textContent = text;
+    output.appendChild(line);
+    output.scrollTop = output.scrollHeight;
+  };
+
+  const commands = {
+    help() {
+      print(
+        "Commands: help, clear, theme [midnight|tokyo|catppuccin|amber], lofi, typing, pomo, toolbox, sketch, cursor, quote, surprise, bookmark, moon, sun, year, date, whoami, exit"
+      );
+    },
+    clear() {
+      output.replaceChildren();
+    },
+    theme(args) {
+      const name = (args[0] || "").toLowerCase();
+      if (!name) {
+        print(`Current theme: ${document.documentElement.dataset.theme}`);
+        return;
+      }
+      if (!THEMES.includes(name)) {
+        print(`Unknown theme: ${name}`, "error");
+        return;
+      }
+      actions.applyTheme(name);
+      print(`Theme set to ${name}.`);
+    },
+    lofi() {
+      actions.toggleLofi();
+      print("Toggling lofi radio…");
+    },
+    typing() {
+      close();
+      actions.openTyping();
+    },
+    pomo() {
+      close();
+      actions.openPomodoro();
+    },
+    toolbox() {
+      close();
+      actions.openToolbox();
+    },
+    sketch() {
+      close();
+      actions.openSketch();
+    },
+    cursor() {
+      actions.toggleCursor();
+      print("Dev cursor toggled.");
+    },
+    quote() {
+      const q = actions.randomQuote();
+      print(q ? `“${q.text}” — ${q.author}` : "No quotes available.");
+    },
+    surprise() {
+      actions.openSurprise();
+      print("Opening a random repo…");
+    },
+    bookmark() {
+      const b = actions.randomBookmark();
+      print(b ? `Opening ${b.title}…` : "No bookmarks to pick from yet.");
+    },
+    moon() {
+      const m = getMoonPhase();
+      print(`${m.emoji} ${m.name} (${Math.round(m.fraction * 100)}% through the cycle)`);
+    },
+    sun() {
+      const s = getSunTimes();
+      print(`Jakarta sunrise ${formatWibClock(s.sunriseMs)} · sunset ${formatWibClock(s.sunsetMs)} WIB`);
+    },
+    year() {
+      const y = getYearProgress();
+      print(`${y.year}: ${y.pct}% elapsed · ${y.daysLeft} days left (day ${y.dayOfYear}/${y.totalDays})`);
+    },
+    date() {
+      print(formatWib(Date.now()));
+    },
+    whoami() {
+      print("@reskimulud — human (probably)");
+    },
+    exit() {
+      close();
+    },
+  };
+
+  const run = (raw) => {
+    const [name, ...args] = raw.split(/\s+/);
+    const command = commands[name.toLowerCase()];
+    if (!command) {
+      print(`command not found: ${name} — type 'help'`, "error");
+      return;
+    }
+    command(args);
+  };
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const raw = input.value.trim();
+    if (!raw) return;
+    print(`$ ${raw}`, "cmd");
+    history.push(raw);
+    historyIdx = history.length;
+    input.value = "";
+    run(raw);
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!history.length) return;
+      historyIdx = Math.max(0, historyIdx - 1);
+      input.value = history[historyIdx] || "";
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      historyIdx = Math.min(history.length, historyIdx + 1);
+      input.value = history[historyIdx] || "";
+    }
+  });
+
+  return {
+    open: () => {
+      open();
+      if (!output.childElementCount) {
+        print("Gado Terminal v1.0 — type 'help' for commands.");
+      }
+      setTimeout(() => input.focus(), 30);
+    },
+    close,
+  };
+}

@@ -53,6 +53,19 @@ export function applyTheme(theme) {
   }
 }
 
+export function setupModal(modal, closeBtn) {
+  const open = () => modal.classList.remove("hidden");
+  const close = () => modal.classList.add("hidden");
+  closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.classList.contains("hidden")) close();
+  });
+  return { open, close };
+}
+
 let sharedAudioCtx = null;
 export function getAudioCtx() {
   if (!sharedAudioCtx) {

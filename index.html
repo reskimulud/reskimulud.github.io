@@ -156,6 +156,8 @@
               <a href="https://github.com/reskimulud" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="https://github.com/reskimulud/pawnstorm" target="_blank" rel="noopener noreferrer">Pawnstorm ↗</a>
               <a href="https://pawnstorm-phi.vercel.app" target="_blank" rel="noopener noreferrer">Live Arena ↗</a>
+              <button type="button" id="open-toolbox-btn" class="chip-btn">🧰 Toolbox</button>
+              <button type="button" id="open-sketch-btn" class="chip-btn">🎨 Pixel Pad</button>
               <button type="button" id="surprise-btn" class="chip-btn">🎲 Surprise Me</button>
             </div>
           </div>
@@ -303,7 +305,10 @@
                 <span></span><span></span><span></span>
               </div>
               <span class="terminal-title">quick-copy.sh</span>
-              <button type="button" id="copy-cmd-btn" class="copy-btn">Copy</button>
+              <div class="terminal-head-actions">
+                <button type="button" id="open-terminal-btn" class="copy-btn">Terminal</button>
+                <button type="button" id="copy-cmd-btn" class="copy-btn">Copy</button>
+              </div>
             </div>
             <pre class="terminal-body"><code id="terminal-cmd">curl -sL https://reskimulud.github.io/data/github.json | jq '.profile'</code></pre>
             <p class="terminal-note">
@@ -678,6 +683,136 @@
         <div class="typing-actions">
           <button type="button" id="typing-restart-btn" class="primary-btn">↻ Restart</button>
           <button type="button" id="typing-new-btn" class="chip-btn">New Prompt</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dev Toolbox Modal -->
+    <div id="devtool-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Dev toolbox">
+      <div class="cmd-dialog tool-dialog devtool-dialog">
+        <div class="modal-head">
+          <div>
+            <span class="card-label">DEV TOOLBOX</span>
+            <h3 class="modal-title">Tiny Utilities</h3>
+          </div>
+          <button type="button" id="devtool-close" class="copy-btn">ESC</button>
+        </div>
+
+        <div class="tool-tabs" role="tablist" aria-label="Toolbox tools">
+          <button type="button" class="tool-tab-btn active" data-tool="timestamp" role="tab" aria-selected="true">
+            Timestamp
+          </button>
+          <button type="button" class="tool-tab-btn" data-tool="codec" role="tab" aria-selected="false">
+            Base64 / URL
+          </button>
+          <button type="button" class="tool-tab-btn" data-tool="uuid" role="tab" aria-selected="false">
+            UUID
+          </button>
+        </div>
+
+        <div class="tool-pane" data-pane="timestamp">
+          <label class="tool-label" for="ts-input">Unix timestamp (seconds or ms)</label>
+          <div class="tool-row">
+            <input
+              type="text"
+              id="ts-input"
+              class="tool-input"
+              inputmode="numeric"
+              placeholder="e.g. 1798500000"
+              autocomplete="off"
+            />
+            <button type="button" id="ts-now-btn" class="chip-btn">Now</button>
+          </div>
+          <output id="ts-out" class="tool-output">…</output>
+          <label class="tool-label" for="ts-wib-input">WIB datetime → Unix</label>
+          <div class="tool-row">
+            <input type="datetime-local" id="ts-wib-input" class="tool-input" step="1" />
+            <button type="button" id="ts-convert-btn" class="chip-btn">Convert</button>
+          </div>
+          <output id="ts-wib-out" class="tool-output">…</output>
+        </div>
+
+        <div class="tool-pane hidden" data-pane="codec">
+          <label class="tool-label" for="codec-input">Text / Base64 / URL component</label>
+          <textarea
+            id="codec-input"
+            class="tool-input tool-textarea"
+            rows="3"
+            spellcheck="false"
+            placeholder="Type or paste here…"
+          ></textarea>
+          <div class="tool-btn-row">
+            <button type="button" class="chip-btn" data-codec="b64-enc">Base64 encode</button>
+            <button type="button" class="chip-btn" data-codec="b64-dec">Base64 decode</button>
+            <button type="button" class="chip-btn" data-codec="url-enc">URL encode</button>
+            <button type="button" class="chip-btn" data-codec="url-dec">URL decode</button>
+          </div>
+          <output id="codec-out" class="tool-output">…</output>
+          <div class="tool-btn-row">
+            <button type="button" id="codec-copy-btn" class="chip-btn">Copy output</button>
+          </div>
+        </div>
+
+        <div class="tool-pane hidden" data-pane="uuid">
+          <output id="uuid-out" class="tool-output tool-output-lg">—</output>
+          <div class="tool-btn-row">
+            <button type="button" id="uuid-gen-btn" class="primary-btn">Generate UUID v4</button>
+            <button type="button" id="uuid-copy-btn" class="chip-btn">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini Terminal Modal -->
+    <div id="terminal-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Mini terminal">
+      <div class="cmd-dialog tool-dialog terminal-dialog">
+        <div class="modal-head">
+          <div>
+            <span class="card-label">GADO TERMINAL</span>
+            <h3 class="modal-title">guest@reskimulud:~$</h3>
+          </div>
+          <button type="button" id="terminal-close" class="copy-btn">ESC</button>
+        </div>
+        <div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div>
+        <form id="terminal-form" class="terminal-form" autocomplete="off">
+          <span class="terminal-prompt" aria-hidden="true">$</span>
+          <input
+            type="text"
+            id="terminal-input"
+            class="terminal-input"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Terminal command"
+          />
+        </form>
+      </div>
+    </div>
+
+    <!-- Pixel Sketchpad Modal -->
+    <div id="sketch-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Pixel sketchpad">
+      <div class="cmd-dialog tool-dialog sketch-dialog">
+        <div class="modal-head">
+          <div>
+            <span class="card-label">PIXEL PAD</span>
+            <h3 class="modal-title">16 × 16 Sketchpad</h3>
+          </div>
+          <button type="button" id="sketch-close" class="copy-btn">ESC</button>
+        </div>
+        <div class="sketch-toolbar">
+          <div id="sketch-palette" class="sketch-palette" role="group" aria-label="Pixel colors"></div>
+          <button type="button" id="sketch-erase-btn" class="chip-btn" aria-pressed="false">Eraser</button>
+        </div>
+        <canvas
+          id="sketch-canvas"
+          class="sketch-canvas"
+          width="320"
+          height="320"
+          aria-label="Pixel sketchpad canvas"
+        ></canvas>
+        <div class="sketch-actions">
+          <button type="button" id="sketch-clear-btn" class="chip-btn">Clear</button>
+          <button type="button" id="sketch-save-btn" class="primary-btn">Download PNG</button>
         </div>
       </div>
     </div>

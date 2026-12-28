@@ -415,6 +415,13 @@ h1 {
   gap: 10px;
 }
 
+.terminal-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .terminal-dots {
   display: flex;
   gap: 6px;
