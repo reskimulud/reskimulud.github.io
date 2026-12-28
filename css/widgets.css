@@ -341,6 +341,13 @@
   flex-wrap: wrap;
 }
 
+.typing-toolbar-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .typing-durations {
   display: inline-flex;
   gap: 6px;

@@ -1,12 +1,58 @@
 import { byId, escapeHtml, showToast } from "./utils.js";
 
-const TYPING_PROMPTS = [
+export const TYPING_PROMPTS = [
   "it works on my machine nobody touch anything until after the demo and maybe grab a fresh cup of coffee while gradle finishes syncing",
   "first solve the problem then write the code simplicity is prerequisite for reliability and clean git history saves your future self",
   "weeks of coding can save you hours of planning so read the error message carefully before rewriting the whole project at midnight",
   "make it work make it right make it fast small shipping increments beat giant unfinished ideas sitting quietly in a forgotten branch",
   "good software feels effortless to use because someone cared about edge cases keyboard shortcuts clear copy and calm visual hierarchy",
+  "every bug is a tiny mystery with a stack trace read the logs ask the dumb question and write the small test that proves the fix",
+  "a good commit message explains why not just what keep the diff focused and let the reviewer follow your reasoning without a meeting",
+  "coffee goes in ideas come out the compiler is honest and the tests are the only coworkers who never change their mind",
+  "refactor small rename often delete what you no longer need and resist the urge to rewrite everything on a friday afternoon",
+  "the terminal is a quiet room with a blinking cursor type the command read the output and try again until the light turns green",
+  "documentation is a love letter to your future self write down the strange workaround before the context fades from memory",
+  "ship the boring version first measure what users actually do then polish the edges that people touch every single day",
+  "dark mode is not a feature it is a lifestyle choose colors with care and keep contrast kind to tired eyes at two in the morning",
+  "a static site can do more than you think local storage a few apis and a little curiosity go a long way without a server",
 ];
+
+export function pickPrompt(exclude = "") {
+  const pool = TYPING_PROMPTS.filter((p) => p !== exclude);
+  const list = pool.length ? pool : TYPING_PROMPTS;
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+// Counts newly typed characters (including mistakes later erased) so accuracy tracks keystrokes.
+export function diffKeystrokes(prev = "", next = "", prompt = "") {
+  let start = 0;
+  while (start < prev.length && start < next.length && prev[start] === next[start]) start += 1;
+
+  let prevEnd = prev.length;
+  let nextEnd = next.length;
+  while (prevEnd > start && nextEnd > start && prev[prevEnd - 1] === next[nextEnd - 1]) {
+    prevEnd -= 1;
+    nextEnd -= 1;
+  }
+
+  const added = next.slice(start, nextEnd);
+  let correct = 0;
+  for (let i = 0; i < added.length; i += 1) {
+    if (added[i] === prompt[start + i]) correct += 1;
+  }
+  return { total: added.length, correct };
+}
+
+export function computeTypingStats({ typed = "", prompt = "", elapsedSec = 0, totalKeys = 0, correctKeys = 0 }) {
+  let correct = 0;
+  for (let i = 0; i < typed.length; i += 1) {
+    if (typed[i] === prompt[i]) correct += 1;
+  }
+  const acc = totalKeys > 0 ? Math.round((correctKeys / totalKeys) * 100) : 100;
+  const mins = Math.max(elapsedSec / 60, 1 / 60);
+  const wpm = Math.round(correct / 5 / mins);
+  return { wpm, acc };
+}
 
 export function setupTypingTest(closeRight) {
   const modal = byId("typing-modal");
@@ -22,15 +68,19 @@ export function setupTypingTest(closeRight) {
   const bestEl = byId("typing-best-wpm");
   const restartBtn = byId("typing-restart-btn");
   const newBtn = byId("typing-new-btn");
-  const durBtns = document.querySelectorAll(".typing-dur-btn");
+  const randomBtn = byId("typing-random-btn");
+  const durBtns = document.querySelectorAll(".typing-dur-btn[data-duration]");
 
   let duration = 15;
   let remaining = duration;
-  let promptText = TYPING_PROMPTS[0];
+  let promptText = pickPrompt();
   let started = false;
   let finished = false;
   let timerId = null;
   let startTime = 0;
+  let lastValue = "";
+  let totalKeys = 0;
+  let correctKeys = 0;
 
   const loadBest = () => {
     try {
@@ -70,16 +120,8 @@ export function setupTypingTest(closeRight) {
       .join("");
   };
 
-  const calcStats = (typed, elapsedSec) => {
-    let correct = 0;
-    for (let i = 0; i < typed.length; i++) {
-      if (typed[i] === promptText[i]) correct += 1;
-    }
-    const acc = typed.length ? Math.round((correct / typed.length) * 100) : 100;
-    const mins = Math.max(elapsedSec / 60, 1 / 60);
-    const wpm = Math.round(correct / 5 / mins);
-    return { wpm, acc };
-  };
+  const calcStats = (typed, elapsedSec) =>
+    computeTypingStats({ typed, prompt: promptText, elapsedSec, totalKeys, correctKeys });
 
   const finishTest = () => {
     clearInterval(timerId);
@@ -101,10 +143,10 @@ export function setupTypingTest(closeRight) {
     started = false;
     finished = false;
     remaining = duration;
-    if (pickNew) {
-      const others = TYPING_PROMPTS.filter((p) => p !== promptText);
-      promptText = others[Math.floor(Math.random() * others.length)] || TYPING_PROMPTS[0];
-    }
+    lastValue = "";
+    totalKeys = 0;
+    correctKeys = 0;
+    if (pickNew) promptText = pickPrompt(promptText);
     input.disabled = false;
     input.value = "";
     timerEl.textContent = duration;
@@ -117,7 +159,7 @@ export function setupTypingTest(closeRight) {
   const openModal = () => {
     closeRight();
     modal.classList.remove("hidden");
-    resetTest(false);
+    resetTest(true);
     setTimeout(() => input.focus(), 40);
   };
 
@@ -140,6 +182,11 @@ export function setupTypingTest(closeRight) {
     if (finished) return;
     const typed = input.value.slice(0, promptText.length);
     if (input.value !== typed) input.value = typed;
+
+    const delta = diffKeystrokes(lastValue, typed, promptText);
+    totalKeys += delta.total;
+    correctKeys += delta.correct;
+    lastValue = typed;
 
     if (!started && typed.length > 0) {
       started = true;
@@ -177,6 +224,10 @@ export function setupTypingTest(closeRight) {
     input.focus();
   });
   newBtn.addEventListener("click", () => {
+    resetTest(true);
+    input.focus();
+  });
+  randomBtn.addEventListener("click", () => {
     resetTest(true);
     input.focus();
   });

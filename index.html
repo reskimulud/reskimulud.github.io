@@ -504,7 +504,7 @@
           <div class="panel-big-value panel-big-sm">
             <span id="typing-best-wpm">—</span> <small>WPM best</small>
           </div>
-          <span class="panel-hint">Monkeytype-style quick test →</span>
+          <span class="panel-hint">Click to typing →</span>
         </button>
 
         <!-- Cute Cursor Toggle (Desktop Only) -->
@@ -603,16 +603,26 @@
       <div class="cmd-dialog tool-dialog typing-dialog">
         <div class="modal-head">
           <div>
-            <span class="card-label">MINI MONKEYTYPE</span>
+            <span class="card-label">TYPING TEST</span>
             <h3 class="modal-title">Typing Test</h3>
           </div>
           <button type="button" id="typing-close" class="copy-btn">ESC</button>
         </div>
 
         <div class="typing-toolbar">
-          <div class="typing-durations" role="group" aria-label="Test duration">
-            <button type="button" class="typing-dur-btn active" data-duration="15">15s</button>
-            <button type="button" class="typing-dur-btn" data-duration="30">30s</button>
+          <div class="typing-toolbar-left">
+            <div class="typing-durations" role="group" aria-label="Test duration">
+              <button type="button" class="typing-dur-btn active" data-duration="15">15s</button>
+              <button type="button" class="typing-dur-btn" data-duration="30">30s</button>
+            </div>
+            <button
+              type="button"
+              id="typing-random-btn"
+              class="typing-dur-btn"
+              title="Random prompt from all prompts"
+            >
+              🎲 Random
+            </button>
           </div>
           <div class="typing-live-stats">
             <span><strong id="typing-timer">15</strong>s</span>

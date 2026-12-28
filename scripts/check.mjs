@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import { TYPING_PROMPTS, pickPrompt, diffKeystrokes, computeTypingStats } from "../js/typing.js";
+import { parseLautTime, formatTrack } from "../js/tools.js";
+
+// --- Typing prompts ---
+assert.ok(TYPING_PROMPTS.length >= 10, "expected at least 10 prompts");
+for (const prompt of TYPING_PROMPTS) {
+  assert.match(prompt, /^[a-z ]+$/, `prompt must be lowercase words only: ${prompt}`);
+}
+assert.notEqual(pickPrompt(TYPING_PROMPTS[0]), TYPING_PROMPTS[0], "pickPrompt should avoid repeating");
+
+// --- Keystroke diff (accuracy source) ---
+assert.deepEqual(diffKeystrokes("", "h", "hello"), { total: 1, correct: 1 });
+assert.deepEqual(diffKeystrokes("h", "hx", "hello"), { total: 1, correct: 0 });
+assert.deepEqual(diffKeystrokes("hx", "h", "hello"), { total: 0, correct: 0 }, "backspace is neutral");
+assert.deepEqual(diffKeystrokes("h", "he", "hello"), { total: 1, correct: 1 });
+assert.deepEqual(diffKeystrokes("", "hel", "hello"), { total: 3, correct: 3 });
+assert.deepEqual(diffKeystrokes("abc", "axc", "abc"), { total: 1, correct: 0 }, "mid-string replace");
+
+// --- Stats ---
+assert.deepEqual(
+  computeTypingStats({ typed: "hello", prompt: "hello", elapsedSec: 60, totalKeys: 5, correctKeys: 5 }),
+  { wpm: 1, acc: 100 }
+);
+assert.deepEqual(
+  computeTypingStats({ typed: "hello", prompt: "hello", elapsedSec: 12, totalKeys: 6, correctKeys: 5 }),
+  { wpm: 5, acc: 83 },
+  "an erased mistake still lowers accuracy"
+);
+assert.equal(computeTypingStats({ typed: "", prompt: "hello" }).acc, 100, "empty test is 100%");
+
+// --- Lofi metadata helpers ---
+assert.equal(
+  parseLautTime("2026-12-28 17:43:18 +0100"),
+  Date.UTC(2026, 11, 28, 16, 43, 18)
+);
+assert.equal(
+  parseLautTime("2026-12-28 12:00:00 -0500"),
+  Date.UTC(2026, 11, 28, 17, 0, 0)
+);
+assert.ok(Number.isNaN(parseLautTime("not a date")));
+assert.equal(formatTrack({ title: "lofi 2", artist: { name: "Snoozybeats" } }), "Snoozybeats — lofi 2");
+assert.equal(formatTrack({ title: "Only Title" }), "Only Title");
+assert.equal(formatTrack(null), "");
+
+console.log("all checks passed");
