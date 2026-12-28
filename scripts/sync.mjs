@@ -5,6 +5,18 @@ const USERNAME = process.env.GITHUB_USERNAME || "reskimulud";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const PAT = process.env.GH_PAT || "";
 const PRIVATE_TOPIC = "hub"; // Only private repos with this topic will be included
+const SITE_URL = `https://${USERNAME}.github.io`;
+
+const DAILY_QUOTES = [
+  { text: "It works on my machine — certified by Docker.", author: "Anonymous Dev" },
+  { text: "Weeks of coding can save you hours of planning.", author: "Classic Wisdom" },
+  { text: "Replies arrive at roughly the speed of a Gradle sync.", author: "reskimulud" },
+  { text: "Status: it works. Nobody touch anything.", author: "Production Motto" },
+  { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+  { text: "Simplicity is prerequisite for reliability.", author: "Edsger W. Dijkstra" },
+  { text: "Make it work, make it right, make it fast.", author: "Kent Beck" },
+  { text: "A clean git history is a love letter to your future self.", author: "Dev Proverb" },
+];
 
 const baseHeaders = {
   Accept: "application/vnd.github+json",
@@ -71,6 +83,89 @@ function normalizeUrl(raw) {
   }
 }
 
+function escapeXml(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function buildRss({ recent, releases, updatedAt }) {
+  const items = [
+    ...releases.map((rel) => ({
+      title: `[Release] ${rel.repo} ${rel.tag}`,
+      link: rel.url,
+      description: rel.name || `New release ${rel.tag} for ${rel.repo}`,
+      pubDate: new Date(rel.publishedAt).toUTCString(),
+      guid: rel.url,
+    })),
+    ...recent.map((r) => ({
+      title: `[Repo] ${r.name}`,
+      link: r.url,
+      description: r.description,
+      pubDate: new Date(r.pushedAt).toUTCString(),
+      guid: `${r.url}#${r.pushedAt}`,
+    })),
+  ]
+    .sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate))
+    .slice(0, 15);
+
+  const itemsXml = items
+    .map(
+      (i) => `    <item>
+      <title>${escapeXml(i.title)}</title>
+      <link>${escapeXml(i.link)}</link>
+      <description>${escapeXml(i.description)}</description>
+      <pubDate>${escapeXml(i.pubDate)}</pubDate>
+      <guid isPermaLink="false">${escapeXml(i.guid)}</guid>
+    </item>`
+    )
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>My &quot;Gado-gado&quot; Hub — @${escapeXml(USERNAME)}</title>
+    <link>${escapeXml(SITE_URL)}</link>
+    <description>Daily synced GitHub repos, releases, and experiments by @${escapeXml(USERNAME)}.</description>
+    <lastBuildDate>${new Date(updatedAt).toUTCString()}</lastBuildDate>
+${itemsXml}
+  </channel>
+</rss>
+`;
+}
+
+async function fetchLatestReleases(ownPublicRepos) {
+  // Check top 12 recently pushed public repos to stay gentle on API quota
+  const candidates = ownPublicRepos.slice(0, 12);
+  const results = await Promise.all(
+    candidates.map(async (r) => {
+      try {
+        const rel = await fetchJson(
+          `https://api.github.com/repos/${USERNAME}/${r.name}/releases/latest`
+        );
+        if (!rel || !rel.tag_name) return null;
+        return {
+          repo: r.name,
+          tag: rel.tag_name,
+          name: rel.name || rel.tag_name,
+          url: rel.html_url,
+          publishedAt: rel.published_at || rel.created_at,
+        };
+      } catch {
+        return null;
+      }
+    })
+  );
+
+  return results
+    .filter(Boolean)
+    .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
+    .slice(0, 6);
+}
+
 async function main() {
   const [profile, repos, gists] = await Promise.all([
     fetchJson(`https://api.github.com/users/${USERNAME}`),
@@ -84,6 +179,8 @@ async function main() {
   const sortedRepos = [...repos].sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
   const publicRepos = sortedRepos.filter((r) => !r.private);
   const ownPublicRepos = publicRepos.filter((r) => !r.fork);
+
+  const releases = await fetchLatestReleases(ownPublicRepos);
 
   const totalStars = ownPublicRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
   const totalForks = ownPublicRepos.reduce((sum, r) => sum + (r.forks_count || 0), 0);
@@ -109,6 +206,8 @@ async function main() {
         language: r.language || "Web",
         topics: Array.isArray(r.topics) ? r.topics.slice(0, 6) : [],
         stars: r.stargazers_count || 0,
+        archived: Boolean(r.archived),
+        license: r.license?.spdx_id && r.license.spdx_id !== "NOASSERTION" ? r.license.spdx_id : "",
         pushedAt: r.pushed_at,
         isPrivate: false,
       };
@@ -134,9 +233,13 @@ async function main() {
       repoUrl: r.private ? null : r.html_url,
       description: r.description || "No description provided.",
       language: r.private ? "Live" : r.language || "Web",
-      // Never leak private repo topics
       topics: r.private ? [] : Array.isArray(r.topics) ? r.topics.slice(0, 6) : [],
       stars: r.private ? 0 : r.stargazers_count || 0,
+      archived: r.private ? false : Boolean(r.archived),
+      license:
+        !r.private && r.license?.spdx_id && r.license.spdx_id !== "NOASSERTION"
+          ? r.license.spdx_id
+          : "",
       pushedAt: r.pushed_at,
       isPrivate: Boolean(r.private),
     }));
@@ -193,8 +296,15 @@ async function main() {
     };
   });
 
+  // Pick a deterministic daily quote
+  const dayIndex = Math.floor(Date.now() / 86_400_000) % DAILY_QUOTES.length;
+  const dailyQuote = DAILY_QUOTES[dayIndex];
+
+  const updatedAt = new Date().toISOString();
+
   const payload = {
-    updatedAt: new Date().toISOString(),
+    updatedAt,
+    dailyQuote,
     profile: {
       login: profile.login,
       name: profile.name || profile.login,
@@ -211,6 +321,7 @@ async function main() {
     },
     pages,
     sites,
+    releases,
     languages,
     topics,
     recent,
@@ -220,8 +331,12 @@ async function main() {
   const outPath = path.join(process.cwd(), "data", "github.json");
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+
+  const rssXml = buildRss({ recent, releases, updatedAt });
+  await writeFile(path.join(process.cwd(), "feed.xml"), rssXml, "utf8");
+
   console.log(
-    `Synced ${pages.length} GitHub Pages, ${sites.length} other live URLs, ${topics.length} topics, and ${ownPublicRepos.length} public repos.`
+    `Synced ${pages.length} GitHub Pages, ${sites.length} live URLs, ${releases.length} releases, ${topics.length} topics, and feed.xml.`
   );
 }
 

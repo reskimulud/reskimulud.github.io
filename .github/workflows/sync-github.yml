@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Fetch GitHub data
+      - name: Fetch GitHub data & generate RSS feed
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_PAT: ${{ secrets.GH_PAT }}
@@ -34,10 +34,10 @@ jobs:
 
       - name: Commit updated data
         run: |
-          if [ -n "$(git status --porcelain data/)" ]; then
+          if [ -n "$(git status --porcelain data/ feed.xml)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/github.json data/snake.svg
-            git commit -m "chore: sync github data and snake"
+            git add data/github.json data/snake.svg feed.xml
+            git commit -m "chore: sync github data, releases, rss, and snake"
             git push
           fi

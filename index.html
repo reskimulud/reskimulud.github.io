@@ -1,18 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="midnight">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My "Gado-gado" Hub — @reskimulud</title>
     <meta
       name="description"
-      content="A casual collection of GitHub Pages, live experiments, GitHub stats, and random snippets by @reskimulud."
+      content="A casual collection of GitHub Pages, live experiments, GitHub stats, releases, and random snippets by @reskimulud."
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com https://github-stats-extended.vercel.app https://streak-stats.demolab.com https://ghchart.rshah.org https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev; connect-src 'self'; base-uri 'self'; form-action 'none';"
+      content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com https://github-stats-extended.vercel.app https://streak-stats.demolab.com https://ghchart.rshah.org https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev; frame-src https://giscus.app; connect-src 'self'; base-uri 'self'; form-action 'none';"
     />
     <meta name="referrer" content="no-referrer" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title='My "Gado-gado" Hub RSS Feed'
+      href="./feed.xml"
+    />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -29,264 +35,387 @@
   <body>
     <div class="bg-glow" aria-hidden="true"></div>
 
-    <main class="container">
-      <!-- Header / Hero Bento -->
-      <header class="bento-grid hero-row">
-        <section class="card hero-card">
-          <div class="hero-top">
-            <img
-              id="avatar"
-              class="avatar"
-              src="https://github.com/reskimulud.png"
-              alt="reskimulud avatar"
-            />
+    <!-- Mobile Top Bar -->
+    <header class="mobile-topbar">
+      <button
+        type="button"
+        id="sidebar-toggle"
+        class="icon-btn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="sidebar"
+      >
+        ☰
+      </button>
+      <span class="mobile-brand">My "Gado-gado" Hub</span>
+      <button type="button" id="mobile-cmd-btn" class="icon-btn" aria-label="Open command palette">
+        ⌘K
+      </button>
+    </header>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <!-- Left Collapsible Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-head">
+          <a href="#overview" class="sidebar-brand">
+            <span class="brand-dot"></span>
             <div>
-              <div class="badge">
-                <span class="dot"></span>
-                <span id="sync-status">Daily GitHub Actions Sync</span>
+              <strong>Gado-gado Hub</strong>
+              <span>@reskimulud</span>
+            </div>
+          </a>
+          <button
+            type="button"
+            id="sidebar-close"
+            class="icon-btn mobile-only"
+            aria-label="Close navigation menu"
+          >
+            ✕
+          </button>
+        </div>
+
+        <button type="button" id="sidebar-cmd-btn" class="cmd-trigger">
+          <span>Quick jump…</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <nav class="side-nav">
+          <a href="#overview" class="nav-link active">Overview</a>
+          <a href="#metrics" class="nav-link">Metrics &amp; Graphs</a>
+          <a href="#now" class="nav-link">Now &amp; Quote</a>
+          <a href="#topics" class="nav-link">Topic Cloud</a>
+          <a href="#pages" class="nav-link">GitHub Pages</a>
+          <a href="#sites" class="nav-link">Other Live URLs</a>
+          <a href="#releases" class="nav-link">Releases &amp; Lab</a>
+          <a href="#activity" class="nav-link">Activity &amp; Gists</a>
+          <a href="#guestbook" class="nav-link">Guestbook</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <label for="theme-select" class="sidebar-label">Theme</label>
+          <select id="theme-select" class="theme-select" aria-label="Select theme">
+            <option value="midnight">Midnight</option>
+            <option value="tokyo">Tokyo Night</option>
+            <option value="catppuccin">Catppuccin</option>
+            <option value="amber">Retro Amber</option>
+          </select>
+
+          <div class="sidebar-links">
+            <a href="./feed.xml" target="_blank" rel="noopener noreferrer">RSS Feed ↗</a>
+            <a href="https://github.com/reskimulud/reskimulud.github.io" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="container">
+        <!-- Header / Hero Bento -->
+        <section id="overview" class="bento-grid hero-row scroll-section">
+          <div class="card hero-card">
+            <div class="hero-top">
+              <img
+                id="avatar"
+                class="avatar"
+                src="https://github.com/reskimulud.png"
+                alt="reskimulud avatar"
+                title="Click 5 times for a secret"
+              />
+              <div class="hero-meta">
+                <div class="badge">
+                  <span class="dot"></span>
+                  <span id="sync-status">Daily GitHub Actions Sync</span>
+                </div>
+                <h1>My "Gado-gado" Hub</h1>
+                <p class="handle">@reskimulud · github.io</p>
               </div>
-              <h1>My "Gado-gado" Hub</h1>
-              <p class="handle">@reskimulud · github.io</p>
+            </div>
+            <p id="profile-bio" class="bio">
+              Not a formal portfolio — just a digital playground, auto-synced GitHub Pages directory, stats, and random bits.
+            </p>
+            <div class="chip-links" id="social-links">
+              <a href="https://github.com/reskimulud" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://github.com/reskimulud/pawnstorm" target="_blank" rel="noopener noreferrer">Pawnstorm ↗</a>
+              <a href="https://pawnstorm-phi.vercel.app" target="_blank" rel="noopener noreferrer">Live Arena ↗</a>
+              <button type="button" id="surprise-btn" class="chip-btn">🎲 Surprise Me</button>
             </div>
           </div>
-          <p id="profile-bio" class="bio">
-            Not a formal portfolio — just a digital playground, auto-synced GitHub Pages directory, stats, and random bits.
+
+          <div class="card stats-card">
+            <h2 class="card-label">GITHUB SNAPSHOT</h2>
+            <div class="stats-grid">
+              <div class="stat">
+                <span class="stat-value" id="stat-repos">—</span>
+                <span class="stat-label">Public Repos</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="stat-stars">—</span>
+                <span class="stat-label">Total Stars</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="stat-followers">—</span>
+                <span class="stat-label">Followers</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="stat-pages">—</span>
+                <span class="stat-label">GH Pages</span>
+              </div>
+            </div>
+            <p class="meta" id="last-updated">Last sync: waiting for data…</p>
+          </div>
+        </section>
+
+        <!-- Open-Source GitHub Graphs & Widgets -->
+        <section id="metrics" class="card section-card scroll-section">
+          <div class="section-head">
+            <div>
+              <h2 class="card-label">OPEN-SOURCE METRICS</h2>
+              <h3 class="section-title">GitHub Overview &amp; Graphs</h3>
+            </div>
+          </div>
+
+          <div class="charts-row">
+            <div class="chart-box">
+              <img
+                class="fallback-hide"
+                src="https://github-stats-extended.vercel.app/api?username=reskimulud&show_icons=true&hide_border=true&bg_color=0f131b&title_color=38bdf8&icon_color=a78bfa&text_color=d1d5db"
+                alt="GitHub Stats Card for reskimulud"
+                loading="lazy"
+              />
+            </div>
+            <div class="chart-box">
+              <img
+                class="fallback-hide"
+                src="https://github-stats-extended.vercel.app/api/top-langs/?username=reskimulud&layout=compact&langs_count=8&hide_border=true&bg_color=0f131b&title_color=38bdf8&text_color=d1d5db"
+                alt="Top Languages Card for reskimulud"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="chart-box chart-wide">
+            <p class="chart-caption">Contribution Snake (Generated locally by GitHub Actions)</p>
+            <div class="scroll-x">
+              <img
+                id="snake-img"
+                class="snake-img fallback-hide"
+                src="./data/snake.svg"
+                alt="GitHub Contribution Snake animation"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="charts-row chart-wide">
+            <div class="chart-box">
+              <img
+                class="fallback-hide"
+                src="https://streak-stats.demolab.com?user=reskimulud&hide_border=true&background=0f131b&ring=38bdf8&fire=a78bfa&currStreakLabel=38bdf8&sideNums=f3f4f6&currStreakNum=f3f4f6&sideLabels=9ca3af&dates=9ca3af"
+                alt="GitHub Streak Stats for reskimulud"
+                loading="lazy"
+              />
+            </div>
+            <div class="chart-box">
+              <img
+                class="fallback-hide"
+                src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=reskimulud&bg_color=0f131b&color=d1d5db&line=38bdf8&point=a78bfa&area=true&hide_border=true&custom_title=31-Day%20Activity%20Graph"
+                alt="GitHub 31-Day Activity Graph for reskimulud"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="chart-box chart-wide">
+            <p class="chart-caption">Contribution Heatmap (Past Year)</p>
+            <div class="scroll-x">
+              <img
+                class="heatmap-img fallback-hide"
+                src="https://ghchart.rshah.org/38bdf8/reskimulud"
+                alt="GitHub Contribution Chart for reskimulud"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- Fun Corner: Now Card + Copyable Terminal + Daily Quote -->
+        <section id="now" class="bento-grid two-col scroll-section">
+          <div class="card">
+            <h2 class="card-label">NOW / CURRENTLY INTO</h2>
+            <h3 class="section-title">What's Cooking</h3>
+            <ul class="now-list">
+              <li><span>⚡</span> Tinkering with AI agents, MCP, and interactive web toys</li>
+              <li><span>🤖</span> Shipping native Android/Kotlin &amp; full-stack TypeScript stuff</li>
+              <li><span>☕</span> Status: it works on my machine. Nobody touch anything.</li>
+            </ul>
+            <blockquote class="quote-box">
+              <p id="daily-quote">“Replies arrive at roughly the speed of a Gradle sync.”</p>
+              <cite id="daily-quote-author">— reskimulud</cite>
+            </blockquote>
+          </div>
+
+          <div class="card terminal-card">
+            <div class="terminal-head">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="terminal-title">quick-copy.sh</span>
+              <button type="button" id="copy-cmd-btn" class="copy-btn">Copy</button>
+            </div>
+            <pre class="terminal-body"><code id="terminal-cmd">curl -sL https://reskimulud.github.io/data/github.json | jq '.profile'</code></pre>
+            <p class="terminal-note">
+              Peek at this hub's raw JSON snapshot straight from your terminal. Try the Konami code (↑↑↓↓←→←→BA) too.
+            </p>
+          </div>
+        </section>
+
+        <!-- Topic Cloud -->
+        <section id="topics" class="card section-card scroll-section">
+          <div class="section-head">
+            <div>
+              <h2 class="card-label">EXPLORE BY TOPIC</h2>
+              <h3 class="section-title">Topic Cloud</h3>
+            </div>
+            <button type="button" id="clear-topic-btn" class="chip-btn hidden">Clear filter</button>
+          </div>
+          <div id="topics-list" class="topic-cloud">
+            <p class="empty">Loading topics…</p>
+          </div>
+        </section>
+
+        <!-- GitHub Pages Auto-Directory -->
+        <section id="pages" class="card section-card scroll-section">
+          <div class="section-head">
+            <div>
+              <h2 class="card-label">AUTO-DIRECTORY</h2>
+              <h3 class="section-title">All GitHub Pages</h3>
+            </div>
+            <div class="controls-row">
+              <input
+                type="search"
+                id="pages-search"
+                class="search-input"
+                placeholder="Filter by repo, topic, or language…"
+                aria-label="Filter GitHub Pages"
+              />
+              <select id="pages-sort" class="control-select" aria-label="Sort GitHub Pages">
+                <option value="pushed">Recently Pushed</option>
+                <option value="stars">Most Stars</option>
+                <option value="name">A – Z</option>
+              </select>
+              <label class="toggle-chip">
+                <input type="checkbox" id="hide-archived" />
+                <span>Hide archived</span>
+              </label>
+            </div>
+          </div>
+          <div id="pages-list" class="pages-grid">
+            <p class="empty">Loading GitHub Pages…</p>
+          </div>
+        </section>
+
+        <!-- Other Repos with Live URLs -->
+        <section id="sites" class="card section-card scroll-section">
+          <div class="section-head">
+            <div>
+              <h2 class="card-label">OTHER LIVE URLS</h2>
+              <h3 class="section-title">Repositories with URLs</h3>
+            </div>
+            <input
+              type="search"
+              id="sites-search"
+              class="search-input"
+              placeholder="Filter live URLs…"
+              aria-label="Filter repositories with URLs"
+            />
+          </div>
+          <div id="sites-list" class="pages-grid">
+            <p class="empty">Loading live URLs…</p>
+          </div>
+        </section>
+
+        <!-- Releases & Pinned Lab + Languages -->
+        <section id="releases" class="bento-grid two-col scroll-section">
+          <div class="card">
+            <h2 class="card-label">RELEASE RADAR</h2>
+            <h3 class="section-title">Latest Releases</h3>
+            <div id="releases-list" class="mini-list">
+              <p class="empty">Loading releases…</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-label">TOP LANGUAGES</h2>
+            <h3 class="section-title">Language Breakdown</h3>
+            <div id="languages-list" class="lang-list">
+              <p class="empty">Loading language stats…</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Activity & Gists -->
+        <section id="activity" class="bento-grid two-col scroll-section">
+          <div class="card">
+            <h2 class="card-label">COMMIT PULSE</h2>
+            <h3 class="section-title">Recently Pushed</h3>
+            <div id="recent-list" class="mini-list">
+              <p class="empty">Loading activity…</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-label">SNIPPETS CORNER</h2>
+            <h3 class="section-title">Latest Gists</h3>
+            <div id="gists-list" class="mini-list">
+              <p class="empty">Loading gists…</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Guestbook (Giscus Placeholder - Zero Backend) -->
+        <section id="guestbook" class="card section-card scroll-section">
+          <div class="section-head">
+            <div>
+              <h2 class="card-label">GUESTBOOK</h2>
+              <h3 class="section-title">Leave a Note (via GitHub Discussions)</h3>
+            </div>
+          </div>
+          <p class="guestbook-note">
+            Enable <strong>Discussions</strong> on <code>reskimulud/reskimulud.github.io</code>, get your snippet from
+            <a href="https://giscus.app" target="_blank" rel="noopener noreferrer">giscus.app ↗</a>,
+            and paste the <code>&lt;script&gt;</code> inside <code>#giscus-container</code> to activate zero-backend comments.
           </p>
-          <div class="chip-links" id="social-links">
-            <a href="https://github.com/reskimulud" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="https://github.com/reskimulud/pawnstorm" target="_blank" rel="noopener noreferrer">Pawnstorm ↗</a>
-            <a href="https://pawnstorm-phi.vercel.app" target="_blank" rel="noopener noreferrer">Live Arena ↗</a>
-            <button type="button" id="surprise-btn" class="chip-btn">🎲 Surprise Me</button>
-          </div>
+          <div id="giscus-container"></div>
         </section>
 
-        <!-- Stats Snapshot -->
-        <section class="card stats-card">
-          <h2 class="card-label">GITHUB SNAPSHOT</h2>
-          <div class="stats-grid">
-            <div class="stat">
-              <span class="stat-value" id="stat-repos">—</span>
-              <span class="stat-label">Public Repos</span>
-            </div>
-            <div class="stat">
-              <span class="stat-value" id="stat-stars">—</span>
-              <span class="stat-label">Total Stars</span>
-            </div>
-            <div class="stat">
-              <span class="stat-value" id="stat-followers">—</span>
-              <span class="stat-label">Followers</span>
-            </div>
-            <div class="stat">
-              <span class="stat-value" id="stat-pages">—</span>
-              <span class="stat-label">GH Pages</span>
-            </div>
-          </div>
-          <p class="meta" id="last-updated">Last sync: waiting for data…</p>
-        </section>
-      </header>
+        <footer class="footer">
+          <span>My "Gado-gado" Hub · Static site synced daily via GitHub Actions. No client-side tokens.</span>
+          <a href="https://github.com/reskimulud/reskimulud.github.io" target="_blank" rel="noopener noreferrer">
+            Source Code ↗
+          </a>
+        </footer>
+      </main>
+    </div>
 
-      <!-- Open-Source GitHub Graphs & Widgets (Above Auto-Directory) -->
-      <section class="card section-card">
-        <div class="section-head">
-          <div>
-            <h2 class="card-label">OPEN-SOURCE METRICS</h2>
-            <h3 class="section-title">GitHub Overview &amp; Graphs</h3>
-          </div>
-        </div>
-
-        <div class="charts-row">
-          <div class="chart-box">
-            <img
-              src="https://github-stats-extended.vercel.app/api?username=reskimulud&show_icons=true&hide_border=true&bg_color=0f131b&title_color=38bdf8&icon_color=a78bfa&text_color=d1d5db"
-              alt="GitHub Stats Card for reskimulud"
-              loading="lazy"
-            />
-          </div>
-          <div class="chart-box">
-            <img
-              src="https://github-stats-extended.vercel.app/api/top-langs/?username=reskimulud&layout=compact&langs_count=8&hide_border=true&bg_color=0f131b&title_color=38bdf8&text_color=d1d5db"
-              alt="Top Languages Card for reskimulud"
-              loading="lazy"
-            />
-          </div>
-        </div>
-
-        <div class="chart-box chart-wide">
-          <p class="chart-caption">Contribution Snake (Generated locally by GitHub Actions)</p>
-          <img
-            id="snake-img"
-            src="./data/snake.svg"
-            alt="GitHub Contribution Snake animation"
-            class="snake-img"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="charts-row chart-wide">
-          <div class="chart-box">
-            <img
-              src="https://streak-stats.demolab.com?user=reskimulud&hide_border=true&background=0f131b&ring=38bdf8&fire=a78bfa&currStreakLabel=38bdf8&sideNums=f3f4f6&currStreakNum=f3f4f6&sideLabels=9ca3af&dates=9ca3af"
-              alt="GitHub Streak Stats for reskimulud"
-              loading="lazy"
-            />
-          </div>
-          <div class="chart-box">
-            <img
-              src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=reskimulud&bg_color=0f131b&color=d1d5db&line=38bdf8&point=a78bfa&area=true&hide_border=true&custom_title=31-Day%20Activity%20Graph"
-              alt="GitHub 31-Day Activity Graph for reskimulud"
-              loading="lazy"
-            />
-          </div>
-        </div>
-
-        <div class="chart-box chart-wide">
-          <p class="chart-caption">Contribution Heatmap (Past Year)</p>
-          <img
-            src="https://ghchart.rshah.org/38bdf8/reskimulud"
-            alt="GitHub Contribution Chart for reskimulud"
-            class="heatmap-img"
-            loading="lazy"
-          />
-        </div>
-      </section>
-
-      <!-- Fun Corner: Now Card + Copyable Terminal -->
-      <section class="bento-grid two-col">
-        <div class="card">
-          <h2 class="card-label">NOW / CURRENTLY INTO</h2>
-          <h3 class="section-title">What's Cooking</h3>
-          <ul class="now-list">
-            <li><span>⚡</span> Tinkering with AI agents, MCP, and interactive web toys</li>
-            <li><span>🤖</span> Shipping native Android/Kotlin &amp; full-stack TypeScript stuff</li>
-            <li><span>☕</span> Status: it works on my machine. Nobody touch anything.</li>
-          </ul>
-        </div>
-
-        <div class="card terminal-card">
-          <div class="terminal-head">
-            <div class="terminal-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <span class="terminal-title">quick-copy.sh</span>
-            <button type="button" id="copy-cmd-btn" class="copy-btn">Copy</button>
-          </div>
-          <pre class="terminal-body"><code id="terminal-cmd">curl -sL https://reskimulud.github.io/data/github.json | jq '.profile'</code></pre>
-          <p class="terminal-note">Peek at this hub's raw JSON snapshot straight from your terminal.</p>
-        </div>
-      </section>
-
-      <!-- Topic Cloud -->
-      <section class="card section-card">
-        <div class="section-head">
-          <div>
-            <h2 class="card-label">EXPLORE BY TOPIC</h2>
-            <h3 class="section-title">Topic Cloud</h3>
-          </div>
-          <button type="button" id="clear-topic-btn" class="chip-btn hidden">Clear filter</button>
-        </div>
-        <div id="topics-list" class="topic-cloud">
-          <p class="empty">Loading topics…</p>
-        </div>
-      </section>
-
-      <!-- GitHub Pages Auto-Directory -->
-      <section class="card section-card">
-        <div class="section-head">
-          <div>
-            <h2 class="card-label">AUTO-DIRECTORY</h2>
-            <h3 class="section-title">All GitHub Pages</h3>
-          </div>
+    <!-- Command Palette (Ctrl/Cmd + K) -->
+    <div id="cmd-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmd-dialog">
+        <div class="cmd-input-wrap">
           <input
             type="search"
-            id="pages-search"
-            class="search-input"
-            placeholder="Filter by repo, topic, or language…"
-            aria-label="Filter GitHub Pages"
+            id="cmd-input"
+            class="cmd-input"
+            placeholder="Jump to section, repo, or action…"
+            autocomplete="off"
           />
+          <button type="button" id="cmd-close" class="copy-btn">ESC</button>
         </div>
-        <div id="pages-list" class="pages-grid">
-          <p class="empty">Loading GitHub Pages…</p>
-        </div>
-      </section>
+        <div id="cmd-results" class="cmd-results"></div>
+      </div>
+    </div>
 
-      <!-- Other Repos with Live URLs -->
-      <section class="card section-card">
-        <div class="section-head">
-          <div>
-            <h2 class="card-label">OTHER LIVE URLS</h2>
-            <h3 class="section-title">Repositories with URLs</h3>
-          </div>
-          <input
-            type="search"
-            id="sites-search"
-            class="search-input"
-            placeholder="Filter live URLs…"
-            aria-label="Filter repositories with URLs"
-          />
-        </div>
-        <div id="sites-list" class="pages-grid">
-          <p class="empty">Loading live URLs…</p>
-        </div>
-      </section>
-
-      <!-- Middle Bento: Featured Lab + Languages -->
-      <section class="bento-grid two-col">
-        <div class="card">
-          <h2 class="card-label">NON-PAGES LAB</h2>
-          <h3 class="section-title">Pinned Highlights</h3>
-          <div class="mini-list">
-            <a class="mini-item" href="https://pawnstorm-phi.vercel.app" target="_blank" rel="noopener noreferrer">
-              <div>
-                <strong>Pawnstorm</strong>
-                <p>Human vs. AI strategy game arena via HTTP API &amp; MCP</p>
-              </div>
-              <span class="pill">Live</span>
-            </a>
-            <a class="mini-item" href="https://github.com/reskimulud/encrypted-datastore" target="_blank" rel="noopener noreferrer">
-              <div>
-                <strong>encrypted-datastore</strong>
-                <p>Android/Kotlin AES-256-GCM library on Maven Central</p>
-              </div>
-              <span class="pill">Kotlin</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-label">TOP LANGUAGES</h2>
-          <h3 class="section-title">Language Breakdown</h3>
-          <div id="languages-list" class="lang-list">
-            <p class="empty">Loading language stats…</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Bottom Bento: Recent Pushes + Gists -->
-      <section class="bento-grid two-col">
-        <div class="card">
-          <h2 class="card-label">COMMIT PULSE</h2>
-          <h3 class="section-title">Recently Pushed</h3>
-          <div id="recent-list" class="mini-list">
-            <p class="empty">Loading activity…</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-label">SNIPPETS CORNER</h2>
-          <h3 class="section-title">Latest Gists</h3>
-          <div id="gists-list" class="mini-list">
-            <p class="empty">Loading gists…</p>
-          </div>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <span>My "Gado-gado" Hub · Static site synced daily via GitHub Actions. No client-side tokens.</span>
-        <a href="https://github.com/reskimulud/reskimulud.github.io" target="_blank" rel="noopener noreferrer">
-          Source Code ↗
-        </a>
-      </footer>
-    </main>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
     <script src="./app.js" defer></script>
   </body>
