@@ -4,7 +4,7 @@ import path from "node:path";
 const USERNAME = process.env.GITHUB_USERNAME || "reskimulud";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const PAT = process.env.GH_PAT || "";
-const PRIVATE_TOPIC = "hub"; // Hanya private repo dengan topic ini yang ikut tampil
+const PRIVATE_TOPIC = "hub"; // Only private repos with this topic will be included
 
 const baseHeaders = {
   Accept: "application/vnd.github+json",
@@ -43,7 +43,7 @@ async function fetchAllRepos() {
     page += 1;
   }
 
-  // Filter keamanan: private repo hanya boleh ikut kalau punya topic PRIVATE_TOPIC
+  // Privacy guard: private repos are excluded unless explicitly tagged with PRIVATE_TOPIC
   return all.filter((r) => {
     if (!r.private) return true;
     const topics = Array.isArray(r.topics) ? r.topics : [];
@@ -52,7 +52,13 @@ async function fetchAllRepos() {
 }
 
 function isValidHttpUrl(url) {
-  return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+  if (typeof url !== "string") return false;
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
 }
 
 function normalizeUrl(raw) {
@@ -85,14 +91,13 @@ async function main() {
   const rootPagesRepo = `${USERNAME.toLowerCase()}.github.io`;
   const seenUrls = new Set([normalizeUrl(`https://${USERNAME}.github.io/`)]);
 
-  // 1. Semua GitHub Pages (public)
+  // 1. All public GitHub Pages
   const pages = publicRepos
     .filter((r) => r.has_pages && r.name.toLowerCase() !== rootPagesRepo)
     .map((r) => {
       const defaultPagesUrl = `https://${USERNAME}.github.io/${r.name}/`;
       const finalUrl = isValidHttpUrl(r.homepage) ? r.homepage.trim() : defaultPagesUrl;
 
-      // Daftarkan URL final dan URL default github.io agar tidak dobel di `sites`
       seenUrls.add(normalizeUrl(finalUrl));
       seenUrls.add(normalizeUrl(defaultPagesUrl));
 
@@ -100,7 +105,7 @@ async function main() {
         name: r.name,
         url: finalUrl,
         repoUrl: r.html_url,
-        description: r.description || "Tanpa deskripsi.",
+        description: r.description || "No description provided.",
         language: r.language || "Web",
         stars: r.stargazers_count || 0,
         pushedAt: r.pushed_at,
@@ -110,7 +115,7 @@ async function main() {
 
   const pageNames = new Set(pages.map((p) => p.name.toLowerCase()));
 
-  // 2. Repo lain (non-Pages) yang punya homepage URL unik
+  // 2. Other repos with a unique homepage URL (including opted-in private repos)
   const sites = sortedRepos
     .filter((r) => {
       if (!isValidHttpUrl(r.homepage)) return false;
@@ -126,14 +131,14 @@ async function main() {
       name: r.name,
       url: r.homepage.trim(),
       repoUrl: r.private ? null : r.html_url,
-      description: r.description || "Tanpa deskripsi.",
-      language: r.language || "Web",
+      description: r.description || "No description provided.",
+      language: r.private ? "Live" : r.language || "Web",
       stars: r.private ? 0 : r.stargazers_count || 0,
       pushedAt: r.pushed_at,
       isPrivate: Boolean(r.private),
     }));
 
-  // Distribusi bahasa hanya dari repo publik non-fork
+  // Public-only language distribution
   const langCount = {};
   for (const r of ownPublicRepos) {
     if (!r.language) continue;
@@ -149,17 +154,17 @@ async function main() {
       percent: Math.round((count / totalWithLang) * 100),
     }));
 
-  // 6 repo publik paling baru di-push
+  // 6 most recently pushed public repos
   const recent = ownPublicRepos.slice(0, 6).map((r) => ({
     name: r.name,
     url: r.html_url,
-    description: r.description || "Update terbaru di repository.",
+    description: r.description || "Recent update in this repository.",
     language: r.language || "Code",
     stars: r.stargazers_count || 0,
     pushedAt: r.pushed_at,
   }));
 
-  // Gist terbaru
+  // Latest public gists
   const recentGists = gists.slice(0, 5).map((g) => {
     const firstFile = Object.keys(g.files || {})[0] || "snippet";
     return {
@@ -179,7 +184,7 @@ async function main() {
       bio: profile.bio || "Digital playground & gado-gado hub.",
       location: profile.location || "Indonesia",
       htmlUrl: profile.html_url,
-      blog: profile.blog || "",
+      blog: isValidHttpUrl(profile.blog) ? profile.blog.trim() : "",
       publicRepos: profile.public_repos,
       followers: profile.followers,
       following: profile.following,
@@ -197,7 +202,7 @@ async function main() {
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
   console.log(
-    `Synced ${pages.length} GitHub Pages, ${sites.length} other URLs, & ${ownPublicRepos.length} public repos.`
+    `Synced ${pages.length} GitHub Pages, ${sites.length} other live URLs, and ${ownPublicRepos.length} public repos.`
   );
 }
 

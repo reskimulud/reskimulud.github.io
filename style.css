@@ -130,19 +130,23 @@ h1 {
   gap: 8px;
 }
 
-.chip-links a {
+.chip-links a,
+.chip-btn {
   text-decoration: none;
   color: var(--text);
+  font-family: inherit;
   font-size: 13px;
   font-weight: 500;
   padding: 7px 13px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border);
+  cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.chip-links a:hover {
+.chip-links a:hover,
+.chip-btn:hover {
   border-color: var(--border-hover);
   background: rgba(56, 189, 248, 0.12);
 }
@@ -287,6 +291,50 @@ h1 {
   white-space: nowrap;
 }
 
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.chart-box {
+  background: #0f131b;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.chart-box img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.chart-wide {
+  margin-top: 12px;
+}
+
+.chart-caption {
+  align-self: flex-start;
+  margin: 0 0 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.heatmap-img {
+  width: 100%;
+  min-width: 580px;
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
 .mini-list {
   display: flex;
   flex-direction: column;
@@ -383,7 +431,8 @@ h1 {
 
 @media (max-width: 780px) {
   .hero-row,
-  .two-col {
+  .two-col,
+  .charts-row {
     grid-template-columns: 1fr;
   }
 }

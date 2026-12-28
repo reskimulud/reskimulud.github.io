@@ -1,12 +1,22 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My "Gado-gado" Hub — @reskimulud</title>
     <meta
       name="description"
-      content="Kumpulan link GitHub Pages, eksperimen, GitHub snapshot, dan catatan random milik @reskimulud."
+      content="A casual collection of GitHub Pages, live experiments, GitHub stats, and random snippets by @reskimulud."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com https://github-readme-stats.vercel.app https://streak-stats.demolab.com https://ghchart.rshah.org https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev; connect-src 'self'; base-uri 'self'; form-action 'none';"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f3f4f6'%3E%3Cpath d='M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,12 +50,13 @@
             </div>
           </div>
           <p id="profile-bio" class="bio">
-            Bukan website portofolio — cuma taman bermain, direktori otomatis GitHub Pages, dan catatan random.
+            Not a formal portfolio — just a digital playground, auto-synced GitHub Pages directory, stats, and random bits.
           </p>
           <div class="chip-links" id="social-links">
-            <a href="https://github.com/reskimulud" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://github.com/reskimulud/pawnstorm" target="_blank" rel="noreferrer">Pawnstorm ↗</a>
-            <a href="https://pawnstorm-phi.vercel.app" target="_blank" rel="noreferrer">Live Arena ↗</a>
+            <a href="https://github.com/reskimulud" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://github.com/reskimulud/pawnstorm" target="_blank" rel="noopener noreferrer">Pawnstorm ↗</a>
+            <a href="https://pawnstorm-phi.vercel.app" target="_blank" rel="noopener noreferrer">Live Arena ↗</a>
+            <button type="button" id="surprise-btn" class="chip-btn">🎲 Surprise Me</button>
           </div>
         </section>
 
@@ -70,7 +81,7 @@
               <span class="stat-label">GH Pages</span>
             </div>
           </div>
-          <p class="meta" id="last-updated">Last sync: menunggu data…</p>
+          <p class="meta" id="last-updated">Last sync: waiting for data…</p>
         </section>
       </header>
 
@@ -79,31 +90,83 @@
         <div class="section-head">
           <div>
             <h2 class="card-label">AUTO-DIRECTORY</h2>
-            <h3 class="section-title">Semua GitHub Pages</h3>
+            <h3 class="section-title">All GitHub Pages</h3>
           </div>
           <input
             type="search"
             id="pages-search"
             class="search-input"
-            placeholder="Cari repo atau bahasa…"
-            aria-label="Cari GitHub Pages"
+            placeholder="Filter by repo or language…"
+            aria-label="Filter GitHub Pages"
           />
         </div>
         <div id="pages-list" class="pages-grid">
-          <p class="empty">Memuat daftar GitHub Pages…</p>
+          <p class="empty">Loading GitHub Pages…</p>
         </div>
       </section>
 
-      <!-- Repo Lain yang Punya URL -->
+      <!-- Open-Source GitHub Graphs & Widgets -->
+      <section class="card section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="card-label">OPEN-SOURCE METRICS</h2>
+            <h3 class="section-title">GitHub Overview &amp; Graphs</h3>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-box">
+            <img
+              src="https://github-readme-stats.vercel.app/api?username=reskimulud&show_icons=true&hide_border=true&bg_color=0f131b&title_color=38bdf8&icon_color=a78bfa&text_color=d1d5db"
+              alt="GitHub Stats Card for reskimulud"
+              loading="lazy"
+            />
+          </div>
+          <div class="chart-box">
+            <img
+              src="https://streak-stats.demolab.com?user=reskimulud&hide_border=true&background=0f131b&ring=38bdf8&fire=a78bfa&currStreakLabel=38bdf8&sideNums=f3f4f6&currStreakNum=f3f4f6&sideLabels=9ca3af&dates=9ca3af"
+              alt="GitHub Streak Stats for reskimulud"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="chart-box chart-wide">
+          <p class="chart-caption">Contribution Heatmap (Past Year)</p>
+          <img
+            src="https://ghchart.rshah.org/38bdf8/reskimulud"
+            alt="GitHub Contribution Chart for reskimulud"
+            class="heatmap-img"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="chart-box chart-wide">
+          <img
+            src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=reskimulud&bg_color=0f131b&color=d1d5db&line=38bdf8&point=a78bfa&area=true&hide_border=true&custom_title=31-Day%20Activity%20Graph"
+            alt="GitHub 31-Day Activity Graph for reskimulud"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <!-- Other Repos with Live URLs -->
       <section class="card section-card">
         <div class="section-head">
           <div>
             <h2 class="card-label">OTHER LIVE URLS</h2>
-            <h3 class="section-title">Repo dengan URL</h3>
+            <h3 class="section-title">Repositories with URLs</h3>
           </div>
+          <input
+            type="search"
+            id="sites-search"
+            class="search-input"
+            placeholder="Filter live URLs…"
+            aria-label="Filter repositories with URLs"
+          />
         </div>
         <div id="sites-list" class="pages-grid">
-          <p class="empty">Memuat daftar URL…</p>
+          <p class="empty">Loading live URLs…</p>
         </div>
       </section>
 
@@ -111,19 +174,19 @@
       <section class="bento-grid two-col">
         <div class="card">
           <h2 class="card-label">NON-PAGES LAB</h2>
-          <h3 class="section-title">Pin Pilihan</h3>
+          <h3 class="section-title">Pinned Highlights</h3>
           <div class="mini-list">
-            <a class="mini-item" href="https://pawnstorm-phi.vercel.app" target="_blank" rel="noreferrer">
+            <a class="mini-item" href="https://pawnstorm-phi.vercel.app" target="_blank" rel="noopener noreferrer">
               <div>
                 <strong>Pawnstorm</strong>
-                <p>Arena game strategi Human vs AI via HTTP API &amp; MCP</p>
+                <p>Human vs. AI strategy game arena via HTTP API &amp; MCP</p>
               </div>
               <span class="pill">Live</span>
             </a>
-            <a class="mini-item" href="https://github.com/reskimulud/encrypted-datastore" target="_blank" rel="noreferrer">
+            <a class="mini-item" href="https://github.com/reskimulud/encrypted-datastore" target="_blank" rel="noopener noreferrer">
               <div>
                 <strong>encrypted-datastore</strong>
-                <p>Library Android/Kotlin AES-256-GCM di Maven Central</p>
+                <p>Android/Kotlin AES-256-GCM library on Maven Central</p>
               </div>
               <span class="pill">Kotlin</span>
             </a>
@@ -132,9 +195,9 @@
 
         <div class="card">
           <h2 class="card-label">TOP LANGUAGES</h2>
-          <h3 class="section-title">Distribusi Bahasa</h3>
+          <h3 class="section-title">Language Breakdown</h3>
           <div id="languages-list" class="lang-list">
-            <p class="empty">Memuat statistik bahasa…</p>
+            <p class="empty">Loading language stats…</p>
           </div>
         </div>
       </section>
@@ -143,24 +206,24 @@
       <section class="bento-grid two-col">
         <div class="card">
           <h2 class="card-label">COMMIT PULSE</h2>
-          <h3 class="section-title">Baru Di-push</h3>
+          <h3 class="section-title">Recently Pushed</h3>
           <div id="recent-list" class="mini-list">
-            <p class="empty">Memuat aktivitas…</p>
+            <p class="empty">Loading activity…</p>
           </div>
         </div>
 
         <div class="card">
           <h2 class="card-label">SNIPPETS CORNER</h2>
-          <h3 class="section-title">Gist Terbaru</h3>
+          <h3 class="section-title">Latest Gists</h3>
           <div id="gists-list" class="mini-list">
-            <p class="empty">Memuat gist…</p>
+            <p class="empty">Loading gists…</p>
           </div>
         </div>
       </section>
 
       <footer class="footer">
-        <span>My "Gado-gado" Hub · Built static &amp; synced once a day via GitHub Actions.</span>
-        <a href="https://github.com/reskimulud/reskimulud.github.io" target="_blank" rel="noreferrer">
+        <span>My "Gado-gado" Hub · Static site synced daily via GitHub Actions. No client-side tokens.</span>
+        <a href="https://github.com/reskimulud/reskimulud.github.io" target="_blank" rel="noopener noreferrer">
           Source Code ↗
         </a>
       </footer>
