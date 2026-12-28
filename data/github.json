@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T07:08:26.647Z",
+  "updatedAt": "2026-12-28T07:30:26.836Z",
   "profile": {
     "login": "reskimulud",
     "name": "Reski Mulud Muchamad",
@@ -7,7 +7,7 @@
     "bio": "Android Engineer",
     "location": "Sukabumi, Indonesia",
     "htmlUrl": "https://github.com/reskimulud",
-    "blog": "reskimulud.my.id",
+    "blog": "",
     "publicRepos": 75,
     "followers": 59,
     "following": 70,
@@ -29,7 +29,7 @@
       "name": "modul-mobile-dev",
       "url": "https://reskimulud.github.io/modul-mobile-dev/",
       "repoUrl": "https://github.com/reskimulud/modul-mobile-dev",
-      "description": "Tanpa deskripsi.",
+      "description": "No description provided.",
       "language": "HTML",
       "stars": 1,
       "pushedAt": "2023-05-02T03:58:41Z",
@@ -39,7 +39,7 @@
       "name": "flowers",
       "url": "https://reskimulud.github.io/flowers/",
       "repoUrl": "https://github.com/reskimulud/flowers",
-      "description": "Tanpa deskripsi.",
+      "description": "No description provided.",
       "language": "CSS",
       "stars": 1,
       "pushedAt": "2023-04-30T13:52:53Z",
@@ -59,7 +59,7 @@
       "name": "pop-it",
       "url": "https://reskimulud.github.io/pop-it/",
       "repoUrl": "https://github.com/reskimulud/pop-it",
-      "description": "Tanpa deskripsi.",
+      "description": "No description provided.",
       "language": "CSS",
       "stars": 1,
       "pushedAt": "2022-11-12T07:08:29Z",
@@ -69,7 +69,7 @@
       "name": "my-portfolio",
       "url": "https://reskimulud.github.io/my-portfolio/",
       "repoUrl": "https://github.com/reskimulud/my-portfolio",
-      "description": "Tanpa deskripsi.",
+      "description": "No description provided.",
       "language": "JavaScript",
       "stars": 2,
       "pushedAt": "2022-07-10T14:44:12Z",
@@ -79,7 +79,7 @@
       "name": "oonline-simple-calculator",
       "url": "https://reskimulud.github.io/oonline-simple-calculator/",
       "repoUrl": "https://github.com/reskimulud/oonline-simple-calculator",
-      "description": "Tanpa deskripsi.",
+      "description": "No description provided.",
       "language": "HTML",
       "stars": 1,
       "pushedAt": "2021-08-28T12:49:25Z",
@@ -89,7 +89,7 @@
       "name": "Aplikasi-Login",
       "url": "https://reskimulud.github.io/Aplikasi-Login/",
       "repoUrl": "https://github.com/reskimulud/Aplikasi-Login",
-      "description": "Tanpa deskripsi.",
+      "description": "No description provided.",
       "language": "Web",
       "stars": 0,
       "pushedAt": "2021-08-25T07:36:09Z",
@@ -131,7 +131,7 @@
       "name": "notes-app-backend",
       "url": "https://notes-app-backend-zeta.vercel.app",
       "repoUrl": "https://github.com/reskimulud/notes-app-backend",
-      "description": "Tanpa deskripsi.",
+      "description": "No description provided.",
       "language": "JavaScript",
       "stars": 1,
       "pushedAt": "2023-05-18T15:32:44Z",
@@ -141,7 +141,7 @@
       "name": "open-music-api",
       "url": "https://reski-open-music-backend.herokuapp.com/",
       "repoUrl": "https://github.com/reskimulud/open-music-api",
-      "description": "Tanpa deskripsi.",
+      "description": "No description provided.",
       "language": "JavaScript",
       "stars": 4,
       "pushedAt": "2023-02-21T13:29:53Z",
@@ -181,7 +181,7 @@
       "name": "my-api",
       "url": "https://api.reskimulud.my.id",
       "repoUrl": "https://github.com/reskimulud/my-api",
-      "description": "Tanpa deskripsi.",
+      "description": "No description provided.",
       "language": "JavaScript",
       "stars": 2,
       "pushedAt": "2022-07-17T03:46:22Z",
@@ -312,20 +312,20 @@
   ],
   "recent": [
     {
+      "name": "reskimulud.github.io",
+      "url": "https://github.com/reskimulud/reskimulud.github.io",
+      "description": "Recent update in this repository.",
+      "language": "JavaScript",
+      "stars": 1,
+      "pushedAt": "2026-12-28T07:28:48Z"
+    },
+    {
       "name": "clickcue",
       "url": "https://github.com/reskimulud/clickcue",
       "description": "Open-source web app for building click tracks and voice cues for in-ear monitoring. Browser-based studio with Web Audio, Google TTS, offline PWA, and .mcue project files.",
       "language": "TypeScript",
       "stars": 3,
       "pushedAt": "2026-12-28T07:07:30Z"
-    },
-    {
-      "name": "reskimulud.github.io",
-      "url": "https://github.com/reskimulud/reskimulud.github.io",
-      "description": "Update terbaru di repository.",
-      "language": "JavaScript",
-      "stars": 1,
-      "pushedAt": "2026-12-28T07:06:59Z"
     },
     {
       "name": "reskimulud",
@@ -354,42 +354,11 @@
     {
       "name": "mankdrum",
       "url": "https://github.com/reskimulud/mankdrum",
-      "description": "Update terbaru di repository.",
+      "description": "Recent update in this repository.",
       "language": "Kotlin",
       "stars": 1,
       "pushedAt": "2025-07-10T21:45:36Z"
     }
   ],
-  "gists": [
-    {
-      "title": "FetchDeviceMarketingNameAndroid.kt",
-      "description": "FetchDeviceMarketingNameAndroid.kt",
-      "url": "https://gist.github.com/reskimulud/9ec042f29d97f574d64d973ce67c3a81",
-      "updatedAt": "2026-03-16T02:26:35Z"
-    },
-    {
-      "title": "MainActivity.kt",
-      "description": "Hide API Key in Android App",
-      "url": "https://gist.github.com/reskimulud/c5878e9cf7f3d63bda58df43126838ce",
-      "updatedAt": "2022-09-03T06:06:42Z"
-    },
-    {
-      "title": "Helpers.kt",
-      "description": "Helpers.kt",
-      "url": "https://gist.github.com/reskimulud/f9f81c2c27a4aab0d1e84d145c21682c",
-      "updatedAt": "2022-08-02T06:57:24Z"
-    },
-    {
-      "title": "AppExecutors.kt",
-      "description": "AppExecutors.kt",
-      "url": "https://gist.github.com/reskimulud/2a10cffaa7b3f2e6dcff55bcfe4fe8ad",
-      "updatedAt": "2022-04-27T07:10:56Z"
-    },
-    {
-      "title": "SplashScreenActivity.kt",
-      "description": "To create a splash screen in android",
-      "url": "https://gist.github.com/reskimulud/ad3f78f2b26327c6cba888840a07a788",
-      "updatedAt": "2022-04-11T12:47:10Z"
-    }
-  ]
+  "gists": []
 }
