@@ -305,6 +305,18 @@ function setupSidebar() {
   }
 }
 
+function setupScrollToTop() {
+  const btn = byId("scroll-top-btn");
+  const onScroll = () => {
+    btn.classList.toggle("hidden", window.scrollY < 320);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  onScroll();
+}
+
 function openSurprise() {
   const pool = [...allPages, ...allSites].filter((item) => safeUrl(item.url) !== "#");
   if (!pool.length) return;
@@ -324,6 +336,7 @@ function setupCommandPalette() {
     { label: "Go to Other Live URLs", meta: "Section", run: () => (location.hash = "#sites") },
     { label: "Go to Releases", meta: "Section", run: () => (location.hash = "#releases") },
     { label: "Go to Guestbook", meta: "Section", run: () => (location.hash = "#guestbook") },
+    { label: "Scroll to Top", meta: "Action", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
     { label: "Surprise Me (Random Repo)", meta: "Action", run: openSurprise },
     { label: "Theme: Midnight", meta: "Theme", run: () => applyTheme("midnight") },
     { label: "Theme: Tokyo Night", meta: "Theme", run: () => applyTheme("tokyo") },
@@ -443,6 +456,7 @@ async function init() {
   byId("theme-select").addEventListener("change", (e) => applyTheme(e.target.value));
 
   setupSidebar();
+  setupScrollToTop();
   setupCommandPalette();
   setupEasterEggs();
   setupImageFallbacks();

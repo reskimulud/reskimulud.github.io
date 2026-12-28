@@ -1,7 +1,7 @@
 :root,
 [data-theme="midnight"] {
   --bg: #0b0d12;
-  --sidebar-bg: rgba(13, 16, 23, 0.96);
+  --sidebar-bg: rgba(13, 16, 23, 0.98);
   --surface: rgba(20, 24, 33, 0.8);
   --surface-hover: rgba(30, 36, 49, 0.92);
   --border: rgba(255, 255, 255, 0.08);
@@ -15,7 +15,7 @@
 
 [data-theme="tokyo"] {
   --bg: #1a1b26;
-  --sidebar-bg: rgba(22, 22, 30, 0.97);
+  --sidebar-bg: rgba(22, 22, 30, 0.98);
   --surface: rgba(36, 40, 59, 0.78);
   --surface-hover: rgba(48, 53, 78, 0.92);
   --border: rgba(169, 177, 214, 0.14);
@@ -29,7 +29,7 @@
 
 [data-theme="catppuccin"] {
   --bg: #1e1e2e;
-  --sidebar-bg: rgba(24, 24, 37, 0.97);
+  --sidebar-bg: rgba(24, 24, 37, 0.98);
   --surface: rgba(49, 50, 68, 0.74);
   --surface-hover: rgba(69, 71, 90, 0.88);
   --border: rgba(205, 214, 244, 0.12);
@@ -43,7 +43,7 @@
 
 [data-theme="amber"] {
   --bg: #0f0d0a;
-  --sidebar-bg: rgba(18, 15, 11, 0.97);
+  --sidebar-bg: rgba(18, 15, 11, 0.98);
   --surface: rgba(29, 24, 18, 0.84);
   --surface-hover: rgba(43, 35, 25, 0.94);
   --border: rgba(251, 191, 36, 0.16);
@@ -102,11 +102,13 @@ body.party-mode {
   z-index: 0;
 }
 
-/* Mobile top bar */
+/* Mobile fixed top bar */
 .mobile-topbar {
   display: none;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 30;
   align-items: center;
   justify-content: space-between;
@@ -140,10 +142,8 @@ body.party-mode {
   border-color: var(--border-hover);
 }
 
-/* Shell & Sidebar */
+/* Shell & Sidebar (no z-index here so sidebar stays above backdrop) */
 .app-shell {
-  position: relative;
-  z-index: 1;
   display: flex;
   min-height: 100vh;
 }
@@ -318,6 +318,8 @@ body.party-mode {
 
 /* Main Container */
 .container {
+  position: relative;
+  z-index: 1;
   margin-left: var(--sidebar-width);
   width: calc(100% - var(--sidebar-width));
   max-width: 1120px;
@@ -913,6 +915,34 @@ h1 {
   color: var(--accent);
 }
 
+/* Scroll to Top Button */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 25;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sidebar-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* Command Palette */
 .cmd-modal {
   position: fixed;
@@ -993,7 +1023,7 @@ h1 {
 
 .toast {
   position: fixed;
-  bottom: 20px;
+  bottom: 72px;
   right: 20px;
   z-index: 70;
   background: var(--sidebar-bg);
@@ -1032,11 +1062,11 @@ h1 {
   .container {
     margin-left: 0;
     width: 100%;
-    padding: 18px 14px 48px;
+    padding: 76px 14px 48px;
   }
 
   .scroll-section {
-    scroll-margin-top: 72px;
+    scroll-margin-top: 76px;
   }
 
   .hero-row,
