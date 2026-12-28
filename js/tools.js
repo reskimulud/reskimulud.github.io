@@ -239,16 +239,13 @@ export function setupPomodoro(closeRight) {
   return { openModal };
 }
 
-/* Playful Cute Cursor + Sparkle Trail (Desktop Only) */
-export function setupCuteCursor() {
+/* Developer-style Cursor (Desktop Only) */
+export function setupDevCursor() {
   const toggleBtn = byId("cursor-toggle-btn");
-  const layer = byId("cursor-sparkle-layer");
-  const glyphs = ["✦", "✧", "•", "⋆"];
-  const colors = ["var(--accent)", "var(--accent-2)", "#f5c2e7", "#fbbf24"];
 
   let enabled = true;
   try {
-    const saved = localStorage.getItem("gado-cute-cursor");
+    const saved = localStorage.getItem("gado-dev-cursor");
     if (saved === "0") enabled = false;
   } catch {
     // ignore
@@ -256,11 +253,11 @@ export function setupCuteCursor() {
 
   const apply = (state) => {
     enabled = state;
-    document.body.classList.toggle("cute-cursor", enabled);
+    document.body.classList.toggle("dev-cursor", enabled);
     toggleBtn.setAttribute("aria-pressed", String(enabled));
     toggleBtn.textContent = enabled ? "ON" : "OFF";
     try {
-      localStorage.setItem("gado-cute-cursor", enabled ? "1" : "0");
+      localStorage.setItem("gado-dev-cursor", enabled ? "1" : "0");
     } catch {
       // ignore
     }
@@ -268,28 +265,6 @@ export function setupCuteCursor() {
 
   toggleBtn.addEventListener("click", () => apply(!enabled));
   apply(enabled);
-
-  let lastSpawn = 0;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  document.addEventListener(
-    "pointermove",
-    (e) => {
-      if (!enabled || !finePointer.matches) return;
-      const now = performance.now();
-      if (now - lastSpawn < 55) return;
-      lastSpawn = now;
-
-      const dot = document.createElement("span");
-      dot.className = "cursor-sparkle";
-      dot.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-      dot.style.left = `${e.clientX}px`;
-      dot.style.top = `${e.clientY}px`;
-      dot.style.color = colors[Math.floor(Math.random() * colors.length)];
-      layer.appendChild(dot);
-      setTimeout(() => dot.remove(), 680);
-    },
-    { passive: true }
-  );
 
   return { toggle: () => apply(!enabled) };
 }

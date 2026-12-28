@@ -127,49 +127,27 @@ body.party-mode {
   filter: hue-rotate(42deg) saturate(1.25);
 }
 
-/* Playful Cute Cursor (desktop fine pointers only) */
+/* Developer-style Cursor (desktop fine pointers only) */
 @media (hover: hover) and (pointer: fine) {
-  body.cute-cursor {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3l14 9-6.2 1.4L9.2 20z' fill='%2338bdf8' stroke='%230b0d12' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M19 4l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z' fill='%23f5c2e7'/%3E%3C/svg%3E") 4 3, auto;
+  body.dev-cursor {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2v17l4.6-4.4 3.2 6.4 2.6-1.2-3.3-6.3 6.4-.4z' fill='%230b0d12' stroke='%2338bdf8' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, default;
   }
 
-  body.cute-cursor a,
-  body.cute-cursor button,
-  body.cute-cursor select,
-  body.cute-cursor label,
-  body.cute-cursor input[type="range"],
-  body.cute-cursor input[type="checkbox"],
-  body.cute-cursor [role="button"] {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M13 2l2.4 6.2L22 10.6l-6.6 2.4L13 20l-2.4-7L4 10.6l6.6-2.4z' fill='%23fbbf24' stroke='%230b0d12' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 13 11, pointer;
+  body.dev-cursor a,
+  body.dev-cursor button,
+  body.dev-cursor select,
+  body.dev-cursor label,
+  body.dev-cursor summary,
+  body.dev-cursor input[type="range"],
+  body.dev-cursor input[type="checkbox"],
+  body.dev-cursor [role="button"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2v17l4.6-4.4 3.2 6.4 2.6-1.2-3.3-6.3 6.4-.4z' fill='%230b0d12' stroke='%23a78bfa' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
   }
-}
 
-.cursor-sparkle-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 90;
-  overflow: hidden;
-}
-
-.cursor-sparkle {
-  position: fixed;
-  pointer-events: none;
-  font-size: 11px;
-  line-height: 1;
-  user-select: none;
-  will-change: transform, opacity;
-  animation: sparkle-fade 0.65s ease-out forwards;
-}
-
-@keyframes sparkle-fade {
-  0% {
-    opacity: 0.95;
-    transform: translate(-50%, -50%) scale(1) rotate(0deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, calc(-50% - 16px)) scale(0.3) rotate(45deg);
+  body.dev-cursor input[type="text"],
+  body.dev-cursor input[type="search"],
+  body.dev-cursor textarea {
+    cursor: text;
   }
 }
 

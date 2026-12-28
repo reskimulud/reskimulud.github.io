@@ -172,7 +172,7 @@ export function setupCommandPalette({
     { label: "Open Pomodoro Timer", meta: "Tool", run: openPomodoro },
     { label: "Open Mini Typing Test", meta: "Tool", run: openTyping },
     { label: "Toggle Lofi Radio", meta: "Audio", run: toggleLofi },
-    { label: "Toggle Cute Cursor", meta: "UI", run: toggleCursor },
+    { label: "Toggle Dev Cursor", meta: "UI", run: toggleCursor },
     { label: "Scroll to Top", meta: "Action", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
     { label: "Surprise Me (Random Repo)", meta: "Action", run: openSurprise },
     { label: "Theme: Midnight", meta: "Theme", run: () => applyTheme("midnight") },

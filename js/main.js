@@ -8,7 +8,7 @@ import {
   setupEasterEggs,
   setupImageFallbacks,
 } from "./navigation.js";
-import { setupLofiRadio, setupPomodoro, setupCuteCursor } from "./tools.js";
+import { setupLofiRadio, setupPomodoro, setupDevCursor } from "./tools.js";
 import { setupTypingTest } from "./typing.js";
 
 async function init() {
@@ -27,7 +27,7 @@ async function init() {
   const lofi = setupLofiRadio();
   const pomo = setupPomodoro(closeRight);
   const typing = setupTypingTest(closeRight);
-  const cursor = setupCuteCursor();
+  const cursor = setupDevCursor();
   setupCommandPalette({
     openPomodoro: pomo.openModal,
     openTyping: typing.openModal,
