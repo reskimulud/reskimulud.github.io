@@ -1,7 +1,7 @@
 import { byId } from "./utils.js";
 
 const CAT_STORAGE_KEY = "gado-cat";
-export const CAT_WIDTH = 64;
+export const CAT_WIDTH = 76;
 const MIN_SPEED = 45;
 const MAX_SPEED = 70;
 const CAT_LINES = ["meow", "mrrp", "purr…", "feed me commits", "npm i treats", "pet me again"];

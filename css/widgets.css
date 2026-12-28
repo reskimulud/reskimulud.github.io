@@ -768,16 +768,20 @@
 
 /* Wandering Cat */
 .site-cat {
+  --cat-orange: #f59e0b;
+  --cat-white: #f8fafc;
+  --cat-stripe: #b45309;
+  --cat-pink: #fda4af;
+  --cat-dark: #111827;
   position: fixed;
   left: 0;
   bottom: 6px;
   z-index: 100;
-  width: 60px;
-  height: 40px;
+  width: 72px;
+  height: 48px;
   padding: 0;
   border: none;
   background: none;
-  color: color-mix(in srgb, var(--text) 82%, transparent);
   cursor: pointer;
   overflow: visible;
   will-change: transform;
@@ -793,8 +797,8 @@
 
 .cat-sprite {
   display: block;
-  width: 60px;
-  height: 40px;
+  width: 72px;
+  height: 48px;
 }
 
 .cat-sprite svg {
@@ -821,24 +825,60 @@
   animation: cat-tail 2.2s ease-in-out infinite alternate;
 }
 
-.cat-collar {
-  stroke: var(--accent);
+.cat-orange {
+  fill: var(--cat-orange);
+}
+
+.cat-orange-stroke {
+  fill: none;
+  stroke: var(--cat-orange);
+  stroke-linecap: round;
+}
+
+.cat-white {
+  fill: var(--cat-white);
+}
+
+.cat-pink {
+  fill: var(--cat-pink);
+}
+
+.cat-stripe-line {
+  fill: none;
+  stroke: var(--cat-stripe);
+  stroke-linecap: round;
+}
+
+.cat-dark-line {
+  fill: none;
+  stroke: var(--cat-dark);
+  stroke-linecap: round;
+}
+
+.cat-whisker {
+  fill: none;
+  stroke: var(--cat-white);
+  stroke-linecap: round;
+  opacity: 0.8;
 }
 
 .cat-eye {
-  fill: #0b0d12;
   transform-box: fill-box;
   transform-origin: center;
   animation: cat-blink 5.5s infinite;
 }
 
-.cat-sleep-eye {
-  stroke: #0b0d12;
-  fill: none;
+.cat-eye-pupil {
+  fill: var(--cat-dark);
 }
 
-.cat-nose {
-  fill: var(--accent-2);
+.cat-eye-shine {
+  fill: var(--cat-white);
+}
+
+.cat-sleep-eye {
+  stroke: var(--cat-dark);
+  fill: none;
 }
 
 .cat-leg {
