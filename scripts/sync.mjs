@@ -3,19 +3,23 @@ import path from "node:path";
 
 const USERNAME = process.env.GITHUB_USERNAME || "reskimulud";
 const TOKEN = process.env.GITHUB_TOKEN || "";
+const PAT = process.env.GH_PAT || "";
+const PRIVATE_TOPIC = "hub"; // Hanya private repo dengan topic ini yang ikut tampil
 
 const baseHeaders = {
   Accept: "application/vnd.github+json",
   "User-Agent": "reskimulud-gado-gado-hub",
 };
 
-const authHeaders = {
+const makeAuthHeaders = (token) => ({
   ...baseHeaders,
-  ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
-};
+  ...(token ? { Authorization: `Bearer ${token}` } : {}),
+});
 
-async function fetchJson(url, useAuth = true) {
-  const res = await fetch(url, { headers: useAuth ? authHeaders : baseHeaders });
+async function fetchJson(url, token = TOKEN) {
+  const res = await fetch(url, {
+    headers: token ? makeAuthHeaders(token) : baseHeaders,
+  });
   if (!res.ok) {
     const body = await res.text();
     throw new Error(`GitHub API ${res.status} for ${url}: ${body}`);
@@ -26,52 +30,112 @@ async function fetchJson(url, useAuth = true) {
 async function fetchAllRepos() {
   const all = [];
   let page = 1;
+  const usePat = Boolean(PAT);
+  const endpoint = usePat
+    ? `https://api.github.com/user/repos?affiliation=owner&visibility=all&per_page=100&sort=pushed`
+    : `https://api.github.com/users/${USERNAME}/repos?type=owner&per_page=100&sort=pushed`;
+
   while (true) {
-    const batch = await fetchJson(
-      `https://api.github.com/users/${USERNAME}/repos?per_page=100&page=${page}&sort=pushed&type=owner`
-    );
+    const batch = await fetchJson(`${endpoint}&page=${page}`, usePat ? PAT : TOKEN);
     if (!Array.isArray(batch) || batch.length === 0) break;
     all.push(...batch);
     if (batch.length < 100) break;
     page += 1;
   }
-  return all;
+
+  // Filter keamanan: private repo hanya boleh ikut kalau punya topic PRIVATE_TOPIC
+  return all.filter((r) => {
+    if (!r.private) return true;
+    const topics = Array.isArray(r.topics) ? r.topics : [];
+    return topics.includes(PRIVATE_TOPIC);
+  });
+}
+
+function isValidHttpUrl(url) {
+  return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+}
+
+function normalizeUrl(raw) {
+  try {
+    const u = new URL(raw.trim());
+    const pathname = u.pathname.replace(/\/+$/, "");
+    return `${u.hostname.toLowerCase()}${pathname}${u.search}`;
+  } catch {
+    return raw.trim().toLowerCase().replace(/\/+$/, "");
+  }
 }
 
 async function main() {
   const [profile, repos, gists] = await Promise.all([
     fetchJson(`https://api.github.com/users/${USERNAME}`),
     fetchAllRepos(),
-    fetchJson(`https://api.github.com/users/${USERNAME}/gists?per_page=6`, false).catch((err) => {
+    fetchJson(`https://api.github.com/users/${USERNAME}/gists?per_page=6`, "").catch((err) => {
       console.warn("Skip gists:", err.message);
       return [];
     }),
   ]);
 
-  const ownRepos = repos.filter((r) => !r.fork);
-  const totalStars = ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-  const totalForks = ownRepos.reduce((sum, r) => sum + (r.forks_count || 0), 0);
+  const sortedRepos = [...repos].sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+  const publicRepos = sortedRepos.filter((r) => !r.private);
+  const ownPublicRepos = publicRepos.filter((r) => !r.fork);
 
-  // Auto-detect semua GitHub Pages (kecuali repo root github.io sendiri)
-  const pages = repos
-    .filter((r) => r.has_pages && r.name.toLowerCase() !== `${USERNAME.toLowerCase()}.github.io`)
-    .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
+  const totalStars = ownPublicRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+  const totalForks = ownPublicRepos.reduce((sum, r) => sum + (r.forks_count || 0), 0);
+
+  const rootPagesRepo = `${USERNAME.toLowerCase()}.github.io`;
+  const seenUrls = new Set([normalizeUrl(`https://${USERNAME}.github.io/`)]);
+
+  // 1. Semua GitHub Pages (public)
+  const pages = publicRepos
+    .filter((r) => r.has_pages && r.name.toLowerCase() !== rootPagesRepo)
+    .map((r) => {
+      const defaultPagesUrl = `https://${USERNAME}.github.io/${r.name}/`;
+      const finalUrl = isValidHttpUrl(r.homepage) ? r.homepage.trim() : defaultPagesUrl;
+
+      // Daftarkan URL final dan URL default github.io agar tidak dobel di `sites`
+      seenUrls.add(normalizeUrl(finalUrl));
+      seenUrls.add(normalizeUrl(defaultPagesUrl));
+
+      return {
+        name: r.name,
+        url: finalUrl,
+        repoUrl: r.html_url,
+        description: r.description || "Tanpa deskripsi.",
+        language: r.language || "Web",
+        stars: r.stargazers_count || 0,
+        pushedAt: r.pushed_at,
+        isPrivate: false,
+      };
+    });
+
+  const pageNames = new Set(pages.map((p) => p.name.toLowerCase()));
+
+  // 2. Repo lain (non-Pages) yang punya homepage URL unik
+  const sites = sortedRepos
+    .filter((r) => {
+      if (!isValidHttpUrl(r.homepage)) return false;
+      if (pageNames.has(r.name.toLowerCase())) return false;
+      if (r.name.toLowerCase() === rootPagesRepo) return false;
+
+      const key = normalizeUrl(r.homepage);
+      if (seenUrls.has(key)) return false;
+      seenUrls.add(key);
+      return true;
+    })
     .map((r) => ({
       name: r.name,
-      url:
-        r.homepage && r.homepage.startsWith("http")
-          ? r.homepage
-          : `https://${USERNAME}.github.io/${r.name}/`,
-      repoUrl: r.html_url,
+      url: r.homepage.trim(),
+      repoUrl: r.private ? null : r.html_url,
       description: r.description || "Tanpa deskripsi.",
       language: r.language || "Web",
-      stars: r.stargazers_count || 0,
+      stars: r.private ? 0 : r.stargazers_count || 0,
       pushedAt: r.pushed_at,
+      isPrivate: Boolean(r.private),
     }));
 
-  // Hitung distribusi bahasa dari repo non-fork
+  // Distribusi bahasa hanya dari repo publik non-fork
   const langCount = {};
-  for (const r of ownRepos) {
+  for (const r of ownPublicRepos) {
     if (!r.language) continue;
     langCount[r.language] = (langCount[r.language] || 0) + 1;
   }
@@ -85,18 +149,15 @@ async function main() {
       percent: Math.round((count / totalWithLang) * 100),
     }));
 
-  // 6 repo paling baru di-push
-  const recent = ownRepos
-    .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
-    .slice(0, 6)
-    .map((r) => ({
-      name: r.name,
-      url: r.html_url,
-      description: r.description || "Update terbaru di repository.",
-      language: r.language || "Code",
-      stars: r.stargazers_count || 0,
-      pushedAt: r.pushed_at,
-    }));
+  // 6 repo publik paling baru di-push
+  const recent = ownPublicRepos.slice(0, 6).map((r) => ({
+    name: r.name,
+    url: r.html_url,
+    description: r.description || "Update terbaru di repository.",
+    language: r.language || "Code",
+    stars: r.stargazers_count || 0,
+    pushedAt: r.pushed_at,
+  }));
 
   // Gist terbaru
   const recentGists = gists.slice(0, 5).map((g) => {
@@ -126,6 +187,7 @@ async function main() {
       totalForks,
     },
     pages,
+    sites,
     languages,
     recent,
     gists: recentGists,
@@ -134,7 +196,9 @@ async function main() {
   const outPath = path.join(process.cwd(), "data", "github.json");
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
-  console.log(`Synced ${pages.length} GitHub Pages & ${ownRepos.length} repos.`);
+  console.log(
+    `Synced ${pages.length} GitHub Pages, ${sites.length} other URLs, & ${ownPublicRepos.length} public repos.`
+  );
 }
 
 main().catch((err) => {

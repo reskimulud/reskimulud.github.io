@@ -21,6 +21,7 @@ jobs:
       - name: Fetch GitHub data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
           GITHUB_USERNAME: reskimulud
         run: node scripts/sync.mjs
 

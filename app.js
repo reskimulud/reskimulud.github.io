@@ -48,6 +48,33 @@ function renderPages(items) {
     .join("");
 }
 
+function renderSites(items) {
+  const container = byId("sites-list");
+  if (!items.length) {
+    container.innerHTML = `<p class="empty">Belum ada repo lain dengan URL.</p>`;
+    return;
+  }
+
+  container.innerHTML = items
+    .map(
+      (s) => `
+      <a class="page-tile" href="${escapeHtml(s.url)}" target="_blank" rel="noreferrer">
+        <div>
+          <div class="page-tile-top">
+            <strong>${escapeHtml(s.name)}</strong>
+            <span class="pill">${s.isPrivate ? "Private" : escapeHtml(s.language)}</span>
+          </div>
+          <p>${escapeHtml(s.description)}</p>
+        </div>
+        <div class="page-tile-foot">
+          <span>${s.isPrivate ? "Live only" : `★ ${s.stars}`}</span>
+          <span>${formatDate(s.pushedAt)} ↗</span>
+        </div>
+      </a>`
+    )
+    .join("");
+}
+
 function renderLanguages(items) {
   const container = byId("languages-list");
   if (!items.length) {
@@ -139,6 +166,7 @@ async function init() {
     allPages = data.pages || [];
     byId("stat-pages").textContent = allPages.length;
     renderPages(allPages);
+    renderSites(data.sites || []);
     renderLanguages(data.languages || []);
     renderRecent(data.recent || []);
     renderGists(data.gists || []);
