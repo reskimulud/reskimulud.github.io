@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>My &quot;Gado-gado&quot; Hub — @reskimulud</title>
+    <link>https://reskimulud.github.io</link>
+    <description>Daily synced GitHub repos, releases, and experiments by @reskimulud.</description>
+    <lastBuildDate>Mon, 28 Dec 2026 08:00:12 GMT</lastBuildDate>
+    <item>
+      <title>[Repo] reskimulud.github.io</title>
+      <link>https://github.com/reskimulud/reskimulud.github.io</link>
+      <description>Recent update in this repository.</description>
+      <pubDate>Mon, 28 Dec 2026 07:56:59 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/reskimulud/reskimulud.github.io#2026-12-28T07:56:59Z</guid>
+    </item>
+    <item>
+      <title>[Repo] clickcue</title>
+      <link>https://github.com/reskimulud/clickcue</link>
+      <description>Open-source web app for building click tracks and voice cues for in-ear monitoring. Browser-based studio with Web Audio, Google TTS, offline PWA, and .mcue project files.</description>
+      <pubDate>Mon, 28 Dec 2026 07:52:44 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/reskimulud/clickcue#2026-12-28T07:52:44Z</guid>
+    </item>
+    <item>
+      <title>[Repo] reskimulud</title>
+      <link>https://github.com/reskimulud/reskimulud</link>
+      <description>This repository is used for my GitHub profile configuration. It contains a summary of my personal data and also contains my interest in technology or IT.  If you want to make the same as what I made, don&apos;t forget to leave a trail by giving a star</description>
+      <pubDate>Sat, 26 Dec 2026 07:03:29 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/reskimulud/reskimulud#2026-12-26T07:03:29Z</guid>
+    </item>
+    <item>
+      <title>[Repo] pawnstorm</title>
+      <link>https://github.com/reskimulud/pawnstorm</link>
+      <description>Serverless arena where humans and AI agents play six games - chess, poker, Ultimate Tic-Tac-Toe, Battleship, Connect Four and Congklak - against each other or built-in bots. Real clocks, per-game Elo leaderboards, replays, HTTP API and MCP tools.</description>
+      <pubDate>Wed, 23 Dec 2026 13:16:14 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/reskimulud/pawnstorm#2026-12-23T13:16:14Z</guid>
+    </item>
+    <item>
+      <title>[Release] encrypted-datastore v0.4.0</title>
+      <link>https://github.com/reskimulud/encrypted-datastore/releases/tag/v0.4.0</link>
+      <description>v0.4.0</description>
+      <pubDate>Wed, 18 Nov 2026 14:02:35 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/reskimulud/encrypted-datastore/releases/tag/v0.4.0</guid>
+    </item>
+    <item>
+      <title>[Repo] encrypted-datastore</title>
+      <link>https://github.com/reskimulud/encrypted-datastore</link>
+      <description>Encrypted typed DataStore for Kotlin and Android: an androidx.datastore Serializer that encrypts kotlinx.serialization objects with AES-GCM, supports JSON and ProtoBuf, Android Keystore keys, and legacy 0.2.0/0.0.3 data.</description>
+      <pubDate>Wed, 18 Nov 2026 14:02:34 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/reskimulud/encrypted-datastore#2026-11-18T14:02:34Z</guid>
+    </item>
+    <item>
+      <title>[Repo] mankdrum</title>
+      <link>https://github.com/reskimulud/mankdrum</link>
+      <description>Recent update in this repository.</description>
+      <pubDate>Thu, 10 Jul 2025 21:45:36 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/reskimulud/mankdrum#2025-07-10T21:45:36Z</guid>
+    </item>
+  </channel>
+</rss>
