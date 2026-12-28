@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My "Gado-gado" Hub — @reskimulud</title>
+    <meta
+      name="description"
+      content="Kumpulan link GitHub Pages, eksperimen, GitHub snapshot, dan catatan random milik @reskimulud."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <main class="container">
+      <!-- Header / Hero Bento -->
+      <header class="bento-grid hero-row">
+        <section class="card hero-card">
+          <div class="hero-top">
+            <img
+              id="avatar"
+              class="avatar"
+              src="https://github.com/reskimulud.png"
+              alt="reskimulud avatar"
+            />
+            <div>
+              <div class="badge">
+                <span class="dot"></span>
+                <span id="sync-status">Daily GitHub Actions Sync</span>
+              </div>
+              <h1>My "Gado-gado" Hub</h1>
+              <p class="handle">@reskimulud · github.io</p>
+            </div>
+          </div>
+          <p id="profile-bio" class="bio">
+            Bukan website portofolio — cuma taman bermain, direktori otomatis GitHub Pages, dan catatan random.
+          </p>
+          <div class="chip-links" id="social-links">
+            <a href="https://github.com/reskimulud" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://github.com/reskimulud/pawnstorm" target="_blank" rel="noreferrer">Pawnstorm ↗</a>
+            <a href="https://pawnstorm-phi.vercel.app" target="_blank" rel="noreferrer">Live Arena ↗</a>
+          </div>
+        </section>
+
+        <!-- Stats Snapshot -->
+        <section class="card stats-card">
+          <h2 class="card-label">GITHUB SNAPSHOT</h2>
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat-value" id="stat-repos">—</span>
+              <span class="stat-label">Public Repos</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="stat-stars">—</span>
+              <span class="stat-label">Total Stars</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="stat-followers">—</span>
+              <span class="stat-label">Followers</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="stat-pages">—</span>
+              <span class="stat-label">GH Pages</span>
+            </div>
+          </div>
+          <p class="meta" id="last-updated">Last sync: menunggu data…</p>
+        </section>
+      </header>
+
+      <!-- GitHub Pages Auto-Directory -->
+      <section class="card section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="card-label">AUTO-DIRECTORY</h2>
+            <h3 class="section-title">Semua GitHub Pages</h3>
+          </div>
+          <input
+            type="search"
+            id="pages-search"
+            class="search-input"
+            placeholder="Cari repo atau bahasa…"
+            aria-label="Cari GitHub Pages"
+          />
+        </div>
+        <div id="pages-list" class="pages-grid">
+          <p class="empty">Memuat daftar GitHub Pages…</p>
+        </div>
+      </section>
+
+      <!-- Middle Bento: Featured Lab + Languages -->
+      <section class="bento-grid two-col">
+        <div class="card">
+          <h2 class="card-label">NON-PAGES LAB</h2>
+          <h3 class="section-title">Pin Pilihan</h3>
+          <div class="mini-list">
+            <a class="mini-item" href="https://pawnstorm-phi.vercel.app" target="_blank" rel="noreferrer">
+              <div>
+                <strong>Pawnstorm</strong>
+                <p>Arena game strategi Human vs AI via HTTP API &amp; MCP</p>
+              </div>
+              <span class="pill">Live</span>
+            </a>
+            <a class="mini-item" href="https://github.com/reskimulud/encrypted-datastore" target="_blank" rel="noreferrer">
+              <div>
+                <strong>encrypted-datastore</strong>
+                <p>Library Android/Kotlin AES-256-GCM di Maven Central</p>
+              </div>
+              <span class="pill">Kotlin</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-label">TOP LANGUAGES</h2>
+          <h3 class="section-title">Distribusi Bahasa</h3>
+          <div id="languages-list" class="lang-list">
+            <p class="empty">Memuat statistik bahasa…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Bento: Recent Pushes + Gists -->
+      <section class="bento-grid two-col">
+        <div class="card">
+          <h2 class="card-label">COMMIT PULSE</h2>
+          <h3 class="section-title">Baru Di-push</h3>
+          <div id="recent-list" class="mini-list">
+            <p class="empty">Memuat aktivitas…</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-label">SNIPPETS CORNER</h2>
+          <h3 class="section-title">Gist Terbaru</h3>
+          <div id="gists-list" class="mini-list">
+            <p class="empty">Memuat gist…</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>My "Gado-gado" Hub · Built static &amp; synced once a day via GitHub Actions.</span>
+        <a href="https://github.com/reskimulud/reskimulud.github.io" target="_blank" rel="noreferrer">
+          Source Code ↗
+        </a>
+      </footer>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
