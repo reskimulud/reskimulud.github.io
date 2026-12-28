@@ -1,9 +1,10 @@
 {
-  "description": "Manual collection of cool tools, reads, playgrounds, and weird corners of the internet. Edit this file freely — sync.mjs will never overwrite it.",
+  "description": "Manual collection of cool tools, reads, AI corners, playgrounds, and weird corners of the internet. Edit this file freely — sync.mjs will never overwrite it.",
   "categories": [
     "All",
     "Tools",
     "Reads",
+    "AI",
     "Playgrounds",
     "Weird Web"
   ],
@@ -55,6 +56,48 @@
       "url": "https://www.window-swap.com/",
       "category": "Weird Web",
       "note": "Stare out of someone else's window somewhere around the world."
+    },
+    {
+      "title": "Hugging Face",
+      "url": "https://huggingface.co/",
+      "category": "AI",
+      "note": "Models, datasets, and demos for open-source machine learning."
+    },
+    {
+      "title": "Claude",
+      "url": "https://claude.ai/",
+      "category": "AI",
+      "note": "Anthropic's assistant for coding, writing, and long-context thinking."
+    },
+    {
+      "title": "ChatGPT",
+      "url": "https://chatgpt.com/",
+      "category": "AI",
+      "note": "OpenAI's general-purpose chat assistant."
+    },
+    {
+      "title": "Google AI Studio",
+      "url": "https://aistudio.google.com/",
+      "category": "AI",
+      "note": "Prototype prompts and experiments with Gemini models in the browser."
+    },
+    {
+      "title": "Ollama",
+      "url": "https://ollama.com/",
+      "category": "AI",
+      "note": "Run open-weight LLMs locally from your terminal."
+    },
+    {
+      "title": "OpenRouter",
+      "url": "https://openrouter.ai/",
+      "category": "AI",
+      "note": "One chat UI and API across many model providers."
+    },
+    {
+      "title": "LM Studio",
+      "url": "https://lmstudio.ai/",
+      "category": "AI",
+      "note": "Desktop app to download and run local LLMs offline."
     }
   ]
 }
