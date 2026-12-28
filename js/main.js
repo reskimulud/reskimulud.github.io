@@ -14,6 +14,7 @@ import { setupTypingTest } from "./typing.js";
 import { setupDevToolbox } from "./devtools.js";
 import { setupTerminal } from "./terminal.js";
 import { setupSketchpad } from "./sketch.js";
+import { setupCat } from "./cat.js";
 
 async function init() {
   try {
@@ -35,6 +36,7 @@ async function init() {
   const cursor = setupDevCursor();
   const toolbox = setupDevToolbox();
   const sketch = setupSketchpad();
+  const cat = setupCat();
   const terminal = setupTerminal({
     applyTheme,
     toggleLofi: lofi.toggle,
@@ -43,6 +45,7 @@ async function init() {
     openToolbox: toolbox.open,
     openSketch: sketch.open,
     toggleCursor: cursor.toggle,
+    toggleCat: cat.toggle,
     randomQuote,
     openSurprise,
     randomBookmark: openRandomBookmark,
@@ -58,6 +61,7 @@ async function init() {
     openTerminal: terminal.open,
     toggleLofi: lofi.toggle,
     toggleCursor: cursor.toggle,
+    toggleCat: cat.toggle,
     openSurprise,
     randomQuote,
     randomBookmark: openRandomBookmark,

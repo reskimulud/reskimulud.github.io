@@ -24,7 +24,7 @@ export function setupTerminal(actions) {
   const commands = {
     help() {
       print(
-        "Commands: help, clear, theme [midnight|tokyo|catppuccin|amber], lofi, typing, pomo, toolbox, sketch, cursor, quote, surprise, bookmark, moon, sun, year, date, whoami, exit"
+        "Commands: help, clear, theme [midnight|tokyo|catppuccin|amber], lofi, typing, pomo, toolbox, sketch, cursor, cat, quote, surprise, bookmark, moon, sun, year, date, whoami, exit"
       );
     },
     clear() {
@@ -66,6 +66,10 @@ export function setupTerminal(actions) {
     cursor() {
       actions.toggleCursor();
       print("Dev cursor toggled.");
+    },
+    cat() {
+      const on = actions.toggleCat();
+      print(on ? "Cat is back on the prowl." : "Cat tucked away (toggle it again from the palette).");
     },
     quote() {
       const q = actions.randomQuote();

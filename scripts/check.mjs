@@ -11,6 +11,7 @@ import {
   formatWib,
   generateUuid,
 } from "../js/devtools.js";
+import { clampCatX, pickDirection, pickTargetX, CAT_WIDTH } from "../js/cat.js";
 
 // --- Typing prompts ---
 assert.ok(TYPING_PROMPTS.length >= 10, "expected at least 10 prompts");
@@ -97,5 +98,18 @@ assert.equal(formatWib(Date.UTC(2026, 11, 29, 5, 0, 0)), "2026-12-29 12:00:00 WI
 const uuid = generateUuid();
 assert.match(uuid, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
 assert.notEqual(uuid, generateUuid());
+
+// --- Cat helpers ---
+assert.equal(clampCatX(-5, 400), 4);
+assert.equal(clampCatX(999, 400), 400 - CAT_WIDTH - 4);
+assert.equal(clampCatX(120, 400), 120);
+assert.equal(pickDirection(4, 400), 1, "left edge walks right");
+assert.equal(pickDirection(350, 400), -1, "right edge walks left");
+assert.equal(pickDirection(100, 400, () => 0.2), -1);
+assert.equal(pickDirection(100, 400, () => 0.8), 1);
+const catTarget = pickTargetX(200, 400, () => 0.5);
+assert.ok(catTarget >= 4 && catTarget <= 400 - CAT_WIDTH - 4);
+assert.notEqual(catTarget, 200);
+assert.ok(pickTargetX(4, 400, () => 0.3) > 4);
 
 console.log("all checks passed");
