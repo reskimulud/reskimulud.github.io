@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { TYPING_PROMPTS, pickPrompt, diffKeystrokes, computeTypingStats } from "../js/typing.js";
 import { parseLautTime, formatTrack } from "../js/tools.js";
+import { getMoonPhase, getSunTimes, formatWibClock, getYearProgress } from "../js/astro.js";
 
 // --- Typing prompts ---
 assert.ok(TYPING_PROMPTS.length >= 10, "expected at least 10 prompts");
@@ -42,5 +43,23 @@ assert.ok(Number.isNaN(parseLautTime("not a date")));
 assert.equal(formatTrack({ title: "lofi 2", artist: { name: "Snoozybeats" } }), "Snoozybeats — lofi 2");
 assert.equal(formatTrack({ title: "Only Title" }), "Only Title");
 assert.equal(formatTrack(null), "");
+
+// --- Astro widgets ---
+assert.equal(getMoonPhase(new Date("2025-01-13T22:27:00Z")).name, "Full Moon");
+assert.equal(getMoonPhase(new Date("2025-01-29T12:36:00Z")).name, "New Moon");
+
+const decSun = getSunTimes(new Date("2026-12-29T05:00:00Z"));
+assert.equal(formatWibClock(decSun.sunriseMs), "05:41");
+assert.equal(formatWibClock(decSun.sunsetMs), "18:09");
+assert.ok(decSun.sunriseMs < decSun.sunsetMs);
+
+const ypStart = getYearProgress(new Date("2026-01-01T00:00:00+07:00"));
+assert.equal(ypStart.dayOfYear, 1);
+assert.equal(ypStart.totalDays, 365);
+assert.equal(ypStart.daysLeft, 364);
+const ypEnd = getYearProgress(new Date("2026-12-31T23:59:00+07:00"));
+assert.equal(ypEnd.year, 2026);
+assert.equal(ypEnd.daysLeft, 0);
+assert.ok(ypEnd.pct > 99.9);
 
 console.log("all checks passed");

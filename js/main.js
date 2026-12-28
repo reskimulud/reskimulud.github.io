@@ -9,6 +9,7 @@ import {
   setupImageFallbacks,
 } from "./navigation.js";
 import { setupLofiRadio, setupPomodoro, setupDevCursor } from "./tools.js";
+import { setupAstroWidgets } from "./astro.js";
 import { setupTypingTest } from "./typing.js";
 
 async function init() {
@@ -24,6 +25,7 @@ async function init() {
   const { closeRight } = setupDrawers();
   setupScrollToTop();
   setupWibClock();
+  setupAstroWidgets();
   const lofi = setupLofiRadio();
   const pomo = setupPomodoro(closeRight);
   const typing = setupTypingTest(closeRight);
