@@ -1,0 +1,58 @@
+import { byId, applyTheme } from "./utils.js";
+import { initData, getLinkPool, openSurprise } from "./data.js";
+import {
+  setupDrawers,
+  setupScrollToTop,
+  setupWibClock,
+  setupCommandPalette,
+  setupEasterEggs,
+  setupImageFallbacks,
+} from "./navigation.js";
+import { setupAmbientPlayer, setupPomodoro, setupCuteCursor } from "./tools.js";
+import { setupTypingTest } from "./typing.js";
+
+async function init() {
+  try {
+    const savedTheme = localStorage.getItem("gado-theme");
+    if (savedTheme) applyTheme(savedTheme);
+  } catch {
+    // Ignore storage restriction
+  }
+
+  byId("theme-select").addEventListener("change", (e) => applyTheme(e.target.value));
+
+  const { closeRight } = setupDrawers();
+  setupScrollToTop();
+  setupWibClock();
+  const ambient = setupAmbientPlayer();
+  const pomo = setupPomodoro(closeRight);
+  const typing = setupTypingTest(closeRight);
+  const cursor = setupCuteCursor();
+  setupCommandPalette({
+    openPomodoro: pomo.openModal,
+    openTyping: typing.openModal,
+    toggleAmbient: ambient.toggle,
+    toggleCursor: cursor.toggle,
+    openSurprise,
+    getLinks: getLinkPool,
+  });
+  setupEasterEggs();
+  setupImageFallbacks();
+
+  byId("copy-cmd-btn").addEventListener("click", async () => {
+    const btn = byId("copy-cmd-btn");
+    const text = byId("terminal-cmd").textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy"), 1600);
+    } catch {
+      btn.textContent = "Failed";
+      setTimeout(() => (btn.textContent = "Copy"), 1600);
+    }
+  });
+
+  initData();
+}
+
+init();
