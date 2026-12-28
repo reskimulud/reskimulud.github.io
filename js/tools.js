@@ -1,231 +1,138 @@
-import { byId, showToast, getAudioCtx, playChime } from "./utils.js";
+import { byId, showToast, playChime } from "./utils.js";
 
-/* Web Audio Multi-Mode Ambient Synth */
-export function setupAmbientPlayer() {
-  const widget = byId("ambient-widget");
-  const fab = byId("ambient-fab");
-  const fabLabel = byId("ambient-fab-label");
-  const panel = byId("ambient-panel");
-  const collapseBtn = byId("ambient-collapse");
-  const playBtn = byId("ambient-play-btn");
-  const volInput = byId("ambient-volume");
-  const nowPlaying = byId("ambient-now-playing");
-  const modeBtns = document.querySelectorAll(".ambient-mode-btn");
+const LOFI_STREAM_URL = "https://stream.laut.fm/lofi";
+const LOFI_META_URL = "https://api.laut.fm/station/lofi/current_song";
+const LOFI_POLL_MS = 30000;
 
-  const MODE_LABELS = {
-    rain: "Rain",
-    vinyl: "Vinyl",
-    brown: "Brown Noise",
-    lofi: "Lo-fi Pad",
+export function parseLautTime(str) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2}) ([+-])(\d{2})(\d{2})$/.exec(
+    String(str || "").trim()
+  );
+  if (!m) return NaN;
+  const [, y, mo, d, h, mi, s, sign, oh, om] = m;
+  const utc = Date.UTC(+y, +mo - 1, +d, +h, +mi, +s);
+  const offsetMs = (sign === "+" ? 1 : -1) * (+oh * 60 + +om) * 60000;
+  return utc - offsetMs;
+}
+
+export function formatTrack(meta) {
+  const title = String(meta?.title || "").trim().slice(0, 140);
+  const artist = String(meta?.artist?.name || meta?.artist || "").trim().slice(0, 100);
+  if (artist && title) return `${artist} — ${title}`;
+  return title || artist;
+}
+
+/* Floating Lofi Radio (laut.fm) */
+export function setupLofiRadio() {
+  const widget = byId("lofi-widget");
+  const playBtn = byId("lofi-play-btn");
+  const playIcon = byId("lofi-play-icon");
+  const trackEl = byId("lofi-track");
+  const progressFill = byId("lofi-progress-fill");
+
+  const audio = new Audio();
+  audio.preload = "none";
+
+  let playing = false;
+  let hasMeta = false;
+  let startedAt = NaN;
+  let endsAt = NaN;
+  let pollId = null;
+  let progressId = null;
+
+  const setTrack = (text) => {
+    if (trackEl.textContent === text) return;
+    trackEl.textContent = text;
+    trackEl.style.setProperty(
+      "--lofi-marquee",
+      `${Math.max(9, Math.min(28, text.length * 0.38)).toFixed(1)}s`
+    );
   };
 
-  let currentMode = "rain";
-  let isPlaying = false;
-  let activeCleanup = null;
-  let masterGain = null;
+  const updateProgress = () => {
+    const total = endsAt - startedAt;
+    const ratio = total > 0 ? Math.min(1, Math.max(0, (Date.now() - startedAt) / total)) : 0;
+    progressFill.style.width = `${(ratio * 100).toFixed(1)}%`;
+  };
 
-  const createNoiseBuffer = (ctx, type) => {
-    const len = ctx.sampleRate * 3;
-    const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    if (type === "pink") {
-      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-      for (let i = 0; i < len; i++) {
-        const white = Math.random() * 2 - 1;
-        b0 = 0.99886 * b0 + white * 0.0555179;
-        b1 = 0.99332 * b1 + white * 0.0750759;
-        b2 = 0.96900 * b2 + white * 0.1538520;
-        b3 = 0.86650 * b3 + white * 0.3104856;
-        b4 = 0.55 * b4 + white * 0.5329522;
-        b5 = -0.7616 * b5 - white * 0.0168980;
-        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.05;
-        b6 = white * 0.115926;
-      }
-    } else if (type === "brown") {
-      let lastOut = 0;
-      for (let i = 0; i < len; i++) {
-        const white = Math.random() * 2 - 1;
-        data[i] = (lastOut + 0.02 * white) / 1.02;
-        lastOut = data[i];
-        data[i] *= 0.85;
-      }
+  const fetchMeta = async () => {
+    try {
+      const res = await fetch(LOFI_META_URL, { cache: "no-store", credentials: "omit" });
+      if (!res.ok) throw new Error("meta unavailable");
+      const data = await res.json();
+      const label = formatTrack(data);
+      if (!label) throw new Error("no track");
+      hasMeta = true;
+      setTrack(label);
+      startedAt = parseLautTime(data.started_at);
+      endsAt = parseLautTime(data.ends_at);
+      updateProgress();
+    } catch {
+      if (!hasMeta) setTrack("Lofi Radio · Live");
+    }
+  };
+
+  const startPolling = () => {
+    if (pollId) return;
+    fetchMeta();
+    pollId = setInterval(fetchMeta, LOFI_POLL_MS);
+  };
+
+  const stopPolling = () => {
+    clearInterval(pollId);
+    pollId = null;
+  };
+
+  const setPlaying = (state) => {
+    playing = state;
+    widget.classList.toggle("playing", state);
+    playBtn.setAttribute("aria-pressed", String(state));
+    playBtn.setAttribute("aria-label", state ? "Pause lofi radio" : "Play lofi radio");
+    playIcon.textContent = state ? "❚❚" : "▶";
+    if (state) {
+      progressId = setInterval(updateProgress, 1000);
+      if (!document.hidden) startPolling();
     } else {
-      for (let i = 0; i < len; i++) {
-        // Vinyl crackle sparse pops + gentle hiss
-        const pop = Math.random() > 0.9988 ? (Math.random() * 2 - 1) * 0.55 : 0;
-        data[i] = (Math.random() * 2 - 1) * 0.015 + pop;
-      }
+      clearInterval(progressId);
+      progressId = null;
+      stopPolling();
+      progressFill.style.width = "0%";
     }
-    return buffer;
   };
 
-  const stopSound = () => {
-    if (activeCleanup) {
-      activeCleanup();
-      activeCleanup = null;
-    }
-    isPlaying = false;
-    playBtn.textContent = "Play";
-    fab.classList.remove("playing");
-    fabLabel.textContent = "Ambient";
-    nowPlaying.textContent = "Off";
-  };
-
-  const startSound = (mode) => {
-    stopSound();
-    const ctx = getAudioCtx();
-    if (!ctx) {
-      showToast("Web Audio API is not supported in this browser.");
+  const togglePlayback = async () => {
+    if (playing) {
+      audio.pause();
+      setPlaying(false);
       return;
     }
-    masterGain = ctx.createGain();
-    masterGain.gain.setValueAtTime((Number(volInput.value) / 100) * 0.45, ctx.currentTime);
-    masterGain.connect(ctx.destination);
-
-    const nodes = [];
-    let intervalId = null;
-
-    if (mode === "rain") {
-      const src = ctx.createBufferSource();
-      src.buffer = createNoiseBuffer(ctx, "pink");
-      src.loop = true;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.value = 1050;
-      filter.Q.value = 0.45;
-      src.connect(filter).connect(masterGain);
-      src.start();
-      nodes.push(src);
-    } else if (mode === "brown") {
-      const src = ctx.createBufferSource();
-      src.buffer = createNoiseBuffer(ctx, "brown");
-      src.loop = true;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 340;
-      src.connect(filter).connect(masterGain);
-      src.start();
-      nodes.push(src);
-    } else if (mode === "vinyl") {
-      const hiss = ctx.createBufferSource();
-      hiss.buffer = createNoiseBuffer(ctx, "brown");
-      hiss.loop = true;
-      const lp = ctx.createBiquadFilter();
-      lp.type = "lowpass";
-      lp.frequency.value = 500;
-      const hissGain = ctx.createGain();
-      hissGain.gain.value = 0.32;
-      hiss.connect(lp).connect(hissGain).connect(masterGain);
-      hiss.start();
-
-      const crackle = ctx.createBufferSource();
-      crackle.buffer = createNoiseBuffer(ctx, "vinyl");
-      crackle.loop = true;
-      const hp = ctx.createBiquadFilter();
-      hp.type = "highpass";
-      hp.frequency.value = 1400;
-      const crackleGain = ctx.createGain();
-      crackleGain.gain.value = 0.65;
-      crackle.connect(hp).connect(crackleGain).connect(masterGain);
-      crackle.start();
-      nodes.push(hiss, crackle);
-    } else if (mode === "lofi") {
-      // Soft looping chord drone: Fmaj7 -> Em7 -> Dm7 -> Cmaj7
-      const chords = [
-        [174.61, 220.0, 261.63, 329.63],
-        [164.81, 196.0, 246.94, 293.66],
-        [146.83, 174.61, 220.0, 261.63],
-        [130.81, 164.81, 196.0, 246.94],
-      ];
-      let chordIdx = 0;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 620;
-      filter.Q.value = 1.1;
-      filter.connect(masterGain);
-
-      const triggerChord = () => {
-        const now = ctx.currentTime;
-        const notes = chords[chordIdx % chords.length];
-        chordIdx += 1;
-        notes.forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const noteGain = ctx.createGain();
-          osc.type = i % 2 === 0 ? "triangle" : "sine";
-          osc.frequency.setValueAtTime(freq, now);
-          osc.detune.setValueAtTime((Math.random() - 0.5) * 7, now);
-          noteGain.gain.setValueAtTime(0.0001, now);
-          noteGain.gain.exponentialRampToValueAtTime(0.09, now + 0.9);
-          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.9);
-          osc.connect(noteGain).connect(filter);
-          osc.start(now);
-          osc.stop(now + 4.1);
-        });
-      };
-
-      triggerChord();
-      intervalId = setInterval(triggerChord, 4000);
+    try {
+      audio.src = LOFI_STREAM_URL;
+      audio.load();
+      await audio.play();
+      setPlaying(true);
+    } catch {
+      setPlaying(false);
+      showToast("Lofi radio is unavailable right now.");
     }
-
-    activeCleanup = () => {
-      if (intervalId) clearInterval(intervalId);
-      nodes.forEach((n) => {
-        try {
-          n.stop();
-        } catch {
-          // ignore
-        }
-      });
-      if (masterGain) {
-        try {
-          masterGain.disconnect();
-        } catch {
-          // ignore
-        }
-        masterGain = null;
-      }
-    };
-
-    currentMode = mode;
-    isPlaying = true;
-    playBtn.textContent = "Pause";
-    fab.classList.add("playing");
-    fabLabel.textContent = MODE_LABELS[mode] || mode;
-    nowPlaying.textContent = `Playing · ${MODE_LABELS[mode] || mode}`;
   };
 
-  const toggleOpen = (open) => {
-    panel.classList.toggle("hidden", !open);
-    widget.classList.toggle("collapsed", !open);
-    fab.setAttribute("aria-expanded", String(open));
-  };
-
-  fab.addEventListener("click", () => toggleOpen(panel.classList.contains("hidden")));
-  collapseBtn.addEventListener("click", () => toggleOpen(false));
-
-  modeBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const mode = btn.dataset.mode || "rain";
-      currentMode = mode;
-      modeBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      if (isPlaying) startSound(mode);
-    });
+  audio.addEventListener("error", () => {
+    if (!playing) return;
+    setPlaying(false);
+    showToast("Lofi radio stream dropped. Try again in a moment.");
   });
 
-  playBtn.addEventListener("click", () => {
-    if (isPlaying) stopSound();
-    else startSound(currentMode);
+  playBtn.addEventListener("click", togglePlayback);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopPolling();
+    else if (playing) startPolling();
   });
 
-  volInput.addEventListener("input", () => {
-    if (masterGain) {
-      masterGain.gain.setTargetAtTime((Number(volInput.value) / 100) * 0.45, getAudioCtx().currentTime, 0.05);
-    }
-  });
+  fetchMeta();
 
-  return {
-    toggle: () => (isPlaying ? stopSound() : startSound(currentMode)),
-  };
+  return { toggle: togglePlayback };
 }
 
 /* Pomodoro Modal & Background Timer */

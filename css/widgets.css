@@ -1,136 +1,197 @@
-/* Floating Web Audio Ambient Player */
-.ambient-widget {
+/* Floating Lofi Radio Player */
+.lofi-widget {
   position: fixed;
+  right: 20px;
   bottom: 20px;
-  left: 20px;
   z-index: 48;
+  width: 228px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.ambient-fab {
-  display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 14px;
-  border-radius: 999px;
+  padding: 8px 10px;
+  border-radius: 14px;
   background: var(--sidebar-bg);
   border: 1px solid var(--border);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
   backdrop-filter: blur(12px);
-  transition: border-color 0.16s ease, transform 0.16s ease;
+  overflow: hidden;
+  transition: border-color 0.16s ease;
 }
 
-.ambient-fab:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
+.lofi-widget.playing {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
 }
 
-.ambient-fab.playing {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent), 0 10px 26px rgba(0, 0, 0, 0.42);
-}
-
-.ambient-panel {
-  width: 248px;
-  padding: 14px;
-  border-radius: 16px;
-  background: var(--sidebar-bg);
-  border: 1px solid var(--border);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(14px);
+.lofi-eq {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.ambient-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.ambient-head strong {
-  display: block;
-  font-size: 13px;
-}
-
-.ambient-modes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.ambient-mode-btn {
-  padding: 7px 8px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--muted);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-
-.ambient-mode-btn:hover {
-  color: var(--text);
-  border-color: var(--border-hover);
-}
-
-.ambient-mode-btn.active {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
-}
-
-.ambient-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ambient-play-btn {
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: #0b0d12;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
+  align-items: flex-end;
+  gap: 2px;
+  width: 14px;
+  height: 16px;
   flex-shrink: 0;
 }
 
-.ambient-volume-wrap {
+.lofi-eq span {
+  width: 2.5px;
+  height: 35%;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+.lofi-eq span:nth-child(2) {
+  height: 65%;
+}
+
+.lofi-eq span:nth-child(3) {
+  height: 45%;
+}
+
+.lofi-eq span:nth-child(4) {
+  height: 80%;
+}
+
+.lofi-widget.playing .lofi-eq span {
+  opacity: 1;
+  animation: lofi-eq 0.8s ease-in-out infinite alternate;
+}
+
+.lofi-widget.playing .lofi-eq span:nth-child(2) {
+  animation-duration: 0.95s;
+  animation-delay: 0.18s;
+}
+
+.lofi-widget.playing .lofi-eq span:nth-child(3) {
+  animation-duration: 0.7s;
+  animation-delay: 0.32s;
+}
+
+.lofi-widget.playing .lofi-eq span:nth-child(4) {
+  animation-duration: 1.05s;
+  animation-delay: 0.12s;
+}
+
+@keyframes lofi-eq {
+  from {
+    height: 18%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+.lofi-meta {
   flex: 1;
+  min-width: 0;
   display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.lofi-station {
   font-family: "JetBrains Mono", monospace;
-  font-size: 10.5px;
+  font-size: 8.5px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
   color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.ambient-volume-wrap input[type="range"] {
-  width: 100%;
-  accent-color: var(--accent);
+.lofi-track-wrap {
+  font-size: 11.5px;
+  line-height: 1.35;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
-/* Scroll to Top Button */
+.lofi-track {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+
+.lofi-widget.playing .lofi-track {
+  max-width: none;
+  text-overflow: clip;
+  padding-left: 100%;
+  animation: lofi-marquee var(--lofi-marquee, 14s) linear infinite;
+}
+
+@keyframes lofi-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.lofi-play-btn {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-size: 10px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lofi-play-btn:hover {
+  background: var(--accent);
+  color: #0b0d12;
+}
+
+.lofi-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lofi-progress-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 1s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lofi-widget.playing .lofi-track {
+    animation: none;
+    padding-left: 0;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+
+  .lofi-widget.playing .lofi-eq span {
+    animation: none;
+  }
+}
+
+/* Scroll to Top Button (sits above the lofi player) */
 .scroll-top-btn {
   position: fixed;
-  bottom: 20px;
+  bottom: 78px;
   right: 20px;
   z-index: 48;
   width: 42px;
@@ -443,13 +504,23 @@
 }
 
 @media (max-width: 960px) {
-  .ambient-widget {
-    left: 14px;
-    bottom: 14px;
+  .lofi-widget {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    border-radius: 12px;
+    padding: 7px 10px;
   }
 
   .scroll-top-btn {
     right: 14px;
-    bottom: 14px;
+    bottom: 68px;
+  }
+
+  .toast {
+    right: 12px;
+    bottom: 120px;
+    max-width: calc(100% - 24px);
   }
 }

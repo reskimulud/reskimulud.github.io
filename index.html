@@ -10,7 +10,7 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://fonts.googleapis.com https://giscus.app 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com https://github-stats-extended.vercel.app https://streak-stats.demolab.com https://ghchart.rshah.org https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev; frame-src https://giscus.app; connect-src 'self'; base-uri 'self'; form-action 'none';"
+      content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://fonts.googleapis.com https://giscus.app 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com https://github-stats-extended.vercel.app https://streak-stats.demolab.com https://ghchart.rshah.org https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev; media-src https://stream.laut.fm https://lofi.stream.laut.fm; frame-src https://giscus.app; connect-src 'self' https://api.laut.fm; base-uri 'self'; form-action 'none';"
     />
     <meta name="referrer" content="no-referrer" />
     <link
@@ -530,52 +530,28 @@
       </aside>
     </div>
 
-    <!-- Floating Web Audio Ambient Player -->
-    <div id="ambient-widget" class="ambient-widget collapsed" aria-label="Ambient sound player">
+    <!-- Floating Lofi Radio Player -->
+    <div id="lofi-widget" class="lofi-widget" aria-label="Lofi radio player">
+      <div class="lofi-eq" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="lofi-meta">
+        <span class="lofi-station">LOFI RADIO · LAUT.FM</span>
+        <div class="lofi-track-wrap">
+          <span id="lofi-track" class="lofi-track">Press play for lofi beats</span>
+        </div>
+      </div>
       <button
         type="button"
-        id="ambient-fab"
-        class="ambient-fab"
-        aria-expanded="false"
-        aria-controls="ambient-panel"
-        title="Open ambient sound player"
+        id="lofi-play-btn"
+        class="lofi-play-btn"
+        aria-label="Play lofi radio"
+        aria-pressed="false"
       >
-        <span id="ambient-fab-icon">🎧</span>
-        <span id="ambient-fab-label" class="ambient-fab-label">Ambient</span>
+        <span id="lofi-play-icon" aria-hidden="true">▶</span>
       </button>
-
-      <div id="ambient-panel" class="ambient-panel hidden">
-        <div class="ambient-head">
-          <div>
-            <span class="sidebar-label">WEB AUDIO SYNTH</span>
-            <strong id="ambient-now-playing">Off</strong>
-          </div>
-          <button type="button" id="ambient-collapse" class="icon-btn" aria-label="Minimize ambient player">
-            ▾
-          </button>
-        </div>
-
-        <div class="ambient-modes" role="group" aria-label="Ambient sound modes">
-          <button type="button" class="ambient-mode-btn active" data-mode="rain">🌧 Rain</button>
-          <button type="button" class="ambient-mode-btn" data-mode="vinyl">💿 Vinyl</button>
-          <button type="button" class="ambient-mode-btn" data-mode="brown">🌊 Brown</button>
-          <button type="button" class="ambient-mode-btn" data-mode="lofi">🎹 Lo-fi Pad</button>
-        </div>
-
-        <div class="ambient-controls">
-          <button type="button" id="ambient-play-btn" class="ambient-play-btn">Play</button>
-          <label class="ambient-volume-wrap" for="ambient-volume">
-            <span>Vol</span>
-            <input
-              type="range"
-              id="ambient-volume"
-              min="0"
-              max="100"
-              value="40"
-              aria-label="Ambient volume"
-            />
-          </label>
-        </div>
+      <div class="lofi-progress" aria-hidden="true">
+        <div id="lofi-progress-fill" class="lofi-progress-fill"></div>
       </div>
     </div>
 

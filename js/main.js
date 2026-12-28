@@ -8,7 +8,7 @@ import {
   setupEasterEggs,
   setupImageFallbacks,
 } from "./navigation.js";
-import { setupAmbientPlayer, setupPomodoro, setupCuteCursor } from "./tools.js";
+import { setupLofiRadio, setupPomodoro, setupCuteCursor } from "./tools.js";
 import { setupTypingTest } from "./typing.js";
 
 async function init() {
@@ -24,14 +24,14 @@ async function init() {
   const { closeRight } = setupDrawers();
   setupScrollToTop();
   setupWibClock();
-  const ambient = setupAmbientPlayer();
+  const lofi = setupLofiRadio();
   const pomo = setupPomodoro(closeRight);
   const typing = setupTypingTest(closeRight);
   const cursor = setupCuteCursor();
   setupCommandPalette({
     openPomodoro: pomo.openModal,
     openTyping: typing.openModal,
-    toggleAmbient: ambient.toggle,
+    toggleLofi: lofi.toggle,
     toggleCursor: cursor.toggle,
     openSurprise,
     getLinks: getLinkPool,

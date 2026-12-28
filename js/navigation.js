@@ -152,7 +152,7 @@ export function setupWibClock() {
 export function setupCommandPalette({
   openPomodoro,
   openTyping,
-  toggleAmbient,
+  toggleLofi,
   toggleCursor,
   openSurprise,
   getLinks,
@@ -171,7 +171,7 @@ export function setupCommandPalette({
     { label: "Go to Guestbook", meta: "Section", run: () => (location.hash = "#guestbook") },
     { label: "Open Pomodoro Timer", meta: "Tool", run: openPomodoro },
     { label: "Open Mini Typing Test", meta: "Tool", run: openTyping },
-    { label: "Toggle Ambient Sound", meta: "Audio", run: toggleAmbient },
+    { label: "Toggle Lofi Radio", meta: "Audio", run: toggleLofi },
     { label: "Toggle Cute Cursor", meta: "UI", run: toggleCursor },
     { label: "Scroll to Top", meta: "Action", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
     { label: "Surprise Me (Random Repo)", meta: "Action", run: openSurprise },
