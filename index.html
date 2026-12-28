@@ -32,8 +32,9 @@
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
-  <body>
+  <body class="cute-cursor">
     <div class="bg-glow" aria-hidden="true"></div>
+    <div id="cursor-sparkle-layer" class="cursor-sparkle-layer" aria-hidden="true"></div>
 
     <!-- Mobile Fixed Top Bar -->
     <header class="mobile-topbar">
@@ -48,12 +49,25 @@
         ☰
       </button>
       <span class="mobile-brand">My "Gado-gado" Hub</span>
-      <button type="button" id="mobile-cmd-btn" class="icon-btn" aria-label="Open command palette">
-        ⌘K
-      </button>
+      <div class="mobile-topbar-actions">
+        <button type="button" id="mobile-cmd-btn" class="icon-btn" aria-label="Open command palette">
+          ⌘K
+        </button>
+        <button
+          type="button"
+          id="right-panel-toggle"
+          class="icon-btn right-drawer-trigger"
+          aria-label="Open tools panel"
+          aria-expanded="false"
+          aria-controls="right-panel"
+        >
+          ◫
+        </button>
+      </div>
     </header>
 
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <div id="right-backdrop" class="right-backdrop" aria-hidden="true"></div>
 
     <div class="app-shell">
       <!-- Left Collapsible Sidebar -->
@@ -84,12 +98,14 @@
         <nav class="side-nav">
           <a href="#overview" class="nav-link active">Overview</a>
           <a href="#metrics" class="nav-link">Metrics &amp; Graphs</a>
+          <a href="#awards" class="nav-link">Repo Awards</a>
           <a href="#now" class="nav-link">Now &amp; Quote</a>
           <a href="#topics" class="nav-link">Topic Cloud</a>
           <a href="#pages" class="nav-link">GitHub Pages</a>
           <a href="#sites" class="nav-link">Other Live URLs</a>
           <a href="#releases" class="nav-link">Releases &amp; Lab</a>
           <a href="#activity" class="nav-link">Activity &amp; Gists</a>
+          <a href="#rabbit-hole" class="nav-link">Rabbit Hole</a>
           <a href="#guestbook" class="nav-link">Guestbook</a>
         </nav>
 
@@ -239,6 +255,19 @@
           </div>
         </section>
 
+        <!-- Repo Awards -->
+        <section id="awards" class="card section-card scroll-section">
+          <div class="section-head">
+            <div>
+              <h2 class="card-label">HALL OF FAME</h2>
+              <h3 class="section-title">Repo Awards</h3>
+            </div>
+          </div>
+          <div id="awards-list" class="awards-grid">
+            <p class="empty">Loading awards…</p>
+          </div>
+        </section>
+
         <!-- Fun Corner: Now Card + Copyable Terminal + Daily Quote -->
         <section id="now" class="bento-grid two-col scroll-section">
           <div class="card">
@@ -373,7 +402,21 @@
           </div>
         </section>
 
-        <!-- Guestbook (Giscus Placeholder - Zero Backend) -->
+        <!-- Internet Rabbit Hole (Manual Bookmarks) -->
+        <section id="rabbit-hole" class="card section-card scroll-section">
+          <div class="section-head">
+            <div>
+              <h2 class="card-label">CURATED LINKS</h2>
+              <h3 class="section-title">Internet Rabbit Hole</h3>
+            </div>
+            <div id="bookmark-filters" class="bookmark-filters"></div>
+          </div>
+          <div id="bookmarks-list" class="pages-grid">
+            <p class="empty">Loading bookmarks…</p>
+          </div>
+        </section>
+
+        <!-- Guestbook (Giscus - Zero Backend) -->
         <section id="guestbook" class="card section-card scroll-section">
           <div class="section-head">
             <div>
@@ -407,6 +450,130 @@
           </a>
         </footer>
       </main>
+
+      <!-- Right Fixed Utility Panel (Non-scrollable on Desktop, Drawer on Mobile) -->
+      <aside id="right-panel" class="right-panel" aria-label="Live utilities panel">
+        <div class="right-panel-head">
+          <div>
+            <span class="sidebar-label">LIVE CORNER</span>
+            <strong class="right-panel-title">Pocket Desk</strong>
+          </div>
+          <button
+            type="button"
+            id="right-panel-close"
+            class="icon-btn drawer-only"
+            aria-label="Close tools panel"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Live WIB Clock + Auto Status -->
+        <div class="panel-card clock-card">
+          <div class="panel-card-top">
+            <span class="sidebar-label">WIB · ASIA/JAKARTA</span>
+            <span class="live-dot" aria-hidden="true"></span>
+          </div>
+          <div id="wib-time" class="wib-time">--:--:--</div>
+          <div id="wib-date" class="wib-date">Loading date…</div>
+          <div id="wib-status" class="wib-status">
+            <span id="wib-status-emoji">☕</span>
+            <span id="wib-status-text">Checking clock…</span>
+          </div>
+        </div>
+
+        <!-- Pomodoro Trigger Card -->
+        <button type="button" id="open-pomodoro-btn" class="panel-card panel-action-card">
+          <div class="panel-card-top">
+            <span class="sidebar-label">🍅 POMODORO</span>
+            <span id="pomo-mini-state" class="pill">Ready</span>
+          </div>
+          <div id="pomo-mini-time" class="panel-big-value">25:00</div>
+          <span class="panel-hint">Click to open timer modal →</span>
+        </button>
+
+        <!-- Mini Typing Test Trigger Card (Desktop Only) -->
+        <button type="button" id="open-typing-btn" class="panel-card panel-action-card desktop-only-tool">
+          <div class="panel-card-top">
+            <span class="sidebar-label">⌨ TYPING TEST</span>
+            <span class="pill">Mini</span>
+          </div>
+          <div class="panel-big-value panel-big-sm">
+            <span id="typing-best-wpm">—</span> <small>WPM best</small>
+          </div>
+          <span class="panel-hint">Monkeytype-style quick test →</span>
+        </button>
+
+        <!-- Cute Cursor Toggle (Desktop Only) -->
+        <div class="panel-card panel-toggle-card desktop-only-tool">
+          <div>
+            <span class="sidebar-label">PLAYFUL UI</span>
+            <div class="toggle-title">✨ Cute Cursor</div>
+          </div>
+          <button
+            type="button"
+            id="cursor-toggle-btn"
+            class="switch-btn"
+            aria-pressed="true"
+            aria-label="Toggle cute cursor"
+          >
+            ON
+          </button>
+        </div>
+
+        <div class="right-panel-foot">
+          <span>Zero backend · 100% browser</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Floating Web Audio Ambient Player -->
+    <div id="ambient-widget" class="ambient-widget collapsed" aria-label="Ambient sound player">
+      <button
+        type="button"
+        id="ambient-fab"
+        class="ambient-fab"
+        aria-expanded="false"
+        aria-controls="ambient-panel"
+        title="Open ambient sound player"
+      >
+        <span id="ambient-fab-icon">🎧</span>
+        <span id="ambient-fab-label" class="ambient-fab-label">Ambient</span>
+      </button>
+
+      <div id="ambient-panel" class="ambient-panel hidden">
+        <div class="ambient-head">
+          <div>
+            <span class="sidebar-label">WEB AUDIO SYNTH</span>
+            <strong id="ambient-now-playing">Off</strong>
+          </div>
+          <button type="button" id="ambient-collapse" class="icon-btn" aria-label="Minimize ambient player">
+            ▾
+          </button>
+        </div>
+
+        <div class="ambient-modes" role="group" aria-label="Ambient sound modes">
+          <button type="button" class="ambient-mode-btn active" data-mode="rain">🌧 Rain</button>
+          <button type="button" class="ambient-mode-btn" data-mode="vinyl">💿 Vinyl</button>
+          <button type="button" class="ambient-mode-btn" data-mode="brown">🌊 Brown</button>
+          <button type="button" class="ambient-mode-btn" data-mode="lofi">🎹 Lo-fi Pad</button>
+        </div>
+
+        <div class="ambient-controls">
+          <button type="button" id="ambient-play-btn" class="ambient-play-btn">Play</button>
+          <label class="ambient-volume-wrap" for="ambient-volume">
+            <span>Vol</span>
+            <input
+              type="range"
+              id="ambient-volume"
+              min="0"
+              max="100"
+              value="40"
+              aria-label="Ambient volume"
+            />
+          </label>
+        </div>
+      </div>
     </div>
 
     <!-- Scroll to Top Button -->
@@ -419,6 +586,84 @@
     >
       ↑
     </button>
+
+    <!-- Pomodoro Modal -->
+    <div id="pomodoro-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Pomodoro timer">
+      <div class="cmd-dialog tool-dialog">
+        <div class="modal-head">
+          <div>
+            <span class="card-label">FOCUS TIMER</span>
+            <h3 class="modal-title">Pomodoro</h3>
+          </div>
+          <button type="button" id="pomo-close" class="copy-btn">ESC</button>
+        </div>
+
+        <div class="pomo-presets" role="group" aria-label="Pomodoro presets">
+          <button type="button" class="pomo-preset-btn active" data-preset="focus">Focus 25m</button>
+          <button type="button" class="pomo-preset-btn" data-preset="short">Short 5m</button>
+          <button type="button" class="pomo-preset-btn" data-preset="long">Long 15m</button>
+        </div>
+
+        <div class="pomo-display">
+          <div id="pomo-time" class="pomo-time">25:00</div>
+          <div id="pomo-label" class="pomo-label">Focus session</div>
+          <div class="pomo-bar-track">
+            <div id="pomo-bar-fill" class="pomo-bar-fill" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="pomo-actions">
+          <button type="button" id="pomo-start-btn" class="primary-btn">Start</button>
+          <button type="button" id="pomo-reset-btn" class="chip-btn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini Typing Test Modal (Desktop Only) -->
+    <div id="typing-modal" class="cmd-modal hidden desktop-only-tool" role="dialog" aria-modal="true" aria-label="Mini typing test">
+      <div class="cmd-dialog tool-dialog typing-dialog">
+        <div class="modal-head">
+          <div>
+            <span class="card-label">MINI MONKEYTYPE</span>
+            <h3 class="modal-title">Typing Test</h3>
+          </div>
+          <button type="button" id="typing-close" class="copy-btn">ESC</button>
+        </div>
+
+        <div class="typing-toolbar">
+          <div class="typing-durations" role="group" aria-label="Test duration">
+            <button type="button" class="typing-dur-btn active" data-duration="15">15s</button>
+            <button type="button" class="typing-dur-btn" data-duration="30">30s</button>
+          </div>
+          <div class="typing-live-stats">
+            <span><strong id="typing-timer">15</strong>s</span>
+            <span><strong id="typing-wpm">0</strong> WPM</span>
+            <span><strong id="typing-acc">100</strong>%</span>
+          </div>
+        </div>
+
+        <div id="typing-stage" class="typing-stage" tabindex="0">
+          <div id="typing-words" class="typing-words"></div>
+          <input
+            type="text"
+            id="typing-input"
+            class="typing-hidden-input"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            aria-label="Typing test input"
+          />
+        </div>
+
+        <p id="typing-hint" class="typing-hint">Click the box above and start typing — timer begins on your first keystroke.</p>
+
+        <div class="typing-actions">
+          <button type="button" id="typing-restart-btn" class="primary-btn">↻ Restart</button>
+          <button type="button" id="typing-new-btn" class="chip-btn">New Prompt</button>
+        </div>
+      </div>
+    </div>
 
     <!-- Command Palette (Ctrl/Cmd + K) -->
     <div id="cmd-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Command palette">

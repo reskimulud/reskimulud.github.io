@@ -1,0 +1,60 @@
+{
+  "description": "Manual collection of cool tools, reads, playgrounds, and weird corners of the internet. Edit this file freely — sync.mjs will never overwrite it.",
+  "categories": [
+    "All",
+    "Tools",
+    "Reads",
+    "Playgrounds",
+    "Weird Web"
+  ],
+  "items": [
+    {
+      "title": "neal.fun",
+      "url": "https://neal.fun/",
+      "category": "Weird Web",
+      "note": "Clever interactive web toys like The Deep Sea and Infinite Craft."
+    },
+    {
+      "title": "Excalidraw",
+      "url": "https://excalidraw.com/",
+      "category": "Tools",
+      "note": "Hand-drawn style virtual whiteboard for quick system diagrams."
+    },
+    {
+      "title": "CSS Tricks / Modern CSS",
+      "url": "https://moderncss.dev/",
+      "category": "Reads",
+      "note": "Practical, dependency-free modern CSS patterns and solutions."
+    },
+    {
+      "title": "Monkeytype",
+      "url": "https://monkeytype.com/",
+      "category": "Playgrounds",
+      "note": "Minimalist typing test that inspired the mini modal in the right panel."
+    },
+    {
+      "title": "Regex101",
+      "url": "https://regex101.com/",
+      "category": "Tools",
+      "note": "Lifesaver regex debugger with live explanations."
+    },
+    {
+      "title": "The Pudding",
+      "url": "https://pudding.cool/",
+      "category": "Reads",
+      "note": "Visual essays explaining weird and fascinating cultural topics."
+    },
+    {
+      "title": "Shaders / Shadertoy",
+      "url": "https://www.shadertoy.com/",
+      "category": "Playgrounds",
+      "note": "Endless WebGL fragment shader art running right in the browser."
+    },
+    {
+      "title": "Window Swap",
+      "url": "https://www.window-swap.com/",
+      "category": "Weird Web",
+      "note": "Stare out of someone else's window somewhere around the world."
+    }
+  ]
+}

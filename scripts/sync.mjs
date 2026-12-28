@@ -275,6 +275,57 @@ async function main() {
     .slice(0, 16)
     .map(([name, count]) => ({ name, count }));
 
+
+  // Repo awards computed from existing ownPublicRepos data (zero extra API calls)
+  const awards = [];
+  if (ownPublicRepos.length) {
+    const mostStarred = [...ownPublicRepos].sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0))[0];
+    if (mostStarred) {
+      awards.push({
+        badge: "Most Starred",
+        icon: "★",
+        repo: mostStarred.name,
+        url: mostStarred.html_url,
+        detail: `${mostStarred.stargazers_count || 0} stars`,
+      });
+    }
+
+    const withCreated = ownPublicRepos.filter((r) => r.created_at);
+    if (withCreated.length) {
+      const oldest = [...withCreated].sort((a, b) => new Date(a.created_at) - new Date(b.created_at))[0];
+      awards.push({
+        badge: "Oldest Repo",
+        icon: "🏛",
+        repo: oldest.name,
+        url: oldest.html_url,
+        detail: `Created ${new Date(oldest.created_at).getUTCFullYear()}`,
+      });
+    }
+
+    const biggest = [...ownPublicRepos].sort((a, b) => (b.size || 0) - (a.size || 0))[0];
+    if (biggest) {
+      const sizeMb = (biggest.size || 0) >= 1024 ? `${((biggest.size || 0) / 1024).toFixed(1)} MB` : `${biggest.size || 0} KB`;
+      awards.push({
+        badge: "Biggest Repo",
+        icon: "🏋",
+        repo: biggest.name,
+        url: biggest.html_url,
+        detail: sizeMb,
+      });
+    }
+
+    const longestName = [...ownPublicRepos].sort((a, b) => b.name.length - a.name.length)[0];
+    if (longestName) {
+      awards.push({
+        badge: "Longest Name",
+        icon: "📏",
+        repo: longestName.name,
+        url: longestName.html_url,
+        detail: `${longestName.name.length} characters`,
+      });
+    }
+  }
+
   // 6 most recently pushed public repos
   const recent = ownPublicRepos.slice(0, 6).map((r) => ({
     name: r.name,
@@ -326,6 +377,7 @@ async function main() {
     topics,
     recent,
     gists: recentGists,
+    awards,
   };
 
   const outPath = path.join(process.cwd(), "data", "github.json");
