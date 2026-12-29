@@ -32,40 +32,103 @@ jobs:
           outputs: |
             data/snake.svg?palette=github-dark&color_snake=38bdf8
 
-      - name: Generate GitHub metrics SVG
+      - name: Generate metrics - profile
         uses: gh-metrics/metrics@master
         with:
-          filename: metrics.svg
+          filename: profile.svg
           output_action: none
           token: ${{ secrets.GH_METRICS }}
           user: reskimulud
           template: classic
           config_timezone: Asia/Jakarta
           config_display: large
-          config_order: base, isocalendar, achievements, sponsors, people, pagespeed
           base: header, activity, community, repositories
+
+      - name: Generate metrics - isocalendar
+        uses: gh-metrics/metrics@master
+        with:
+          filename: isocalendar.svg
+          output_action: none
+          token: ${{ secrets.GH_METRICS }}
+          user: reskimulud
+          template: classic
+          config_timezone: Asia/Jakarta
+          config_display: large
+          base: ""
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
+
+      - name: Generate metrics - achievements
+        uses: gh-metrics/metrics@master
+        with:
+          filename: achievements.svg
+          output_action: none
+          token: ${{ secrets.GH_METRICS }}
+          user: reskimulud
+          template: classic
+          config_timezone: Asia/Jakarta
+          config_display: large
+          base: ""
           plugin_achievements: yes
           plugin_achievements_display: compact
+
+      - name: Generate metrics - sponsors
+        uses: gh-metrics/metrics@master
+        with:
+          filename: sponsors.svg
+          output_action: none
+          token: ${{ secrets.GH_METRICS }}
+          user: reskimulud
+          template: classic
+          config_timezone: Asia/Jakarta
+          config_display: large
+          base: ""
           plugin_sponsors: yes
           plugin_sponsors_sections: goal, list, about
+
+      - name: Generate metrics - followers
+        uses: gh-metrics/metrics@master
+        with:
+          filename: followers.svg
+          output_action: none
+          token: ${{ secrets.GH_METRICS }}
+          user: reskimulud
+          template: classic
+          config_timezone: Asia/Jakarta
+          config_display: large
+          base: ""
           plugin_people: yes
           plugin_people_types: followers
           plugin_people_limit: 24
+
+      - name: Generate metrics - pagespeed
+        uses: gh-metrics/metrics@master
+        with:
+          filename: pagespeed.svg
+          output_action: none
+          token: ${{ secrets.GH_METRICS }}
+          user: reskimulud
+          template: classic
+          config_timezone: Asia/Jakarta
+          config_display: large
+          base: ""
           plugin_pagespeed: yes
           plugin_pagespeed_token: ${{ secrets.PAGESPEED_TOKEN }}
           plugin_pagespeed_url: https://reskimulud.github.io
 
-      - name: Copy metrics SVG
-        run: cp /metrics_renders/metrics.svg data/metrics.svg
+      - name: Copy metrics SVGs
+        run: |
+          mkdir -p data/metrics
+          for f in profile isocalendar achievements sponsors followers pagespeed; do
+            cp "/metrics_renders/$f.svg" "data/metrics/$f.svg"
+          done
 
       - name: Commit updated data
         run: |
           if [ -n "$(git status --porcelain data/ feed.xml)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/github.json data/snake.svg data/metrics.svg feed.xml
+            git add data/github.json data/snake.svg data/metrics feed.xml
             git commit -m "chore: sync github data, releases, rss, snake, and metrics"
             git push
           fi
