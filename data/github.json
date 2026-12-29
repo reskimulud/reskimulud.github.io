@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T18:40:43.565Z",
+  "updatedAt": "2026-12-29T19:17:37.678Z",
   "dailyQuote": {
     "text": "It works on my machine — certified by Docker.",
     "author": "Anonymous Dev"
@@ -149,7 +149,7 @@
       "stars": 3,
       "archived": false,
       "license": "MIT",
-      "pushedAt": "2026-12-29T18:18:17Z",
+      "pushedAt": "2026-12-29T18:57:13Z",
       "isPrivate": false
     },
     {
@@ -528,7 +528,7 @@
       "description": "A random gado-gado hub: auto-synced GitHub directory, stats, tiny browser tools, lofi radio, and a wandering cat. 100% static, no backend.",
       "language": "JavaScript",
       "stars": 1,
-      "pushedAt": "2026-12-29T18:40:21Z"
+      "pushedAt": "2026-12-29T19:16:52Z"
     },
     {
       "name": "clickcue",
@@ -536,7 +536,7 @@
       "description": "Open-source web app for building click tracks and voice cues for in-ear monitoring. Browser-based studio with Web Audio, Google TTS, offline PWA, and .mcue project files.",
       "language": "TypeScript",
       "stars": 3,
-      "pushedAt": "2026-12-29T18:18:17Z"
+      "pushedAt": "2026-12-29T18:57:13Z"
     },
     {
       "name": "reskimulud",
@@ -571,38 +571,7 @@
       "pushedAt": "2025-07-10T21:45:36Z"
     }
   ],
-  "gists": [
-    {
-      "title": "FetchDeviceMarketingNameAndroid.kt",
-      "description": "FetchDeviceMarketingNameAndroid.kt",
-      "url": "https://gist.github.com/reskimulud/9ec042f29d97f574d64d973ce67c3a81",
-      "updatedAt": "2026-03-16T02:26:35Z"
-    },
-    {
-      "title": "MainActivity.kt",
-      "description": "Hide API Key in Android App",
-      "url": "https://gist.github.com/reskimulud/c5878e9cf7f3d63bda58df43126838ce",
-      "updatedAt": "2022-09-03T06:06:42Z"
-    },
-    {
-      "title": "Helpers.kt",
-      "description": "Helpers.kt",
-      "url": "https://gist.github.com/reskimulud/f9f81c2c27a4aab0d1e84d145c21682c",
-      "updatedAt": "2022-08-02T06:57:24Z"
-    },
-    {
-      "title": "AppExecutors.kt",
-      "description": "AppExecutors.kt",
-      "url": "https://gist.github.com/reskimulud/2a10cffaa7b3f2e6dcff55bcfe4fe8ad",
-      "updatedAt": "2022-04-27T07:10:56Z"
-    },
-    {
-      "title": "SplashScreenActivity.kt",
-      "description": "To create a splash screen in android",
-      "url": "https://gist.github.com/reskimulud/ad3f78f2b26327c6cba888840a07a788",
-      "updatedAt": "2022-04-11T12:47:10Z"
-    }
-  ],
+  "gists": [],
   "awards": [
     {
       "badge": "Most Starred",
