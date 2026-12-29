@@ -1361,8 +1361,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   body.gado-mode .hero-card h1,
-  body.gado-mode .brand-dot,
-  .terminal-caret {
+  body.gado-mode .brand-dot {
     animation: none;
   }
 }

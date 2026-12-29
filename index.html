@@ -564,24 +564,26 @@
             <span class="sidebar-label">LIVE CORNER</span>
             <strong class="right-panel-title">Pocket Desk</strong>
           </div>
-          <button
-            type="button"
-            id="right-panel-close"
-            class="icon-btn drawer-only"
-            aria-label="Close tools panel"
-          >
-            ✕
-          </button>
-        </div>
-
-        <!-- Mini Terminal Trigger Card -->
-        <button type="button" id="open-terminal-panel-btn" class="panel-card panel-action-card panel-terminal-card" title="Open mini terminal">
-          <div class="panel-card-top">
-            <span class="sidebar-label">&gt;_ TERMINAL</span>
-            <span class="pill">Open ↗</span>
+          <div class="right-panel-head-actions">
+            <button
+              type="button"
+              id="open-terminal-panel-btn"
+              class="icon-btn panel-terminal-btn"
+              aria-label="Open mini terminal"
+              title="Open mini terminal"
+            >
+              &gt;_
+            </button>
+            <button
+              type="button"
+              id="right-panel-close"
+              class="icon-btn drawer-only"
+              aria-label="Close tools panel"
+            >
+              ✕
+            </button>
           </div>
-          <span class="panel-terminal-cmd">guest@reskimulud:~$ <span class="terminal-caret">_</span></span>
-        </button>
+        </div>
 
         <!-- Live WIB Clock + Auto Status -->
         <div class="panel-card clock-card">
