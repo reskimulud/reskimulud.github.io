@@ -271,15 +271,6 @@ h1 {
   min-width: 560px;
 }
 
-.metrics-card {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.15);
-}
-
-.metrics-card .chart-caption {
-  color: #57606a;
-}
-
 .metrics-link {
   display: block;
   border-radius: 8px;

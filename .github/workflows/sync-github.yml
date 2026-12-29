@@ -123,6 +123,9 @@ jobs:
             cp "/metrics_renders/$f.svg" "data/metrics/$f.svg"
           done
 
+      - name: Theme metrics SVGs for dark site
+        run: node scripts/metrics-theme.mjs
+
       - name: Commit updated data
         run: |
           if [ -n "$(git status --porcelain data/ feed.xml)" ]; then

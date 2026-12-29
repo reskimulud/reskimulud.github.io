@@ -62,6 +62,7 @@ assets/
   cat-logo.svg    README mascot (sitting pose)
 scripts/
   sync.mjs        GitHub data + RSS sync
+  metrics-theme.mjs  inject dark-theme CSS into generated metrics SVGs
   check.mjs       assertion checks for pure logic
 feed.xml          generated RSS feed
 ```
