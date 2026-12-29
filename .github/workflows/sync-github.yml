@@ -2,7 +2,7 @@ name: Sync GitHub Data
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "37 4 * * *"
   workflow_dispatch:
 
 permissions:
