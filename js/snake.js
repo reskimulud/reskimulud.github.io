@@ -11,6 +11,12 @@ export const SNAKE_DIRS = {
 const STORAGE_KEY = "gado-snake-hs";
 const LCD_BG = "#a8b86b";
 const LCD_INK = "#1f2a12";
+const SNAKE_BASE_MS = 200;
+const SNAKE_MIN_MS = 105;
+
+export function snakeSpeedMs(length) {
+  return Math.max(SNAKE_MIN_MS, SNAKE_BASE_MS - Math.max(0, length - 3) * 3);
+}
 
 export function stepSnake({ snake, dir, food, grid = SNAKE_GRID }) {
   const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
@@ -135,7 +141,7 @@ export function setupSnake() {
     timerId = null;
   };
 
-  const speedMs = () => Math.max(70, 150 - Math.floor(score / 2) * 6);
+  const speedMs = () => snakeSpeedMs(snake.length);
 
   const finishGame = (title, text) => {
     stopLoop();

@@ -226,16 +226,22 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 10vh 16px 24px;
+  padding: clamp(12px, 4vh, 40px) 16px;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .cmd-dialog {
   width: 100%;
   max-width: 560px;
+  max-height: 100%;
   background: var(--sidebar-bg);
   border: 1px solid var(--border);
   border-radius: 16px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
@@ -1268,12 +1274,18 @@
 }
 
 .snake-dpad {
-  display: grid;
+  display: none;
   grid-template-columns: repeat(3, 44px);
   grid-template-rows: repeat(2, 38px);
   gap: 6px;
   justify-content: center;
   align-items: center;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .snake-dpad {
+    display: grid;
+  }
 }
 
 .snake-dpad-btn {

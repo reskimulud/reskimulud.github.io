@@ -13,7 +13,7 @@ import {
 } from "../js/devtools.js";
 import { clampCatX, pickDirection, pickTargetX, pickRestState, CAT_WIDTH } from "../js/cat.js";
 import { filterSearchItems } from "../js/search.js";
-import { stepSnake, pickFood, SNAKE_DIRS, SNAKE_GRID } from "../js/snake.js";
+import { stepSnake, pickFood, snakeSpeedMs, SNAKE_DIRS, SNAKE_GRID } from "../js/snake.js";
 
 // --- Typing prompts ---
 assert.ok(TYPING_PROMPTS.length >= 10, "expected at least 10 prompts");
@@ -169,5 +169,9 @@ const freeFood = pickFood(startSnake, SNAKE_GRID, () => 0);
 assert.ok(freeFood);
 assert.ok(!startSnake.some((s) => s.x === freeFood.x && s.y === freeFood.y));
 assert.equal(pickFood(Array.from({ length: SNAKE_GRID * SNAKE_GRID }, (_, i) => ({ x: i % SNAKE_GRID, y: Math.floor(i / SNAKE_GRID) }))), null);
+assert.equal(snakeSpeedMs(3), 200, "starts slower");
+assert.ok(snakeSpeedMs(10) < snakeSpeedMs(3), "speeds up as snake grows");
+assert.ok(snakeSpeedMs(3) - snakeSpeedMs(4) <= 4, "speed increase is gradual");
+assert.equal(snakeSpeedMs(100), 105, "speed capped");
 
 console.log("all checks passed");
