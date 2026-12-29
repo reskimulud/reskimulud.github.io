@@ -273,8 +273,15 @@ export function setupCat() {
   setPose("sit");
   applyEnabled(enabled, false);
 
+  const meow = () => {
+    if (!enabled) applyEnabled(true, true);
+    pet();
+    showBubble("meow!");
+  };
+
   return {
     toggle: () => applyEnabled(!enabled, true),
     pet,
+    meow,
   };
 }

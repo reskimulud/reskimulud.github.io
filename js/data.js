@@ -21,6 +21,9 @@ let topics = [];
 let activeTopic = "";
 let allBookmarks = [];
 let activeBookmarkCat = "All";
+let allReleases = [];
+let allRecent = [];
+let allGists = [];
 
 function matchesFilter(item, query, hideArchived = false) {
   if (hideArchived && item.archived) return false;
@@ -437,6 +440,17 @@ export function getLinkPool() {
   return [...allPages, ...allSites];
 }
 
+export function getSearchData() {
+  return {
+    pages: allPages,
+    sites: allSites,
+    bookmarks: allBookmarks,
+    releases: allReleases,
+    recent: allRecent,
+    gists: allGists,
+  };
+}
+
 export function openSurprise() {
   const pool = getLinkPool().filter((item) => safeUrl(item.url) !== "#");
   if (!pool.length) return;
@@ -533,14 +547,18 @@ export async function initData() {
     allSites = Array.isArray(data.sites) ? data.sites : [];
     topics = Array.isArray(data.topics) ? data.topics : [];
 
+    allReleases = Array.isArray(data.releases) ? data.releases : [];
+    allRecent = Array.isArray(data.recent) ? data.recent : [];
+    allGists = Array.isArray(data.gists) ? data.gists : [];
+
     byId("stat-pages").textContent = allPages.length;
     renderAwards(Array.isArray(data.awards) && data.awards.length ? data.awards : buildFallbackAwards(data));
     renderTopics(topics);
     applyDirectoryFilters();
-    renderReleases(Array.isArray(data.releases) ? data.releases : []);
+    renderReleases(allReleases);
     renderLanguages(Array.isArray(data.languages) ? data.languages : []);
-    renderRecent(Array.isArray(data.recent) ? data.recent : []);
-    renderGists(Array.isArray(data.gists) ? data.gists : []);
+    renderRecent(allRecent);
+    renderGists(allGists);
 
     if (data.updatedAt) {
       byId("last-updated").textContent = `Last sync: ${new Date(data.updatedAt).toLocaleString("en-US", {

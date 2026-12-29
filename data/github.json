@@ -600,6 +600,20 @@
       "repo": "submission-ml-basic-dicoding",
       "url": "https://github.com/reskimulud/submission-ml-basic-dicoding",
       "detail": "28 characters"
+    },
+    {
+      "badge": "Most Forked",
+      "icon": "🍴",
+      "repo": "Mankgram",
+      "url": "https://github.com/reskimulud/Mankgram",
+      "detail": "2 forks"
+    },
+    {
+      "badge": "Freshest Push",
+      "icon": "⚡",
+      "repo": "clickcue",
+      "url": "https://github.com/reskimulud/clickcue",
+      "detail": "Last push 2026-12-29"
     }
   ]
 }

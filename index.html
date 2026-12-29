@@ -48,6 +48,9 @@
       </button>
       <span class="mobile-brand">My "Gado-gado" Hub</span>
       <div class="mobile-topbar-actions">
+        <button type="button" id="mobile-search-btn" class="icon-btn" aria-label="Open global search">
+          🔍
+        </button>
         <button type="button" id="mobile-cmd-btn" class="icon-btn" aria-label="Open command palette">
           ⌘K
         </button>
@@ -87,6 +90,11 @@
             ✕
           </button>
         </div>
+
+        <button type="button" id="sidebar-search-btn" class="cmd-trigger">
+          <span>Search site…</span>
+          <kbd>Ctrl Space</kbd>
+        </button>
 
         <button type="button" id="sidebar-cmd-btn" class="cmd-trigger">
           <span>Quick jump…</span>
@@ -154,6 +162,7 @@
               <a href="https://pawnstorm-phi.vercel.app" target="_blank" rel="noopener noreferrer">Live Arena ↗</a>
               <button type="button" id="open-toolbox-btn" class="chip-btn">🧰 Toolbox</button>
               <button type="button" id="open-sketch-btn" class="chip-btn">🎨 Pixel Pad</button>
+              <button type="button" id="open-snake-btn" class="chip-btn">🐍 Snake</button>
               <button type="button" id="surprise-btn" class="chip-btn">🎲 Surprise Me</button>
             </div>
           </div>
@@ -564,6 +573,15 @@
             ✕
           </button>
         </div>
+
+        <!-- Mini Terminal Trigger Card -->
+        <button type="button" id="open-terminal-panel-btn" class="panel-card panel-action-card panel-terminal-card" title="Open mini terminal">
+          <div class="panel-card-top">
+            <span class="sidebar-label">&gt;_ TERMINAL</span>
+            <span class="pill">Open ↗</span>
+          </div>
+          <span class="panel-terminal-cmd">guest@reskimulud:~$ <span class="terminal-caret">_</span></span>
+        </button>
 
         <!-- Live WIB Clock + Auto Status -->
         <div class="panel-card clock-card">
@@ -1056,6 +1074,53 @@
       </div>
     </div>
 
+    <!-- Nokia Snake Mini Game -->
+    <div id="snake-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Nokia Snake mini game">
+      <div class="cmd-dialog tool-dialog snake-dialog">
+        <div class="modal-head">
+          <div>
+            <span class="card-label">NOKIA CLASSIC</span>
+            <h3 class="modal-title">Snake</h3>
+          </div>
+          <button type="button" id="snake-close" class="copy-btn">ESC</button>
+        </div>
+        <div class="snake-phone">
+          <div class="snake-phone-top">
+            <span class="snake-brand">GADO</span>
+            <span class="snake-stat">SCORE <strong id="snake-score">0</strong></span>
+          </div>
+          <div class="snake-screen-wrap">
+            <canvas
+              id="snake-canvas"
+              class="snake-canvas"
+              width="320"
+              height="320"
+              aria-label="Snake game board"
+            ></canvas>
+            <div id="snake-overlay" class="snake-overlay" role="status">
+              <strong id="snake-overlay-title">SNAKE</strong>
+              <span id="snake-overlay-text">Press Enter or tap to start</span>
+            </div>
+          </div>
+          <div class="snake-phone-bottom">
+            <span class="snake-brand">NOKIA</span>
+            <span class="snake-stat">HI <strong id="snake-highscore">0</strong></span>
+          </div>
+        </div>
+        <div class="snake-dpad" role="group" aria-label="Snake direction controls">
+          <button type="button" class="snake-dpad-btn snake-dpad-up" data-dir="up" aria-label="Move up">▲</button>
+          <button type="button" class="snake-dpad-btn snake-dpad-left" data-dir="left" aria-label="Move left">◀</button>
+          <button type="button" class="snake-dpad-btn snake-dpad-right" data-dir="right" aria-label="Move right">▶</button>
+          <button type="button" class="snake-dpad-btn snake-dpad-down" data-dir="down" aria-label="Move down">▼</button>
+        </div>
+        <div class="snake-actions">
+          <button type="button" id="snake-start-btn" class="primary-btn">Start</button>
+          <button type="button" id="snake-pause-btn" class="chip-btn">Pause</button>
+        </div>
+        <p class="snake-hint">Arrows / WASD · swipe on the screen · Enter start/restart · Space or P pause</p>
+      </div>
+    </div>
+
     <!-- Command Palette (Ctrl/Cmd + K) -->
     <div id="cmd-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Command palette">
       <div class="cmd-dialog">
@@ -1070,6 +1135,31 @@
           <button type="button" id="cmd-close" class="copy-btn">ESC</button>
         </div>
         <div id="cmd-results" class="cmd-results"></div>
+      </div>
+    </div>
+
+    <!-- Global Site Search (Ctrl/Cmd + Space) -->
+    <div id="search-modal" class="cmd-modal search-modal hidden" role="dialog" aria-modal="true" aria-label="Global site search">
+      <div class="cmd-dialog search-dialog">
+        <div class="cmd-input-wrap search-input-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="search-input"
+            class="cmd-input"
+            placeholder="Search sections, tools, repos, bookmarks…"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+          <button type="button" id="search-close" class="copy-btn">ESC</button>
+        </div>
+        <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+        <div class="search-foot">
+          <span>↑↓ navigate</span>
+          <span>↵ open</span>
+          <span>esc close</span>
+        </div>
       </div>
     </div>
 

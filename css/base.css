@@ -127,6 +127,32 @@ body.party-mode {
   filter: hue-rotate(42deg) saturate(1.25);
 }
 
+body.gado-mode .hero-card h1 {
+  animation: gado-pop 0.55s ease 2;
+}
+
+body.gado-mode .brand-dot {
+  animation: gado-spin 0.9s linear 1;
+}
+
+@keyframes gado-pop {
+  0%,
+  100% {
+    transform: none;
+    color: inherit;
+  }
+  50% {
+    transform: rotate(-1.5deg) scale(1.03);
+    color: var(--accent);
+  }
+}
+
+@keyframes gado-spin {
+  to {
+    transform: rotate(360deg) scale(1.2);
+  }
+}
+
 /* Developer-style Cursor (desktop fine pointers only) */
 @media (hover: hover) and (pointer: fine) {
   body.dev-cursor {

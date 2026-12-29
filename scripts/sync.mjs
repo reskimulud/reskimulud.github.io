@@ -324,6 +324,29 @@ async function main() {
         detail: `${longestName.name.length} characters`,
       });
     }
+
+    const mostForked = [...ownPublicRepos].sort((a, b) => (b.forks_count || 0) - (a.forks_count || 0))[0];
+    if (mostForked) {
+      awards.push({
+        badge: "Most Forked",
+        icon: "🍴",
+        repo: mostForked.name,
+        url: mostForked.html_url,
+        detail: `${mostForked.forks_count || 0} forks`,
+      });
+    }
+
+    const withPushed = ownPublicRepos.filter((r) => r.pushed_at);
+    if (withPushed.length) {
+      const freshest = [...withPushed].sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))[0];
+      awards.push({
+        badge: "Freshest Push",
+        icon: "⚡",
+        repo: freshest.name,
+        url: freshest.html_url,
+        detail: `Last push ${new Date(freshest.pushed_at).toISOString().slice(0, 10)}`,
+      });
+    }
   }
 
   // 6 most recently pushed public repos

@@ -14,6 +14,8 @@ import { setupTypingTest } from "./typing.js";
 import { setupDevToolbox } from "./devtools.js";
 import { setupTerminal } from "./terminal.js";
 import { setupSketchpad } from "./sketch.js";
+import { setupSnake } from "./snake.js";
+import { setupSearch } from "./search.js";
 import { setupCat } from "./cat.js";
 
 async function init() {
@@ -36,6 +38,7 @@ async function init() {
   const cursor = setupDevCursor();
   const toolbox = setupDevToolbox();
   const sketch = setupSketchpad();
+  const snake = setupSnake();
   const cat = setupCat();
   const terminal = setupTerminal({
     applyTheme,
@@ -44,21 +47,41 @@ async function init() {
     openPomodoro: pomo.openModal,
     openToolbox: toolbox.open,
     openSketch: sketch.open,
+    openSnake: snake.open,
     toggleCursor: cursor.toggle,
     toggleCat: cat.toggle,
     randomQuote,
     openSurprise,
     randomBookmark: openRandomBookmark,
   });
+  const search = setupSearch({
+    applyTheme,
+    openTyping: typing.openModal,
+    openPomodoro: pomo.openModal,
+    openToolbox: toolbox.open,
+    openTerminal: terminal.open,
+    openSketch: sketch.open,
+    openSnake: snake.open,
+    toggleLofi: lofi.toggle,
+    toggleCursor: cursor.toggle,
+    toggleCat: cat.toggle,
+    openSurprise,
+    randomQuote,
+    randomBookmark: openRandomBookmark,
+  });
   byId("open-toolbox-btn").addEventListener("click", () => toolbox.open());
   byId("open-sketch-btn").addEventListener("click", () => sketch.open());
+  byId("open-snake-btn").addEventListener("click", () => snake.open());
   byId("open-terminal-btn").addEventListener("click", () => terminal.open());
+  byId("open-terminal-panel-btn").addEventListener("click", () => terminal.open());
   setupCommandPalette({
     openPomodoro: pomo.openModal,
     openTyping: typing.openModal,
     openToolbox: toolbox.open,
     openSketch: sketch.open,
     openTerminal: terminal.open,
+    openSnake: snake.open,
+    openSearch: search.open,
     toggleLofi: lofi.toggle,
     toggleCursor: cursor.toggle,
     toggleCat: cat.toggle,
@@ -67,7 +90,7 @@ async function init() {
     randomBookmark: openRandomBookmark,
     getLinks: getLinkPool,
   });
-  setupEasterEggs();
+  setupEasterEggs({ meow: cat.meow, openSnake: snake.open });
   setupImageFallbacks();
 
   byId("copy-cmd-btn").addEventListener("click", async () => {

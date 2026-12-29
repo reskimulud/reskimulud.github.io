@@ -12,6 +12,8 @@ import {
   generateUuid,
 } from "../js/devtools.js";
 import { clampCatX, pickDirection, pickTargetX, pickRestState, CAT_WIDTH } from "../js/cat.js";
+import { filterSearchItems } from "../js/search.js";
+import { stepSnake, pickFood, SNAKE_DIRS, SNAKE_GRID } from "../js/snake.js";
 
 // --- Typing prompts ---
 assert.ok(TYPING_PROMPTS.length >= 10, "expected at least 10 prompts");
@@ -115,5 +117,57 @@ assert.equal(pickRestState(() => 0.1), "sleep");
 assert.equal(pickRestState(() => 0.5), "sit");
 assert.equal(pickRestState(() => 0.85), "jump");
 assert.equal(pickRestState(() => 0.95), "walk");
+
+// --- Global search filtering ---
+const searchPool = [
+  { title: "Open Nokia Snake", subtitle: "Classic LCD snake mini game", type: "Tool", keywords: "game ular" },
+  { title: "GitHub Pages", subtitle: "Directory of GitHub Pages projects", type: "Section", keywords: "pages" },
+  { title: "Mankgram", subtitle: "Instagram clone", type: "Page", keywords: "kotlin android" },
+];
+assert.equal(filterSearchItems(searchPool, "snake")[0].title, "Open Nokia Snake");
+assert.equal(filterSearchItems(searchPool, "github pages")[0].title, "GitHub Pages");
+assert.equal(filterSearchItems(searchPool, "ular")[0].title, "Open Nokia Snake");
+assert.equal(filterSearchItems(searchPool, "kotlin clone")[0].title, "Mankgram");
+assert.equal(filterSearchItems(searchPool, "zzzz").length, 0);
+assert.equal(filterSearchItems(searchPool, "").length, searchPool.length);
+
+// --- Snake logic ---
+const startSnake = [
+  { x: 2, y: 2 },
+  { x: 1, y: 2 },
+  { x: 0, y: 2 },
+];
+const moved = stepSnake({ snake: startSnake, dir: SNAKE_DIRS.right, food: { x: 10, y: 10 } });
+assert.deepEqual(moved, {
+  snake: [{ x: 3, y: 2 }, { x: 2, y: 2 }, { x: 1, y: 2 }],
+  eaten: false,
+  dead: false,
+});
+const ate = stepSnake({ snake: startSnake, dir: SNAKE_DIRS.right, food: { x: 3, y: 2 } });
+assert.equal(ate.eaten, true);
+assert.equal(ate.snake.length, 4);
+assert.equal(ate.dead, false);
+const tailChase = [
+  { x: 2, y: 2 },
+  { x: 2, y: 3 },
+  { x: 1, y: 3 },
+  { x: 1, y: 2 },
+];
+assert.equal(stepSnake({ snake: tailChase, dir: SNAKE_DIRS.left, food: null }).dead, false, "tail cell frees up");
+const wall = stepSnake({ snake: [{ x: 0, y: 0 }], dir: SNAKE_DIRS.left, food: null });
+assert.equal(wall.dead, true);
+const loop = [
+  { x: 2, y: 2 },
+  { x: 2, y: 3 },
+  { x: 1, y: 3 },
+  { x: 1, y: 2 },
+  { x: 0, y: 2 },
+];
+assert.equal(stepSnake({ snake: loop, dir: SNAKE_DIRS.left, food: null }).dead, true, "hitting body is fatal");
+assert.equal(stepSnake({ snake: loop, dir: SNAKE_DIRS.down, food: null }).dead, true, "hitting neck is fatal");
+const freeFood = pickFood(startSnake, SNAKE_GRID, () => 0);
+assert.ok(freeFood);
+assert.ok(!startSnake.some((s) => s.x === freeFood.x && s.y === freeFood.y));
+assert.equal(pickFood(Array.from({ length: SNAKE_GRID * SNAKE_GRID }, (_, i) => ({ x: i % SNAKE_GRID, y: Math.floor(i / SNAKE_GRID) }))), null);
 
 console.log("all checks passed");

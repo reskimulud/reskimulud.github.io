@@ -53,9 +53,12 @@ export function applyTheme(theme) {
   }
 }
 
-export function setupModal(modal, closeBtn) {
+export function setupModal(modal, closeBtn, onClose) {
   const open = () => modal.classList.remove("hidden");
-  const close = () => modal.classList.add("hidden");
+  const close = () => {
+    modal.classList.add("hidden");
+    if (onClose) onClose();
+  };
   closeBtn.addEventListener("click", close);
   modal.addEventListener("click", (e) => {
     if (e.target === modal) close();

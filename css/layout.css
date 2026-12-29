@@ -394,6 +394,31 @@
   color: var(--muted);
 }
 
+.panel-terminal-card {
+  gap: 2px;
+}
+
+.panel-terminal-cmd {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.terminal-caret {
+  opacity: 0.9;
+  animation: panel-caret-blink 1.1s steps(2) infinite;
+}
+
+@keyframes panel-caret-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
 .panel-toggle-card {
   display: flex;
   align-items: center;

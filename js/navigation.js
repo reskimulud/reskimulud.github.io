@@ -155,6 +155,8 @@ export function setupCommandPalette({
   openToolbox,
   openSketch,
   openTerminal,
+  openSnake,
+  openSearch,
   toggleLofi,
   toggleCursor,
   toggleCat,
@@ -180,6 +182,8 @@ export function setupCommandPalette({
     { label: "Open Dev Toolbox", meta: "Tool", run: openToolbox },
     { label: "Open Mini Terminal", meta: "Tool", run: openTerminal },
     { label: "Open Pixel Sketchpad", meta: "Tool", run: openSketch },
+    ...(openSnake ? [{ label: "Open Nokia Snake", meta: "Game", run: openSnake }] : []),
+    ...(openSearch ? [{ label: "Search Everything", meta: "Ctrl+Space", run: openSearch }] : []),
     { label: "Toggle Lofi Radio", meta: "Audio", run: toggleLofi },
     { label: "Toggle Dev Cursor", meta: "UI", run: toggleCursor },
     { label: "Toggle Cat", meta: "UI", run: toggleCat },
@@ -257,13 +261,24 @@ export function setupCommandPalette({
   });
 }
 
-export function setupEasterEggs() {
+export function setupEasterEggs({ meow, openSnake } = {}) {
   let seq = [];
+  let typed = "";
   let avatarClicks = 0;
+  let clockClicks = 0;
+  let clockTimer = null;
+  let gadoTimer = null;
 
   const toggleParty = () => {
     const active = document.body.classList.toggle("party-mode");
     showToast(active ? "🎉 Secret Party Mode activated!" : "Back to serious mode.");
+  };
+
+  const gadoMode = () => {
+    document.body.classList.add("gado-mode");
+    showToast("🥗 Gado-gado mode!");
+    clearTimeout(gadoTimer);
+    gadoTimer = setTimeout(() => document.body.classList.remove("gado-mode"), 2400);
   };
 
   document.addEventListener("keydown", (e) => {
@@ -274,6 +289,35 @@ export function setupEasterEggs() {
       seq = [];
       toggleParty();
     }
+
+    const target = e.target;
+    const isTyping =
+      target instanceof HTMLElement &&
+      (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+    if (isTyping || e.ctrlKey || e.metaKey || e.altKey) {
+      typed = "";
+      return;
+    }
+
+    if (e.key.length === 1 && /[a-z]/i.test(e.key)) {
+      typed = (typed + e.key.toLowerCase()).slice(-12);
+      const words = [
+        ["gado", gadoMode],
+        ["meow", () => meow?.()],
+        ["snake", () => openSnake?.()],
+      ];
+      for (const [word, run] of words) {
+        if (typed.endsWith(word)) {
+          typed = "";
+          run();
+          break;
+        }
+      }
+    } else if (e.key === "Backspace") {
+      typed = typed.slice(0, -1);
+    } else if (e.key.length > 1 && e.key !== "Shift") {
+      typed = "";
+    }
   });
 
   byId("avatar").addEventListener("click", () => {
@@ -281,6 +325,17 @@ export function setupEasterEggs() {
     if (avatarClicks >= 5) {
       avatarClicks = 0;
       toggleParty();
+    }
+  });
+
+  byId("wib-time").addEventListener("click", () => {
+    clockClicks += 1;
+    clearTimeout(clockTimer);
+    clockTimer = setTimeout(() => (clockClicks = 0), 900);
+    if (clockClicks >= 3) {
+      clockClicks = 0;
+      clearTimeout(clockTimer);
+      showToast("🕰️ WIB o'clock — Jakarta never sleeps.");
     }
   });
 }
