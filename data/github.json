@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28T08:00:12.052Z",
+  "updatedAt": "2026-12-29T04:15:18.737Z",
   "dailyQuote": {
-    "text": "A clean git history is a love letter to your future self.",
-    "author": "Dev Proverb"
+    "text": "It works on my machine — certified by Docker.",
+    "author": "Anonymous Dev"
   },
   "profile": {
     "login": "reskimulud",
@@ -149,7 +149,7 @@
       "stars": 3,
       "archived": false,
       "license": "MIT",
-      "pushedAt": "2026-12-28T07:52:44Z",
+      "pushedAt": "2026-12-29T01:04:55Z",
       "isPrivate": false
     },
     {
@@ -523,20 +523,20 @@
   ],
   "recent": [
     {
-      "name": "reskimulud.github.io",
-      "url": "https://github.com/reskimulud/reskimulud.github.io",
-      "description": "Recent update in this repository.",
-      "language": "JavaScript",
-      "stars": 1,
-      "pushedAt": "2026-12-28T07:56:59Z"
-    },
-    {
       "name": "clickcue",
       "url": "https://github.com/reskimulud/clickcue",
       "description": "Open-source web app for building click tracks and voice cues for in-ear monitoring. Browser-based studio with Web Audio, Google TTS, offline PWA, and .mcue project files.",
       "language": "TypeScript",
       "stars": 3,
-      "pushedAt": "2026-12-28T07:52:44Z"
+      "pushedAt": "2026-12-29T01:04:55Z"
+    },
+    {
+      "name": "reskimulud.github.io",
+      "url": "https://github.com/reskimulud/reskimulud.github.io",
+      "description": "A random gado-gado hub: auto-synced GitHub directory, stats, tiny browser tools, lofi radio, and a wandering cat. 100% static, no backend.",
+      "language": "JavaScript",
+      "stars": 1,
+      "pushedAt": "2026-12-28T18:25:55Z"
     },
     {
       "name": "reskimulud",
@@ -601,6 +601,36 @@
       "description": "To create a splash screen in android",
       "url": "https://gist.github.com/reskimulud/ad3f78f2b26327c6cba888840a07a788",
       "updatedAt": "2022-04-11T12:47:10Z"
+    }
+  ],
+  "awards": [
+    {
+      "badge": "Most Starred",
+      "icon": "★",
+      "repo": "Mankgram",
+      "url": "https://github.com/reskimulud/Mankgram",
+      "detail": "14 stars"
+    },
+    {
+      "badge": "Oldest Repo",
+      "icon": "🏛",
+      "repo": "percobaan",
+      "url": "https://github.com/reskimulud/percobaan",
+      "detail": "Created 2020"
+    },
+    {
+      "badge": "Biggest Repo",
+      "icon": "🏋",
+      "repo": "homelib",
+      "url": "https://github.com/reskimulud/homelib",
+      "detail": "66.1 MB"
+    },
+    {
+      "badge": "Longest Name",
+      "icon": "📏",
+      "repo": "submission-ml-basic-dicoding",
+      "url": "https://github.com/reskimulud/submission-ml-basic-dicoding",
+      "detail": "28 characters"
     }
   ]
 }
