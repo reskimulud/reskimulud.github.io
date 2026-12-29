@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T04:15:18.737Z",
+  "updatedAt": "2026-12-29T06:38:24.012Z",
   "dailyQuote": {
     "text": "It works on my machine — certified by Docker.",
     "author": "Anonymous Dev"
@@ -497,31 +497,39 @@
       "count": 2
     },
     {
-      "name": "audio",
+      "name": "command-palette",
       "count": 1
     },
     {
-      "name": "click-track",
+      "name": "css",
       "count": 1
     },
     {
-      "name": "cue-track",
+      "name": "es-modules",
       "count": 1
     },
     {
-      "name": "google-tts",
+      "name": "github-actions",
       "count": 1
     },
     {
-      "name": "in-ear-monitoring",
+      "name": "github-pages",
       "count": 1
     },
     {
-      "name": "music",
+      "name": "html",
       "count": 1
     }
   ],
   "recent": [
+    {
+      "name": "reskimulud.github.io",
+      "url": "https://github.com/reskimulud/reskimulud.github.io",
+      "description": "A random gado-gado hub: auto-synced GitHub directory, stats, tiny browser tools, lofi radio, and a wandering cat. 100% static, no backend.",
+      "language": "JavaScript",
+      "stars": 1,
+      "pushedAt": "2026-12-29T04:15:24Z"
+    },
     {
       "name": "clickcue",
       "url": "https://github.com/reskimulud/clickcue",
@@ -529,14 +537,6 @@
       "language": "TypeScript",
       "stars": 3,
       "pushedAt": "2026-12-29T01:04:55Z"
-    },
-    {
-      "name": "reskimulud.github.io",
-      "url": "https://github.com/reskimulud/reskimulud.github.io",
-      "description": "A random gado-gado hub: auto-synced GitHub directory, stats, tiny browser tools, lofi radio, and a wandering cat. 100% static, no backend.",
-      "language": "JavaScript",
-      "stars": 1,
-      "pushedAt": "2026-12-28T18:25:55Z"
     },
     {
       "name": "reskimulud",

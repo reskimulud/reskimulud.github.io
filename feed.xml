@@ -4,20 +4,20 @@
     <title>My &quot;Gado-gado&quot; Hub — @reskimulud</title>
     <link>https://reskimulud.github.io</link>
     <description>Daily synced GitHub repos, releases, and experiments by @reskimulud.</description>
-    <lastBuildDate>Tue, 29 Dec 2026 04:15:18 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 06:38:24 GMT</lastBuildDate>
+    <item>
+      <title>[Repo] reskimulud.github.io</title>
+      <link>https://github.com/reskimulud/reskimulud.github.io</link>
+      <description>A random gado-gado hub: auto-synced GitHub directory, stats, tiny browser tools, lofi radio, and a wandering cat. 100% static, no backend.</description>
+      <pubDate>Tue, 29 Dec 2026 04:15:24 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/reskimulud/reskimulud.github.io#2026-12-29T04:15:24Z</guid>
+    </item>
     <item>
       <title>[Repo] clickcue</title>
       <link>https://github.com/reskimulud/clickcue</link>
       <description>Open-source web app for building click tracks and voice cues for in-ear monitoring. Browser-based studio with Web Audio, Google TTS, offline PWA, and .mcue project files.</description>
       <pubDate>Tue, 29 Dec 2026 01:04:55 GMT</pubDate>
       <guid isPermaLink="false">https://github.com/reskimulud/clickcue#2026-12-29T01:04:55Z</guid>
-    </item>
-    <item>
-      <title>[Repo] reskimulud.github.io</title>
-      <link>https://github.com/reskimulud/reskimulud.github.io</link>
-      <description>A random gado-gado hub: auto-synced GitHub directory, stats, tiny browser tools, lofi radio, and a wandering cat. 100% static, no backend.</description>
-      <pubDate>Mon, 28 Dec 2026 18:25:55 GMT</pubDate>
-      <guid isPermaLink="false">https://github.com/reskimulud/reskimulud.github.io#2026-12-28T18:25:55Z</guid>
     </item>
     <item>
       <title>[Repo] reskimulud</title>
