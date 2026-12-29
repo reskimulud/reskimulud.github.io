@@ -265,7 +265,8 @@ h1 {
 }
 
 .snake-img,
-.heatmap-img {
+.heatmap-img,
+.metrics-img {
   width: 100%;
   min-width: 560px;
 }

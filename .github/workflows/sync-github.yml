@@ -32,12 +32,39 @@ jobs:
           outputs: |
             data/snake.svg?palette=github-dark&color_snake=38bdf8
 
+      - name: Generate GitHub metrics SVG
+        uses: gh-metrics/metrics@master
+        with:
+          filename: metrics.svg
+          output_action: none
+          token: ${{ secrets.GH_PAT }}
+          user: reskimulud
+          template: classic
+          config_timezone: Asia/Jakarta
+          config_display: large
+          config_order: base, isocalendar, achievements, sponsors, people, pagespeed
+          base: header, activity, community, repositories
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+          plugin_achievements: yes
+          plugin_achievements_display: compact
+          plugin_sponsors: yes
+          plugin_sponsors_sections: goal, list, about
+          plugin_people: yes
+          plugin_people_types: followers
+          plugin_people_limit: 24
+          plugin_pagespeed: yes
+          plugin_pagespeed_url: https://reskimulud.github.io
+
+      - name: Copy metrics SVG
+        run: cp /metrics_renders/metrics.svg data/metrics.svg
+
       - name: Commit updated data
         run: |
           if [ -n "$(git status --porcelain data/ feed.xml)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/github.json data/snake.svg feed.xml
-            git commit -m "chore: sync github data, releases, rss, and snake"
+            git add data/github.json data/snake.svg data/metrics.svg feed.xml
+            git commit -m "chore: sync github data, releases, rss, snake, and metrics"
             git push
           fi
