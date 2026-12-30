@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-29T19:17:37.678Z",
+  "updatedAt": "2026-12-30T12:14:33.504Z",
   "dailyQuote": {
-    "text": "It works on my machine — certified by Docker.",
-    "author": "Anonymous Dev"
+    "text": "Weeks of coding can save you hours of planning.",
+    "author": "Classic Wisdom"
   },
   "profile": {
     "login": "reskimulud",
@@ -149,7 +149,7 @@
       "stars": 3,
       "archived": false,
       "license": "MIT",
-      "pushedAt": "2026-12-29T18:57:13Z",
+      "pushedAt": "2026-12-30T07:44:54Z",
       "isPrivate": false
     },
     {
@@ -473,6 +473,10 @@
       "count": 4
     },
     {
+      "name": "portfolio",
+      "count": 2
+    },
+    {
       "name": "nodejs",
       "count": 2
     },
@@ -497,46 +501,42 @@
       "count": 2
     },
     {
-      "name": "command-palette",
+      "name": "audio",
       "count": 1
     },
     {
-      "name": "css",
+      "name": "click-track",
       "count": 1
     },
     {
-      "name": "es-modules",
+      "name": "cue-track",
       "count": 1
     },
     {
-      "name": "github-actions",
+      "name": "google-tts",
       "count": 1
     },
     {
-      "name": "github-pages",
-      "count": 1
-    },
-    {
-      "name": "html",
+      "name": "in-ear-monitoring",
       "count": 1
     }
   ],
   "recent": [
-    {
-      "name": "reskimulud.github.io",
-      "url": "https://github.com/reskimulud/reskimulud.github.io",
-      "description": "A random gado-gado hub: auto-synced GitHub directory, stats, tiny browser tools, lofi radio, and a wandering cat. 100% static, no backend.",
-      "language": "JavaScript",
-      "stars": 1,
-      "pushedAt": "2026-12-29T19:16:52Z"
-    },
     {
       "name": "clickcue",
       "url": "https://github.com/reskimulud/clickcue",
       "description": "Open-source web app for building click tracks and voice cues for in-ear monitoring. Browser-based studio with Web Audio, Google TTS, offline PWA, and .mcue project files.",
       "language": "TypeScript",
       "stars": 3,
-      "pushedAt": "2026-12-29T18:57:13Z"
+      "pushedAt": "2026-12-30T07:44:54Z"
+    },
+    {
+      "name": "reskimulud.github.io",
+      "url": "https://github.com/reskimulud/reskimulud.github.io",
+      "description": "A random gado-gado hub: auto-synced GitHub directory, stats, tiny browser tools, lofi radio, and a wandering cat. 100% static, no backend.",
+      "language": "JavaScript",
+      "stars": 1,
+      "pushedAt": "2026-12-30T07:40:00Z"
     },
     {
       "name": "reskimulud",
@@ -571,7 +571,38 @@
       "pushedAt": "2025-07-10T21:45:36Z"
     }
   ],
-  "gists": [],
+  "gists": [
+    {
+      "title": "FetchDeviceMarketingNameAndroid.kt",
+      "description": "FetchDeviceMarketingNameAndroid.kt",
+      "url": "https://gist.github.com/reskimulud/9ec042f29d97f574d64d973ce67c3a81",
+      "updatedAt": "2026-03-16T02:26:35Z"
+    },
+    {
+      "title": "MainActivity.kt",
+      "description": "Hide API Key in Android App",
+      "url": "https://gist.github.com/reskimulud/c5878e9cf7f3d63bda58df43126838ce",
+      "updatedAt": "2022-09-03T06:06:42Z"
+    },
+    {
+      "title": "Helpers.kt",
+      "description": "Helpers.kt",
+      "url": "https://gist.github.com/reskimulud/f9f81c2c27a4aab0d1e84d145c21682c",
+      "updatedAt": "2022-08-02T06:57:24Z"
+    },
+    {
+      "title": "AppExecutors.kt",
+      "description": "AppExecutors.kt",
+      "url": "https://gist.github.com/reskimulud/2a10cffaa7b3f2e6dcff55bcfe4fe8ad",
+      "updatedAt": "2022-04-27T07:10:56Z"
+    },
+    {
+      "title": "SplashScreenActivity.kt",
+      "description": "To create a splash screen in android",
+      "url": "https://gist.github.com/reskimulud/ad3f78f2b26327c6cba888840a07a788",
+      "updatedAt": "2022-04-11T12:47:10Z"
+    }
+  ],
   "awards": [
     {
       "badge": "Most Starred",
@@ -613,7 +644,7 @@
       "icon": "⚡",
       "repo": "clickcue",
       "url": "https://github.com/reskimulud/clickcue",
-      "detail": "Last push 2026-12-29"
+      "detail": "Last push 2026-12-30"
     }
   ]
 }
