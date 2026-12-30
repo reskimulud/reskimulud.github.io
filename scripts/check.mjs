@@ -7,7 +7,7 @@ import {
   diffKeystrokes,
   computeTypingStats,
 } from "../js/typing.js";
-import { parseLautTime, formatTrack, isFocusActive } from "../js/tools.js";
+import { parseLautTime, formatTrack, lofiArtwork, isFocusActive } from "../js/tools.js";
 import { getMoonPhase, getSunTimes, formatWibClock, getYearProgress } from "../js/astro.js";
 import { paginateItems } from "../js/data.js";
 import {
@@ -101,6 +101,16 @@ assert.ok(Number.isNaN(parseLautTime("not a date")));
 assert.equal(formatTrack({ title: "lofi 2", artist: { name: "Snoozybeats" } }), "Snoozybeats — lofi 2");
 assert.equal(formatTrack({ title: "Only Title" }), "Only Title");
 assert.equal(formatTrack(null), "");
+assert.deepEqual(
+  lofiArtwork(
+    { image: "http://insecure.example/a.jpg", images: { cover: "https://assets.laut.fm/cover" } },
+    "fallback.png"
+  ),
+  [{ src: "https://assets.laut.fm/cover" }]
+);
+assert.deepEqual(lofiArtwork({ title: "No Art" }, "fallback.png"), [
+  { src: "fallback.png", sizes: "512x512", type: "image/png" },
+]);
 
 // --- Astro widgets ---
 assert.equal(getMoonPhase(new Date("2025-01-13T22:27:00Z")).name, "Full Moon");

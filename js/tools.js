@@ -4,6 +4,27 @@ const LOFI_STREAM_URL = "https://stream.laut.fm/lofi";
 const LOFI_META_URL = "https://api.laut.fm/station/lofi/current_song";
 const LOFI_POLL_MS = 30000;
 
+function collectHttpsUrls(value, out) {
+  if (typeof value === "string") {
+    if (value.startsWith("https://")) out.push(value);
+  } else if (Array.isArray(value)) {
+    for (const item of value) collectHttpsUrls(item, out);
+  } else if (value && typeof value === "object") {
+    for (const item of Object.values(value)) collectHttpsUrls(item, out);
+  }
+  return out;
+}
+
+export function lofiArtwork(meta, fallbackUrl) {
+  const urls = [];
+  for (const key of ["artwork", "image", "images", "cover", "thumbnail"]) {
+    collectHttpsUrls(meta?.[key], urls);
+  }
+  const unique = [...new Set(urls)].slice(0, 4);
+  if (unique.length) return unique.map((src) => ({ src }));
+  return [{ src: fallbackUrl, sizes: "512x512", type: "image/png" }];
+}
+
 export function parseLautTime(str) {
   const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2}) ([+-])(\d{2})(\d{2})$/.exec(
     String(str || "").trim()
@@ -32,6 +53,8 @@ export function setupLofiRadio() {
 
   const audio = new Audio();
   audio.preload = "none";
+  const mediaSession = "mediaSession" in navigator ? navigator.mediaSession : null;
+  const fallbackArtwork = new URL("assets/cat-logo.png", document.baseURI).href;
 
   let playing = false;
   let hasMeta = false;
@@ -55,6 +78,18 @@ export function setupLofiRadio() {
     progressFill.style.width = `${(ratio * 100).toFixed(1)}%`;
   };
 
+  const setMediaMetadata = (data) => {
+    if (!mediaSession || typeof MediaMetadata === "undefined") return;
+    const title = String(data?.title || "").trim().slice(0, 140);
+    const artist = String(data?.artist?.name || data?.artist || "").trim().slice(0, 100);
+    mediaSession.metadata = new MediaMetadata({
+      title: title || "Lofi Radio · Live",
+      artist: artist || "laut.fm",
+      album: "Lofi Radio · laut.fm",
+      artwork: lofiArtwork(data, fallbackArtwork),
+    });
+  };
+
   const fetchMeta = async () => {
     try {
       const res = await fetch(LOFI_META_URL, { cache: "no-store", credentials: "omit" });
@@ -64,6 +99,7 @@ export function setupLofiRadio() {
       if (!label) throw new Error("no track");
       hasMeta = true;
       setTrack(label);
+      setMediaMetadata(data);
       startedAt = parseLautTime(data.started_at);
       endsAt = parseLautTime(data.ends_at);
       updateProgress();
@@ -89,6 +125,7 @@ export function setupLofiRadio() {
     playBtn.setAttribute("aria-pressed", String(state));
     playBtn.setAttribute("aria-label", state ? "Pause lofi radio" : "Play lofi radio");
     playIcon.textContent = state ? "❚❚" : "▶";
+    if (mediaSession) mediaSession.playbackState = state ? "playing" : "paused";
     if (state) {
       progressId = setInterval(updateProgress, 1000);
       if (!document.hidden) startPolling();
@@ -129,6 +166,29 @@ export function setupLofiRadio() {
     if (document.hidden) stopPolling();
     else if (playing) startPolling();
   });
+
+  setMediaMetadata(null);
+  if (mediaSession) {
+    mediaSession.playbackState = "none";
+    const handlers = {
+      play: () => {
+        if (!playing) togglePlayback();
+      },
+      pause: () => {
+        if (playing) togglePlayback();
+      },
+      stop: () => {
+        if (playing) togglePlayback();
+      },
+    };
+    for (const [action, handler] of Object.entries(handlers)) {
+      try {
+        mediaSession.setActionHandler(action, handler);
+      } catch {
+        // unsupported media action
+      }
+    }
+  }
 
   fetchMeta();
 
