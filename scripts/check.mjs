@@ -1,5 +1,12 @@
 import assert from "node:assert/strict";
-import { TYPING_PROMPTS, pickPrompt, diffKeystrokes, computeTypingStats } from "../js/typing.js";
+import {
+  TYPING_PROMPTS,
+  CHALLENGE_WORD_COUNT,
+  pickPrompt,
+  pickChallengePrompt,
+  diffKeystrokes,
+  computeTypingStats,
+} from "../js/typing.js";
 import { parseLautTime, formatTrack } from "../js/tools.js";
 import { getMoonPhase, getSunTimes, formatWibClock, getYearProgress } from "../js/astro.js";
 import { paginateItems } from "../js/data.js";
@@ -39,6 +46,21 @@ for (const prompt of TYPING_PROMPTS) {
   assert.match(prompt, /^[a-z ]+$/, `prompt must be lowercase words only: ${prompt}`);
 }
 assert.notEqual(pickPrompt(TYPING_PROMPTS[0]), TYPING_PROMPTS[0], "pickPrompt should avoid repeating");
+
+const challengeA = pickChallengePrompt(TYPING_PROMPTS, () => 0);
+const challengeB = pickChallengePrompt(TYPING_PROMPTS, () => 0.999999);
+const challengeWords = challengeA.split(" ");
+assert.equal(challengeWords.length, CHALLENGE_WORD_COUNT);
+assert.notEqual(challengeA, challengeB, "different random draws produce different word orders");
+const wordPool = TYPING_PROMPTS.flatMap((prompt) => prompt.split(" "));
+for (const word of challengeWords) {
+  const at = wordPool.indexOf(word);
+  assert.ok(at >= 0, `challenge word must come from prompts: ${word}`);
+  wordPool.splice(at, 1);
+}
+const tinyChallenge = pickChallengePrompt(["alpha beta"], () => 0.5, 10);
+assert.equal(tinyChallenge.split(" ").length, 2, "short pools are used whole");
+assert.deepEqual(tinyChallenge.split(" ").sort(), ["alpha", "beta"]);
 
 // --- Keystroke diff (accuracy source) ---
 assert.deepEqual(diffKeystrokes("", "h", "hello"), { total: 1, correct: 1 });

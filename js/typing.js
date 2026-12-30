@@ -17,10 +17,21 @@ export const TYPING_PROMPTS = [
   "a static site can do more than you think local storage a few apis and a little curiosity go a long way without a server",
 ];
 
+export const CHALLENGE_WORD_COUNT = 25;
+
 export function pickPrompt(exclude = "") {
   const pool = TYPING_PROMPTS.filter((p) => p !== exclude);
   const list = pool.length ? pool : TYPING_PROMPTS;
   return list[Math.floor(Math.random() * list.length)];
+}
+
+export function pickChallengePrompt(prompts = TYPING_PROMPTS, rng = Math.random, count = CHALLENGE_WORD_COUNT) {
+  const words = prompts.flatMap((prompt) => prompt.trim().split(/\s+/).filter(Boolean));
+  for (let i = words.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [words[i], words[j]] = [words[j], words[i]];
+  }
+  return words.slice(0, Math.min(count, words.length)).join(" ");
 }
 
 // Counts newly typed characters (including mistakes later erased) so accuracy tracks keystrokes.
@@ -68,6 +79,7 @@ export function setupTypingTest(closeRight) {
   const bestEl = byId("typing-best-wpm");
   const restartBtn = byId("typing-restart-btn");
   const newBtn = byId("typing-new-btn");
+  const challengeBtn = byId("typing-challenge-btn");
   const randomBtn = byId("typing-random-btn");
   const durBtns = document.querySelectorAll(".typing-dur-btn[data-duration]");
 
@@ -225,6 +237,11 @@ export function setupTypingTest(closeRight) {
   });
   newBtn.addEventListener("click", () => {
     resetTest(true);
+    input.focus();
+  });
+  challengeBtn.addEventListener("click", () => {
+    promptText = pickChallengePrompt();
+    resetTest(false);
     input.focus();
   });
   randomBtn.addEventListener("click", () => {
