@@ -4,6 +4,18 @@ import { formatWib } from "./devtools.js";
 
 const THEMES = ["midnight", "tokyo", "catppuccin", "amber"];
 
+export function isTerminalShortcut(e) {
+  return Boolean(
+    e.ctrlKey &&
+      !e.metaKey &&
+      !e.altKey &&
+      !e.shiftKey &&
+      !e.repeat &&
+      !e.isComposing &&
+      (e.code === "Backquote" || e.key === "`")
+  );
+}
+
 export function setupTerminal(actions) {
   const modal = byId("terminal-modal");
   const output = byId("terminal-output");
@@ -148,14 +160,25 @@ export function setupTerminal(actions) {
     }
   });
 
-  return {
-    open: () => {
-      open();
-      if (!output.childElementCount) {
-        print("Gado Terminal v1.0 — type 'help' for commands.");
-      }
-      setTimeout(() => input.focus(), 30);
-    },
-    close,
+  const openTerminal = () => {
+    open();
+    if (!output.childElementCount) {
+      print("Gado Terminal v1.0 — type 'help' for commands.");
+    }
+    setTimeout(() => input.focus(), 30);
   };
+
+  document.addEventListener("keydown", (e) => {
+    if (!isTerminalShortcut(e)) return;
+    if (modal.classList.contains("hidden")) {
+      if (document.querySelector(".cmd-modal:not(.hidden)")) return;
+      e.preventDefault();
+      openTerminal();
+    } else {
+      e.preventDefault();
+      close();
+    }
+  });
+
+  return { open: openTerminal, close };
 }

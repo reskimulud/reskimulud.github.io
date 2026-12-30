@@ -14,6 +14,7 @@ import {
 import { clampCatX, pickDirection, pickTargetX, pickRestState, CAT_WIDTH } from "../js/cat.js";
 import { filterSearchItems, isSearchShortcut } from "../js/search.js";
 import { usesCommandKey, searchShortcutHint } from "../js/utils.js";
+import { isTerminalShortcut } from "../js/terminal.js";
 import { stepSnake, pickFood, snakeSpeedMs, SNAKE_DIRS, SNAKE_GRID } from "../js/snake.js";
 import {
   BASE_SPEED,
@@ -168,6 +169,17 @@ assert.equal(isSearchShortcut({ metaKey: true, altKey: true, code: "KeyK", key: 
 assert.equal(isSearchShortcut({ metaKey: true, shiftKey: true, code: "KeyK", key: "k" }, true), false);
 assert.equal(isSearchShortcut({ metaKey: true, code: "KeyJ", key: "j" }, true), false);
 assert.equal(isSearchShortcut({ metaKey: true }, true), false);
+
+// --- Terminal shortcut (VS Code style, Ctrl + backquote on every OS) ---
+assert.equal(isTerminalShortcut({ ctrlKey: true, code: "Backquote", key: "`" }), true);
+assert.equal(isTerminalShortcut({ metaKey: true, code: "Backquote", key: "`" }), false, "Cmd+` is not the terminal shortcut");
+assert.equal(isTerminalShortcut({ ctrlKey: true, metaKey: true, code: "Backquote", key: "`" }), false);
+assert.equal(isTerminalShortcut({ ctrlKey: true, altKey: true, code: "Backquote", key: "`" }), false);
+assert.equal(isTerminalShortcut({ ctrlKey: true, shiftKey: true, code: "Backquote", key: "`" }), false);
+assert.equal(isTerminalShortcut({ ctrlKey: true, repeat: true, code: "Backquote", key: "`" }), false);
+assert.equal(isTerminalShortcut({ ctrlKey: true, isComposing: true, code: "Backquote", key: "`" }), false);
+assert.equal(isTerminalShortcut({ ctrlKey: true, code: "KeyT", key: "t" }), false);
+assert.equal(isTerminalShortcut({ ctrlKey: true, key: "`" }), true, "falls back to key when code is absent");
 
 // --- Snake logic ---
 const startSnake = [
