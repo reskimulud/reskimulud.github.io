@@ -1,4 +1,4 @@
-import { byId, escapeHtml, safeUrl, applyTheme, showToast } from "./utils.js";
+import { byId, showToast } from "./utils.js";
 
 const KONAMI = [
   "ArrowUp",
@@ -148,121 +148,7 @@ export function setupWibClock() {
   setInterval(tick, 1000);
 }
 
-/* Command Palette, Easter Eggs & Image Fallbacks */
-export function setupCommandPalette({
-  openPomodoro,
-  openTyping,
-  openToolbox,
-  openSketch,
-  openTerminal,
-  openSnake,
-  openCatRun,
-  openSearch,
-  toggleLofi,
-  toggleCursor,
-  toggleCat,
-  openSurprise,
-  randomQuote,
-  randomBookmark,
-  getLinks,
-}) {
-  const modal = byId("cmd-modal");
-  const input = byId("cmd-input");
-  const results = byId("cmd-results");
-
-  const getActions = () => [
-    { label: "Go to Overview", meta: "Section", run: () => (location.hash = "#overview") },
-    { label: "Go to Metrics & Graphs", meta: "Section", run: () => (location.hash = "#metrics") },
-    { label: "Go to Repo Awards", meta: "Section", run: () => (location.hash = "#awards") },
-    { label: "Go to GitHub Pages", meta: "Section", run: () => (location.hash = "#pages") },
-    { label: "Go to Other Live URLs", meta: "Section", run: () => (location.hash = "#sites") },
-    { label: "Go to Internet Rabbit Hole", meta: "Section", run: () => (location.hash = "#rabbit-hole") },
-    { label: "Go to Guestbook", meta: "Section", run: () => (location.hash = "#guestbook") },
-    { label: "Open Pomodoro Timer", meta: "Tool", run: openPomodoro },
-    { label: "Open Mini Typing Test", meta: "Tool", run: openTyping },
-    { label: "Open Dev Toolbox", meta: "Tool", run: openToolbox },
-    { label: "Open Mini Terminal", meta: "Tool", run: openTerminal },
-    { label: "Open Pixel Sketchpad", meta: "Tool", run: openSketch },
-    ...(openSnake ? [{ label: "Open Nokia Snake", meta: "Game", run: openSnake }] : []),
-    ...(openCatRun ? [{ label: "Open Cat Run", meta: "Game", run: openCatRun }] : []),
-    ...(openSearch ? [{ label: "Search Everything", meta: "Ctrl+Space", run: openSearch }] : []),
-    { label: "Toggle Lofi Radio", meta: "Audio", run: toggleLofi },
-    { label: "Toggle Dev Cursor", meta: "UI", run: toggleCursor },
-    { label: "Toggle Cat", meta: "UI", run: toggleCat },
-    { label: "Scroll to Top", meta: "Action", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
-    { label: "Surprise Me (Random Repo)", meta: "Action", run: openSurprise },
-    { label: "Shuffle Quote", meta: "Action", run: randomQuote },
-    { label: "Open Random Bookmark", meta: "Action", run: randomBookmark },
-    { label: "Theme: Midnight", meta: "Theme", run: () => applyTheme("midnight") },
-    { label: "Theme: Tokyo Night", meta: "Theme", run: () => applyTheme("tokyo") },
-    { label: "Theme: Catppuccin", meta: "Theme", run: () => applyTheme("catppuccin") },
-    { label: "Theme: Retro Amber", meta: "Theme", run: () => applyTheme("amber") },
-    ...(getLinks ? getLinks() : []).map((item) => ({
-      label: item.name,
-      meta: item.isPrivate ? "Private Live" : item.language,
-      run: () => window.open(safeUrl(item.url), "_blank", "noopener,noreferrer"),
-    })),
-  ];
-
-  const renderPalette = (q = "") => {
-    const query = q.trim().toLowerCase();
-    const matches = getActions()
-      .filter((a) => !query || a.label.toLowerCase().includes(query) || String(a.meta).toLowerCase().includes(query))
-      .slice(0, 14);
-
-    if (!matches.length) {
-      results.innerHTML = `<p class="empty" style="padding:12px;">No matches found.</p>`;
-      return;
-    }
-
-    results.innerHTML = matches
-      .map(
-        (m, idx) =>
-          `<button type="button" class="cmd-item" data-idx="${idx}"><strong>${escapeHtml(
-            m.label
-          )}</strong><span>${escapeHtml(m.meta)}</span></button>`
-      )
-      .join("");
-
-    results.querySelectorAll(".cmd-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const picked = matches[Number(btn.dataset.idx)];
-        closePalette();
-        picked?.run();
-      });
-    });
-  };
-
-  const openPalette = () => {
-    modal.classList.remove("hidden");
-    input.value = "";
-    renderPalette("");
-    input.focus();
-  };
-
-  const closePalette = () => {
-    modal.classList.add("hidden");
-  };
-
-  byId("sidebar-cmd-btn").addEventListener("click", openPalette);
-  byId("mobile-cmd-btn").addEventListener("click", openPalette);
-  byId("cmd-close").addEventListener("click", closePalette);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closePalette();
-  });
-  input.addEventListener("input", (e) => renderPalette(e.target.value));
-
-  document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      if (modal.classList.contains("hidden")) openPalette();
-      else closePalette();
-    } else if (e.key === "Escape" && !modal.classList.contains("hidden")) {
-      closePalette();
-    }
-  });
-}
-
+/* Easter Eggs & Image Fallbacks */
 export function setupEasterEggs({ meow, openSnake } = {}) {
   let seq = [];
   let typed = "";

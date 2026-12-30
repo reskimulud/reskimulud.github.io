@@ -77,7 +77,7 @@ export function setupTerminal(actions) {
     },
     cat() {
       const on = actions.toggleCat();
-      print(on ? "Cat is back on the prowl." : "Cat tucked away (toggle it again from the palette).");
+      print(on ? "Cat is back on the prowl." : "Cat tucked away (toggle it again from search).");
     },
     quote() {
       const q = actions.randomQuote();

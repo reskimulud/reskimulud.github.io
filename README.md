@@ -22,7 +22,7 @@ That is exactly what this site is: not a formal portfolio, just a grab-bag of wh
 - **Curated links** — a manual "Internet Rabbit Hole" list of tools, reads, AI sites, playgrounds, and weird corners of the web, with category filters, pagination, and a random pick button.
 - **Pocket Desk (right panel)** — live WIB clock with auto status, moon phase and Jakarta sunrise/sunset, year progress, a quick terminal launcher, Pomodoro timer, mini typing test, and a developer-style cursor toggle.
 - **Small tools & toys (modals)** — Dev Toolbox (Unix timestamp ↔ WIB, Base64/URL codec, UUID v4), Mini Terminal (allowlisted commands), Nokia-style Snake mini game (keyboard, swipe, and D-pad controls with a localStorage high score), theme-colored pixel Cat Run endless runner (jump yarn and milk, duck under feather toys, localStorage high score), Pixel Sketchpad (16×16, PNG export, localStorage save), Lofi Radio (laut.fm stream with now-playing metadata, progress bar, and marquee), and a wandering orange-and-white cat you can pet, wake up, or make jump.
-- **Quality-of-life bits** — global site search (`Ctrl`/`Cmd` + `Space`) across sections, tools, repos, releases, gists, and bookmarks; command palette (`Ctrl`/`Cmd` + `K`); four themes (Midnight, Tokyo Night, Catppuccin, Retro Amber); random quotes; reading-friendly pagination; easter eggs; and a Giscus guestbook backed by GitHub Discussions.
+- **Quality-of-life bits** — global search (`Ctrl`/`Cmd` + `Space` or `K`) across sections, tools, actions, repos, releases, gists, and bookmarks; four themes (Midnight, Tokyo Night, Catppuccin, Retro Amber); random quotes; reading-friendly pagination; easter eggs; and a Giscus guestbook backed by GitHub Discussions.
 
 ## How it works
 
@@ -45,7 +45,7 @@ js/
   main.js         entry point, wires all modules together
   utils.js        DOM/escape helpers, toast, theme, modal helper, chime
   data.js         data loading, rendering, filters, pagination, quotes
-  navigation.js   drawers, scroll-to-top, WIB clock, command palette, easter eggs
+  navigation.js   drawers, scroll-to-top, WIB clock, easter eggs
   search.js       global site search index, filtering, keyboard navigation
   snake.js        Nokia-style snake game logic and modal
   catrun.js       pixel Cat Run endless runner logic and modal
@@ -89,5 +89,5 @@ node scripts/check.mjs
 ## Notes
 
 - **Third-party services**: GitHub (data sync and chart images), Giscus/GitHub Discussions (guestbook), Google Fonts, and laut.fm (lofi radio stream and now-playing metadata). Those requests are made directly by the browser, so the providers can see visitors' IP address and user agent — just like any other externally hosted asset. There is no analytics, no tracking, and no cookie of our own.
-- The cat is a permanent resident: orange, white, male. Click to pet, double-click to make it jump; hide it from the command palette or with the `cat` command in the mini terminal.
+- The cat is a permanent resident: orange, white, male. Click to pet, double-click to make it jump; hide it from search or with the `cat` command in the mini terminal.
 - Easter eggs: the Konami code (`↑↑↓↓←→←→BA`) or 5 avatar clicks toggles party mode; type `gado`, `meow`, or `snake` outside an input; triple-click the WIB clock in the Live Corner.

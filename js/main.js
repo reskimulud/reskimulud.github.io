@@ -1,10 +1,9 @@
 import { byId, applyTheme } from "./utils.js";
-import { initData, getLinkPool, openSurprise, randomQuote, openRandomBookmark } from "./data.js";
+import { initData, openSurprise, randomQuote, openRandomBookmark } from "./data.js";
 import {
   setupDrawers,
   setupScrollToTop,
   setupWibClock,
-  setupCommandPalette,
   setupEasterEggs,
   setupImageFallbacks,
 } from "./navigation.js";
@@ -57,7 +56,7 @@ async function init() {
     openSurprise,
     randomBookmark: openRandomBookmark,
   });
-  const search = setupSearch({
+  setupSearch({
     applyTheme,
     openTyping: typing.openModal,
     openPomodoro: pomo.openModal,
@@ -79,23 +78,6 @@ async function init() {
   byId("open-catrun-btn").addEventListener("click", () => catrun.open());
   byId("open-terminal-btn").addEventListener("click", () => terminal.open());
   byId("open-terminal-panel-btn").addEventListener("click", () => terminal.open());
-  setupCommandPalette({
-    openPomodoro: pomo.openModal,
-    openTyping: typing.openModal,
-    openToolbox: toolbox.open,
-    openSketch: sketch.open,
-    openTerminal: terminal.open,
-    openSnake: snake.open,
-    openCatRun: catrun.open,
-    openSearch: search.open,
-    toggleLofi: lofi.toggle,
-    toggleCursor: cursor.toggle,
-    toggleCat: cat.toggle,
-    openSurprise,
-    randomQuote,
-    randomBookmark: openRandomBookmark,
-    getLinks: getLinkPool,
-  });
   setupEasterEggs({ meow: cat.meow, openSnake: snake.open });
   setupImageFallbacks();
 

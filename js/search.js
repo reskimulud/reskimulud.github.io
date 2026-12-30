@@ -95,6 +95,7 @@ export function setupSearch(actions) {
     });
 
     items.push(
+      { type: "Action", icon: "⬆️", title: "Scroll to Top", subtitle: "Back to the top of the page", keywords: "top up scroll", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
       { type: "Action", icon: "🎲", title: "Surprise Me", subtitle: "Open a random repo or live site", keywords: "random roulette", run: actions.openSurprise },
       { type: "Action", icon: "📜", title: "Shuffle Quote", subtitle: "Swap the daily quote", keywords: "random wisdom", run: actions.randomQuote },
       { type: "Action", icon: "🔖", title: "Open Random Bookmark", subtitle: "Pick a random Internet Rabbit Hole link", keywords: "rabbit hole random link", run: actions.randomBookmark }
@@ -257,7 +258,9 @@ export function setupSearch(actions) {
   });
 
   document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.code === "Space" || e.key === " ")) {
+    const isSpace = e.code === "Space" || e.key === " ";
+    const isK = e.code === "KeyK" || e.key.toLowerCase() === "k";
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && (isSpace || isK)) {
       e.preventDefault();
       if (modal.classList.contains("hidden")) openSearch();
       else closeSearch();

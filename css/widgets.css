@@ -216,7 +216,7 @@
   color: var(--accent);
 }
 
-/* Shared Modals (Command Palette, Pomodoro, Typing Test) */
+/* Shared modals (search, Pomodoro, typing test, mini games) */
 .cmd-modal {
   position: fixed;
   inset: 0;
@@ -667,7 +667,7 @@
   color: var(--muted);
 }
 
-/* Command Palette */
+/* Shared modal input (site search) */
 .cmd-input-wrap {
   display: flex;
   align-items: center;
@@ -684,43 +684,6 @@
   color: var(--text);
   font-family: inherit;
   font-size: 14px;
-}
-
-.cmd-results {
-  max-height: 320px;
-  overflow-y: auto;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.cmd-item {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  padding: 10px 12px;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 13px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.cmd-item:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--border);
-}
-
-.cmd-item span {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  color: var(--muted);
 }
 
 .toast {

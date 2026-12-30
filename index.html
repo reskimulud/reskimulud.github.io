@@ -51,9 +51,6 @@
         <button type="button" id="mobile-search-btn" class="icon-btn" aria-label="Open global search">
           🔍
         </button>
-        <button type="button" id="mobile-cmd-btn" class="icon-btn" aria-label="Open command palette">
-          ⌘K
-        </button>
         <button
           type="button"
           id="right-panel-toggle"
@@ -94,11 +91,6 @@
         <button type="button" id="sidebar-search-btn" class="cmd-trigger">
           <span>Search site…</span>
           <kbd>Ctrl Space</kbd>
-        </button>
-
-        <button type="button" id="sidebar-cmd-btn" class="cmd-trigger">
-          <span>Quick jump…</span>
-          <kbd>Ctrl K</kbd>
         </button>
 
         <nav class="side-nav">
@@ -1163,24 +1155,7 @@
       </div>
     </div>
 
-    <!-- Command Palette (Ctrl/Cmd + K) -->
-    <div id="cmd-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="cmd-dialog">
-        <div class="cmd-input-wrap">
-          <input
-            type="search"
-            id="cmd-input"
-            class="cmd-input"
-            placeholder="Jump to section, repo, or action…"
-            autocomplete="off"
-          />
-          <button type="button" id="cmd-close" class="copy-btn">ESC</button>
-        </div>
-        <div id="cmd-results" class="cmd-results"></div>
-      </div>
-    </div>
-
-    <!-- Global Site Search (Ctrl/Cmd + Space) -->
+    <!-- Global Site Search -->
     <div id="search-modal" class="cmd-modal search-modal hidden" role="dialog" aria-modal="true" aria-label="Global site search">
       <div class="cmd-dialog search-dialog">
         <div class="cmd-input-wrap search-input-wrap">
