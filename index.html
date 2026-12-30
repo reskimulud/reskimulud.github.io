@@ -1019,6 +1019,18 @@
           <button type="button" class="tool-tab-btn" data-tool="uuid" role="tab" aria-selected="false">
             UUID
           </button>
+          <button type="button" class="tool-tab-btn" data-tool="json" role="tab" aria-selected="false">
+            JSON
+          </button>
+          <button type="button" class="tool-tab-btn" data-tool="jwt" role="tab" aria-selected="false">
+            JWT
+          </button>
+          <button type="button" class="tool-tab-btn" data-tool="isotime" role="tab" aria-selected="false">
+            ISO Time
+          </button>
+          <button type="button" class="tool-tab-btn" data-tool="hash" role="tab" aria-selected="false">
+            SHA-256
+          </button>
         </div>
 
         <div class="tool-pane" data-pane="timestamp">
@@ -1070,6 +1082,70 @@
             <button type="button" id="uuid-gen-btn" class="primary-btn">Generate UUID v4</button>
             <button type="button" id="uuid-copy-btn" class="chip-btn">Copy</button>
           </div>
+        </div>
+
+        <div class="tool-pane hidden" data-pane="json">
+          <label class="tool-label" for="json-input">Raw JSON</label>
+          <textarea
+            id="json-input"
+            class="tool-input tool-textarea"
+            rows="4"
+            spellcheck="false"
+            placeholder='{"hello":"world"}'
+          ></textarea>
+          <div class="tool-btn-row">
+            <button type="button" class="chip-btn" data-json="format">Format</button>
+            <button type="button" class="chip-btn" data-json="minify">Minify</button>
+            <button type="button" id="json-copy-btn" class="chip-btn">Copy output</button>
+          </div>
+          <output id="json-out" class="tool-output">…</output>
+        </div>
+
+        <div class="tool-pane hidden" data-pane="jwt">
+          <label class="tool-label" for="jwt-input">JWT (header.payload.signature)</label>
+          <textarea
+            id="jwt-input"
+            class="tool-input tool-textarea"
+            rows="3"
+            spellcheck="false"
+            placeholder="eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.signature"
+          ></textarea>
+          <div class="tool-btn-row">
+            <button type="button" id="jwt-decode-btn" class="primary-btn">Decode</button>
+            <button type="button" id="jwt-copy-btn" class="chip-btn">Copy output</button>
+          </div>
+          <output id="jwt-out" class="tool-output">…</output>
+        </div>
+
+        <div class="tool-pane hidden" data-pane="isotime">
+          <label class="tool-label" for="iso-input">ISO 8601 / date string</label>
+          <div class="tool-row">
+            <input
+              type="text"
+              id="iso-input"
+              class="tool-input"
+              placeholder="2026-12-30T12:00:00Z"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" id="iso-now-btn" class="chip-btn">Now</button>
+          </div>
+          <output id="iso-out" class="tool-output">…</output>
+        </div>
+
+        <div class="tool-pane hidden" data-pane="hash">
+          <label class="tool-label" for="hash-input">Text to hash (SHA-256)</label>
+          <textarea
+            id="hash-input"
+            class="tool-input tool-textarea"
+            rows="3"
+            spellcheck="false"
+            placeholder="Type or paste here…"
+          ></textarea>
+          <div class="tool-btn-row">
+            <button type="button" id="hash-copy-btn" class="chip-btn">Copy hash</button>
+          </div>
+          <output id="hash-out" class="tool-output">…</output>
         </div>
       </div>
     </div>

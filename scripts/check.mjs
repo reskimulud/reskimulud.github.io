@@ -17,6 +17,10 @@ import {
   wibInputToMs,
   formatWib,
   generateUuid,
+  formatJson,
+  decodeJwt,
+  parseIsoDate,
+  sha256Hex,
 } from "../js/devtools.js";
 import { clampCatX, pickDirection, pickTargetX, pickRestState, CAT_WIDTH } from "../js/cat.js";
 import { filterSearchItems, isSearchShortcut } from "../js/search.js";
@@ -156,6 +160,23 @@ assert.equal(formatWib(Date.UTC(2026, 11, 29, 5, 0, 0)), "2026-12-29 12:00:00 WI
 const uuid = generateUuid();
 assert.match(uuid, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
 assert.notEqual(uuid, generateUuid());
+
+assert.equal(formatJson('{"a":1,"b":[2,3]}'), '{\n  "a": 1,\n  "b": [\n    2,\n    3\n  ]\n}');
+assert.equal(formatJson('{ "a": 1 }', true), '{"a":1}');
+assert.throws(() => formatJson("{bad"), SyntaxError);
+
+const b64url = (obj) => encodeBase64(JSON.stringify(obj)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const jwt = `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url({ sub: "123", exp: 1798500000 })}.sig`;
+assert.deepEqual(decodeJwt(jwt), { header: { alg: "HS256", typ: "JWT" }, payload: { sub: "123", exp: 1798500000 } });
+assert.throws(() => decodeJwt("not.a-jwt"));
+assert.throws(() => decodeJwt("a.b"));
+
+assert.equal(parseIsoDate("2026-12-30T05:00:00Z").getTime(), Date.UTC(2026, 11, 30, 5, 0, 0));
+assert.equal(parseIsoDate("not a date"), null);
+assert.equal(parseIsoDate(""), null);
+
+assert.equal(await sha256Hex("abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+assert.equal(await sha256Hex(""), "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
 
 // --- Cat helpers ---
 assert.equal(clampCatX(-5, 400), 4);

@@ -15,6 +15,37 @@ export function decodeBase64(value) {
   return new TextDecoder().decode(bytes);
 }
 
+export function formatJson(text, minify = false) {
+  const value = JSON.parse(String(text));
+  return minify ? JSON.stringify(value) : JSON.stringify(value, null, 2);
+}
+
+function decodeBase64Url(segment) {
+  const b64 = String(segment).replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
+  return decodeBase64(b64 + "=".repeat((4 - (b64.length % 4)) % 4));
+}
+
+export function decodeJwt(token) {
+  const parts = String(token ?? "").trim().split(".");
+  if (parts.length !== 3 || !parts[0] || !parts[1]) throw new Error("Not a JWT");
+  return {
+    header: JSON.parse(decodeBase64Url(parts[0])),
+    payload: JSON.parse(decodeBase64Url(parts[1])),
+  };
+}
+
+export function parseIsoDate(raw) {
+  const s = String(raw ?? "").trim();
+  if (!s) return null;
+  const ms = Date.parse(s);
+  return Number.isNaN(ms) ? null : new Date(ms);
+}
+
+export async function sha256Hex(text) {
+  const digest = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text)));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 export function parseUnixInput(raw) {
   const s = String(raw ?? "").trim();
   if (!/^-?\d{1,16}$/.test(s)) return null;
@@ -137,6 +168,101 @@ export function setupDevToolbox() {
   });
   byId("uuid-copy-btn").addEventListener("click", () => copyOut(uuidOut));
   uuidOut.textContent = generateUuid();
+
+  // JSON
+  const jsonInput = byId("json-input");
+  const jsonOut = byId("json-out");
+  modal.querySelectorAll("[data-json]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!jsonInput.value.trim()) {
+        jsonOut.textContent = "Paste some JSON first.";
+        return;
+      }
+      try {
+        jsonOut.textContent = formatJson(jsonInput.value, btn.dataset.json === "minify");
+      } catch (err) {
+        jsonOut.textContent = `Invalid JSON: ${err.message}`;
+      }
+    });
+  });
+  byId("json-copy-btn").addEventListener("click", () => copyOut(jsonOut));
+
+  // JWT
+  const jwtInput = byId("jwt-input");
+  const jwtOut = byId("jwt-out");
+  byId("jwt-decode-btn").addEventListener("click", () => {
+    if (!jwtInput.value.trim()) {
+      jwtOut.textContent = "Paste a JWT first.";
+      return;
+    }
+    try {
+      const { header, payload } = decodeJwt(jwtInput.value);
+      const lines = [
+        "Header:",
+        JSON.stringify(header, null, 2),
+        "",
+        "Payload:",
+        JSON.stringify(payload, null, 2),
+      ];
+      if (typeof payload.exp === "number") {
+        const ms = payload.exp * 1000;
+        lines.push("", `Exp : ${formatWib(ms)}${ms < Date.now() ? " (expired)" : ""}`);
+      }
+      lines.push("", "Signature not verified.");
+      jwtOut.textContent = lines.join("\n");
+    } catch (err) {
+      jwtOut.textContent = `Invalid JWT: ${err.message}`;
+    }
+  });
+  byId("jwt-copy-btn").addEventListener("click", () => copyOut(jwtOut));
+
+  // ISO time
+  const isoInput = byId("iso-input");
+  const isoOut = byId("iso-out");
+  const renderIso = () => {
+    if (!isoInput.value.trim()) {
+      isoOut.textContent = "Enter an ISO date or press Now.";
+      return;
+    }
+    const date = parseIsoDate(isoInput.value);
+    if (!date) {
+      isoOut.textContent = "Not a valid date string.";
+      return;
+    }
+    const ms = date.getTime();
+    isoOut.textContent = [
+      `UTC    : ${date.toISOString()}`,
+      `WIB    : ${formatWib(ms)}`,
+      `Seconds: ${Math.floor(ms / 1000)}`,
+      `Millis : ${ms}`,
+    ].join("\n");
+  };
+  isoInput.addEventListener("input", renderIso);
+  byId("iso-now-btn").addEventListener("click", () => {
+    isoInput.value = new Date().toISOString();
+    renderIso();
+  });
+  renderIso();
+
+  // SHA-256
+  const hashInput = byId("hash-input");
+  const hashOut = byId("hash-out");
+  const renderHash = async () => {
+    const value = hashInput.value;
+    if (!value) {
+      hashOut.textContent = "Type text to hash.";
+      return;
+    }
+    try {
+      const hex = await sha256Hex(value);
+      if (hashInput.value === value) hashOut.textContent = hex;
+    } catch {
+      hashOut.textContent = "Hashing is not supported in this browser.";
+    }
+  };
+  hashInput.addEventListener("input", renderHash);
+  byId("hash-copy-btn").addEventListener("click", () => copyOut(hashOut));
+  renderHash();
 
   return {
     open: () => {
