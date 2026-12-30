@@ -12,7 +12,8 @@ import {
   generateUuid,
 } from "../js/devtools.js";
 import { clampCatX, pickDirection, pickTargetX, pickRestState, CAT_WIDTH } from "../js/cat.js";
-import { filterSearchItems } from "../js/search.js";
+import { filterSearchItems, isSearchShortcut } from "../js/search.js";
+import { usesCommandKey, searchShortcutHint } from "../js/utils.js";
 import { stepSnake, pickFood, snakeSpeedMs, SNAKE_DIRS, SNAKE_GRID } from "../js/snake.js";
 import {
   BASE_SPEED,
@@ -146,6 +147,27 @@ assert.equal(filterSearchItems(searchPool, "ular")[0].title, "Open Nokia Snake")
 assert.equal(filterSearchItems(searchPool, "kotlin clone")[0].title, "Mankgram");
 assert.equal(filterSearchItems(searchPool, "zzzz").length, 0);
 assert.equal(filterSearchItems(searchPool, "").length, searchPool.length);
+
+// --- Adaptive search shortcuts ---
+const macNav = { platform: "MacIntel", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" };
+const winNav = { userAgentData: { platform: "Windows" }, platform: "Win32", userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" };
+assert.equal(usesCommandKey(macNav), true);
+assert.equal(usesCommandKey({ userAgentData: { platform: "macOS" } }), true);
+assert.equal(usesCommandKey(winNav), false);
+assert.equal(usesCommandKey({ platform: "Linux x86_64" }), false);
+assert.equal(usesCommandKey({}), false);
+assert.equal(searchShortcutHint(macNav), "⌘ K");
+assert.equal(searchShortcutHint(winNav), "Ctrl + Space");
+assert.equal(isSearchShortcut({ metaKey: true, code: "KeyK", key: "k" }, true), true);
+assert.equal(isSearchShortcut({ metaKey: true, code: "Space", key: " " }, true), true);
+assert.equal(isSearchShortcut({ ctrlKey: true, code: "KeyK", key: "k" }, false), true);
+assert.equal(isSearchShortcut({ ctrlKey: true, code: "Space", key: " " }, false), true);
+assert.equal(isSearchShortcut({ ctrlKey: true, code: "KeyK", key: "k" }, true), false, "Mac uses Cmd");
+assert.equal(isSearchShortcut({ metaKey: true, code: "KeyK", key: "k" }, false), false, "non-Mac uses Ctrl");
+assert.equal(isSearchShortcut({ metaKey: true, altKey: true, code: "KeyK", key: "k" }, true), false);
+assert.equal(isSearchShortcut({ metaKey: true, shiftKey: true, code: "KeyK", key: "k" }, true), false);
+assert.equal(isSearchShortcut({ metaKey: true, code: "KeyJ", key: "j" }, true), false);
+assert.equal(isSearchShortcut({ metaKey: true }, true), false);
 
 // --- Snake logic ---
 const startSnake = [

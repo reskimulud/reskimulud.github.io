@@ -1,4 +1,4 @@
-import { byId, escapeHtml, safeUrl, setupModal } from "./utils.js";
+import { byId, escapeHtml, safeUrl, searchShortcutHint, setupModal, usesCommandKey } from "./utils.js";
 import { getSearchData } from "./data.js";
 
 const SECTIONS = [
@@ -43,11 +43,23 @@ export function filterSearchItems(items, query) {
     .map((entry) => entry.item);
 }
 
+export function isSearchShortcut(e, commandKey) {
+  const primary = commandKey ? e.metaKey : e.ctrlKey;
+  if (!primary || e.altKey || e.shiftKey) return false;
+  const key = String(e.key || "").toLowerCase();
+  const isSpace = e.code === "Space" || e.key === " ";
+  const isK = e.code === "KeyK" || key === "k";
+  return isSpace || isK;
+}
+
 export function setupSearch(actions) {
   const modal = byId("search-modal");
   const input = byId("search-input");
   const resultsEl = byId("search-results");
   const base = setupModal(modal, byId("search-close"));
+  const commandKey = usesCommandKey();
+  const shortcutHint = byId("search-shortcut-hint");
+  if (shortcutHint) shortcutHint.textContent = searchShortcutHint();
 
   let index = [];
   let view = [];
@@ -258,13 +270,11 @@ export function setupSearch(actions) {
   });
 
   document.addEventListener("keydown", (e) => {
-    const isSpace = e.code === "Space" || e.key === " ";
-    const isK = e.code === "KeyK" || e.key.toLowerCase() === "k";
-    if ((e.ctrlKey || e.metaKey) && !e.altKey && (isSpace || isK)) {
-      e.preventDefault();
-      if (modal.classList.contains("hidden")) openSearch();
-      else closeSearch();
-    }
+    if (!isSearchShortcut(e, commandKey)) return;
+    e.preventDefault();
+    if (e.repeat) return;
+    if (modal.classList.contains("hidden")) openSearch();
+    else closeSearch();
   });
 
   return { open: openSearch, close: closeSearch };

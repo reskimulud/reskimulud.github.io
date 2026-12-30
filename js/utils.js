@@ -1,5 +1,14 @@
 export const byId = (id) => document.getElementById(id);
 
+export function usesCommandKey(nav = typeof navigator === "undefined" ? null : navigator) {
+  const platform = nav?.userAgentData?.platform || nav?.platform || nav?.userAgent || "";
+  return /mac|iphone|ipad|ipod/i.test(platform);
+}
+
+export function searchShortcutHint(nav) {
+  return usesCommandKey(nav) ? "⌘ K" : "Ctrl + Space";
+}
+
 const VALID_THEMES = new Set(["midnight", "tokyo", "catppuccin", "amber"]);
 
 export function escapeHtml(str = "") {
