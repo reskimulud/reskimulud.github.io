@@ -21,7 +21,7 @@ That is exactly what this site is: not a formal portfolio, just a grab-bag of wh
 - **Auto-synced GitHub directory** — GitHub Pages, other live URLs, releases, languages, recently pushed repos, gists, repo awards, topic cloud, contribution graphs, and a contribution snake.
 - **Curated links** — a manual "Internet Rabbit Hole" list of tools, reads, AI sites, playgrounds, and weird corners of the web, with category filters, pagination, and a random pick button.
 - **Pocket Desk (right panel)** — live WIB clock with auto status, moon phase and Jakarta sunrise/sunset, year progress, a quick terminal launcher, Pomodoro timer (running focus sessions lock every mini game from buttons, search, and terminal while the cat settles into its house with a bubble), mini typing test, and a developer-style cursor toggle.
-- **Small tools & toys (modals)** — Dev Toolbox (Unix timestamp ↔ WIB, Base64/URL codec, UUID v4), Mini Terminal (allowlisted commands), Nokia-style Snake mini game (keyboard, swipe, and D-pad controls with a localStorage high score), theme-colored pixel Cat Run endless runner (jump yarn and milk, duck under feather toys, localStorage high score), Pixel Sketchpad (16×16, PNG export, localStorage save), Lofi Radio (laut.fm stream with now-playing metadata, progress bar, and marquee), and a wandering orange-and-white cat you can pet, wake up, or make jump.
+- **Small tools & toys (modals)** — Dev Toolbox (Unix timestamp ↔ WIB, Base64/URL codec, UUID v4), Mini Terminal (allowlisted commands), retro-phone-style Snake mini game (keyboard, swipe, and D-pad controls with a localStorage high score), theme-colored pixel Cat Run endless runner (jump yarn and milk, duck under feather toys, localStorage high score), Pixel Sketchpad (16×16, PNG export, localStorage save), Lofi Radio (laut.fm stream with now-playing metadata, progress bar, and marquee), and a wandering orange-and-white cat you can pet, wake up, or make jump.
 - **Quality-of-life bits** — global search across sections, tools, actions, repos, releases, gists, and bookmarks; hint shows `⌘ K` on Mac and `Ctrl + Space` elsewhere, while both `Cmd`/`Ctrl` + `Space` and + `K` work; four themes (Midnight, Tokyo Night, Catppuccin, Retro Amber); random quotes; reading-friendly pagination; easter eggs; and a Giscus guestbook backed by GitHub Discussions.
 
 ## How it works
@@ -47,7 +47,7 @@ js/
   data.js         data loading, rendering, filters, pagination, quotes
   navigation.js   drawers, scroll-to-top, WIB clock, easter eggs
   search.js       global site search index, filtering, keyboard navigation
-  snake.js        Nokia-style snake game logic and modal
+  snake.js        retro-phone-style snake game logic and modal
   catrun.js       pixel Cat Run endless runner logic and modal
   typing.js       typing prompts, accuracy logic, typing test UI
   astro.js        year progress, moon phase, Jakarta sunrise/sunset

@@ -166,13 +166,13 @@ assert.equal(pickRestState(() => 0.95), "walk");
 
 // --- Global search filtering ---
 const searchPool = [
-  { title: "Open Nokia Snake", subtitle: "Classic LCD snake mini game", type: "Tool", keywords: "game ular" },
+  { title: "Open Retro Snake", subtitle: "Classic LCD snake mini game", type: "Tool", keywords: "game ular" },
   { title: "GitHub Pages", subtitle: "Directory of GitHub Pages projects", type: "Section", keywords: "pages" },
   { title: "Mankgram", subtitle: "Instagram clone", type: "Page", keywords: "kotlin android" },
 ];
-assert.equal(filterSearchItems(searchPool, "snake")[0].title, "Open Nokia Snake");
+assert.equal(filterSearchItems(searchPool, "snake")[0].title, "Open Retro Snake");
 assert.equal(filterSearchItems(searchPool, "github pages")[0].title, "GitHub Pages");
-assert.equal(filterSearchItems(searchPool, "ular")[0].title, "Open Nokia Snake");
+assert.equal(filterSearchItems(searchPool, "ular")[0].title, "Open Retro Snake");
 assert.equal(filterSearchItems(searchPool, "kotlin clone")[0].title, "Mankgram");
 assert.equal(filterSearchItems(searchPool, "zzzz").length, 0);
 assert.equal(filterSearchItems(searchPool, "").length, searchPool.length);
