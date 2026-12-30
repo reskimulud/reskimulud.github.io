@@ -2,6 +2,8 @@ import { byId } from "./utils.js";
 
 const CAT_STORAGE_KEY = "gado-cat";
 export const CAT_WIDTH = 76;
+const CAT_HOME_X = 20;
+const FOCUS_BUBBLE = "psst… my human is focusing. play later! 🐾";
 const MIN_SPEED = 45;
 const MAX_SPEED = 70;
 const CAT_LINES = ["meow", "mrrp", "purr…", "feed me commits", "npm i treats", "pet me again"];
@@ -42,6 +44,7 @@ export function setupCat() {
   const sprite = byId("cat-sprite");
   const bubble = byId("cat-bubble");
   const heartsEl = byId("cat-hearts");
+  const house = byId("cat-house");
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let enabled = true;
@@ -61,6 +64,7 @@ export function setupCat() {
   let petTimer = null;
   let jumpTimer = null;
   let lastTs = 0;
+  let focusMode = false;
 
   const render = () => {
     btn.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
@@ -117,7 +121,7 @@ export function setupCat() {
   };
 
   const startWalk = () => {
-    if (!enabled || document.hidden) return;
+    if (!enabled || document.hidden || focusMode) return;
     stopMotion();
     hideBubble();
     x = clampCatX(x, window.innerWidth);
@@ -195,6 +199,10 @@ export function setupCat() {
 
   const pet = () => {
     if (!enabled) return;
+    if (focusMode) {
+      showBubble(FOCUS_BUBBLE);
+      return;
+    }
     const wasSleeping = pose === "sleep";
     stopMotion();
     setPose("sit");
@@ -214,7 +222,7 @@ export function setupCat() {
   };
 
   const jumpNow = () => {
-    if (!enabled || reducedMotion) return;
+    if (!enabled || reducedMotion || focusMode) return;
     stopMotion();
     hideBubble();
     startJump(() => {
@@ -237,12 +245,40 @@ export function setupCat() {
       hideBubble();
       setPose("sit");
       btn.classList.add("hidden");
+      house.classList.add("hidden");
       return false;
     }
     btn.classList.remove("hidden");
+    if (focusMode) {
+      stopMotion();
+      setPose("sit");
+      x = clampCatX(CAT_HOME_X, window.innerWidth);
+      render();
+      house.classList.remove("hidden");
+      showBubble(FOCUS_BUBBLE);
+      return true;
+    }
+    house.classList.add("hidden");
     render();
     startWalk();
     return true;
+  };
+
+  const setFocus = (state) => {
+    focusMode = Boolean(state);
+    btn.dataset.focus = String(focusMode);
+    stopMotion();
+    hideBubble();
+    house.classList.toggle("hidden", !focusMode || !enabled);
+    if (focusMode) {
+      setPose("sit");
+      x = clampCatX(CAT_HOME_X, window.innerWidth);
+      render();
+      if (enabled) showBubble(FOCUS_BUBBLE);
+      return;
+    }
+    if (enabled && !document.hidden) startWalk();
+    else setPose("sit");
   };
 
   btn.addEventListener("click", pet);
@@ -254,6 +290,10 @@ export function setupCat() {
       stopMotion();
       hideBubble();
       setPose("sit");
+    } else if (focusMode) {
+      house.classList.remove("hidden");
+      setPose("sit");
+      showBubble(FOCUS_BUBBLE);
     } else {
       startWalk();
     }
@@ -263,6 +303,12 @@ export function setupCat() {
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
+      if (focusMode) {
+        x = clampCatX(CAT_HOME_X, window.innerWidth);
+        targetX = x;
+        render();
+        return;
+      }
       x = clampCatX(x, window.innerWidth);
       targetX = clampCatX(targetX, window.innerWidth);
       render();
@@ -275,6 +321,10 @@ export function setupCat() {
 
   const meow = () => {
     if (!enabled) applyEnabled(true, true);
+    if (focusMode) {
+      showBubble(FOCUS_BUBBLE);
+      return;
+    }
     pet();
     showBubble("meow!");
   };
@@ -283,5 +333,6 @@ export function setupCat() {
     toggle: () => applyEnabled(!enabled, true),
     pet,
     meow,
+    setFocus,
   };
 }

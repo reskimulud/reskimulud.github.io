@@ -1,5 +1,7 @@
-import { byId, escapeHtml, safeUrl, searchShortcutHint, setupModal, usesCommandKey } from "./utils.js";
+import { byId, escapeHtml, safeUrl, searchShortcutHint, setupModal, showToast, usesCommandKey } from "./utils.js";
 import { getSearchData } from "./data.js";
+
+const GAME_LOCKED_MESSAGE = "Games are locked during Pomodoro focus mode.";
 
 const SECTIONS = [
   { label: "Overview", hint: "Hero, bio, social links & GitHub snapshot", icon: "🏠", hash: "#overview" },
@@ -83,12 +85,12 @@ export function setupSearch(actions) {
 
     const tools = [
       { title: "Open Pomodoro Timer", subtitle: "Focus, short and long break presets", icon: "🍅", keywords: "timer focus break", run: actions.openPomodoro },
-      { title: "Open Mini Typing Test", subtitle: "Measure WPM and accuracy", icon: "⌨️", keywords: "wpm speed keyboard", run: actions.openTyping },
+      { title: "Open Mini Typing Test", subtitle: "Measure WPM and accuracy", icon: "⌨️", keywords: "wpm speed keyboard", run: actions.openTyping, game: true },
       { title: "Open Dev Toolbox", subtitle: "Timestamp, Base64/URL codec, UUID v4", icon: "🧰", keywords: "unix base64 uuid converter", run: actions.openToolbox },
       { title: "Open Mini Terminal", subtitle: "Allowlisted shell-like commands", icon: ">_", keywords: "shell cmd console command", run: actions.openTerminal },
-      { title: "Open Pixel Sketchpad", subtitle: "16×16 pixel drawing with PNG export", icon: "🎨", keywords: "draw pixel art canvas", run: actions.openSketch },
-      { title: "Open Nokia Snake", subtitle: "Classic LCD snake mini game", icon: "🐍", keywords: "game ular nokia classic", run: actions.openSnake },
-      { title: "Open Cat Run", subtitle: "Pixel endless runner with cat obstacles", icon: "🐈", keywords: "game kucing dino runner lompat", run: actions.openCatRun },
+      { title: "Open Pixel Sketchpad", subtitle: "16×16 pixel drawing with PNG export", icon: "🎨", keywords: "draw pixel art canvas", run: actions.openSketch, game: true },
+      { title: "Open Nokia Snake", subtitle: "Classic LCD snake mini game", icon: "🐍", keywords: "game ular nokia classic", run: actions.openSnake, game: true },
+      { title: "Open Cat Run", subtitle: "Pixel endless runner with cat obstacles", icon: "🐈", keywords: "game kucing dino runner lompat", run: actions.openCatRun, game: true },
       { title: "Toggle Lofi Radio", subtitle: "laut.fm stream with now-playing metadata", icon: "🎧", keywords: "music audio stream", run: actions.toggleLofi },
       { title: "Toggle Dev Cursor", subtitle: "Pixel cursor for desktop pointer", icon: "🖱️", keywords: "pointer style", run: actions.toggleCursor },
       { title: "Toggle Cat", subtitle: "Show or hide the wandering cat", icon: "🐈", keywords: "kucing mascot pet", run: actions.toggleCat },
@@ -199,18 +201,20 @@ export function setupSearch(actions) {
       return;
     }
 
+    const focusLocked = Boolean(actions.isFocusActive?.());
     resultsEl.innerHTML = view
-      .map(
-        (item, idx) => `
-      <button type="button" class="search-item${idx === active ? " active" : ""}" data-idx="${idx}" role="option" aria-selected="${idx === active}">
+      .map((item, idx) => {
+        const locked = focusLocked && item.game;
+        return `
+      <button type="button" class="search-item${idx === active ? " active" : ""}${locked ? " disabled" : ""}" data-idx="${idx}" role="option" aria-selected="${idx === active}"${locked ? ' aria-disabled="true"' : ""}>
         <span class="search-item-icon" aria-hidden="true">${escapeHtml(item.icon)}</span>
         <span class="search-item-main">
           <strong>${escapeHtml(item.title)}</strong>
-          <span>${escapeHtml(item.subtitle || "")}</span>
+          <span>${escapeHtml(locked ? "Locked during focus mode" : item.subtitle || "")}</span>
         </span>
         <span class="search-item-type">${escapeHtml(item.type)}</span>
-      </button>`
-      )
+      </button>`;
+      })
       .join("");
 
     resultsEl.querySelectorAll(".search-item").forEach((btn) => {
@@ -222,6 +226,10 @@ export function setupSearch(actions) {
 
   const launch = (item) => {
     if (!item) return;
+    if (item.game && actions.isFocusActive?.()) {
+      showToast(GAME_LOCKED_MESSAGE);
+      return;
+    }
     base.close();
     if (item.url) {
       window.open(safeUrl(item.url), "_blank", "noopener,noreferrer");

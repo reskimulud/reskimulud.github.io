@@ -694,6 +694,7 @@
       id="site-cat"
       class="site-cat hidden"
       data-pose="sit"
+      data-focus="false"
       aria-label="Pet the cat (double-click to make it jump)"
       title="Click to pet · double-click to jump"
     >
@@ -850,6 +851,14 @@
         </svg>
       </span>
     </button>
+
+    <!-- Focus-mode cat house -->
+    <div id="cat-house" class="cat-house hidden" aria-hidden="true">
+      <span class="cat-house-roof"></span>
+      <span class="cat-house-body">
+        <span class="cat-house-door"></span>
+      </span>
+    </div>
 
     <!-- Pomodoro Modal -->
     <div id="pomodoro-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Pomodoro timer">

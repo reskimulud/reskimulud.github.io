@@ -7,7 +7,7 @@ import {
   diffKeystrokes,
   computeTypingStats,
 } from "../js/typing.js";
-import { parseLautTime, formatTrack } from "../js/tools.js";
+import { parseLautTime, formatTrack, isFocusActive } from "../js/tools.js";
 import { getMoonPhase, getSunTimes, formatWibClock, getYearProgress } from "../js/astro.js";
 import { paginateItems } from "../js/data.js";
 import {
@@ -39,6 +39,12 @@ import {
   stepGame,
   isColliding,
 } from "../js/catrun.js";
+
+// --- Pomodoro focus mode ---
+assert.equal(isFocusActive("focus", true), true);
+assert.equal(isFocusActive("focus", false), false, "paused/ready focus does not lock games");
+assert.equal(isFocusActive("short", true), false, "short break does not lock games");
+assert.equal(isFocusActive("long", true), false, "long break does not lock games");
 
 // --- Typing prompts ---
 assert.ok(TYPING_PROMPTS.length >= 10, "expected at least 10 prompts");

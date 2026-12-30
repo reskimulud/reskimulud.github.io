@@ -255,5 +255,5 @@ export function setupTypingTest(closeRight) {
 
   loadBest();
   renderChars("");
-  return { openModal };
+  return { openModal, close: closeModal };
 }

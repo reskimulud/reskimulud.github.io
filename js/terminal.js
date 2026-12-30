@@ -33,6 +33,15 @@ export function setupTerminal(actions) {
     output.scrollTop = output.scrollHeight;
   };
 
+  const openGame = (open) => {
+    if (actions.isFocusActive?.()) {
+      print("Game locked: Pomodoro focus mode is active.", "error");
+      return;
+    }
+    close();
+    open();
+  };
+
   const commands = {
     help() {
       print(
@@ -60,8 +69,7 @@ export function setupTerminal(actions) {
       print("Toggling lofi radio…");
     },
     typing() {
-      close();
-      actions.openTyping();
+      openGame(actions.openTyping);
     },
     pomo() {
       close();
@@ -72,16 +80,13 @@ export function setupTerminal(actions) {
       actions.openToolbox();
     },
     sketch() {
-      close();
-      actions.openSketch();
+      openGame(actions.openSketch);
     },
     snake() {
-      close();
-      actions.openSnake();
+      openGame(actions.openSnake);
     },
     catrun() {
-      close();
-      actions.openCatRun();
+      openGame(actions.openCatRun);
     },
     cursor() {
       actions.toggleCursor();

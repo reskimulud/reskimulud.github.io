@@ -1,4 +1,4 @@
-import { byId, applyTheme } from "./utils.js";
+import { byId, applyTheme, showToast } from "./utils.js";
 import { initData, openSurprise, randomQuote, openRandomBookmark } from "./data.js";
 import {
   setupDrawers,
@@ -18,6 +18,9 @@ import { setupCatRun } from "./catrun.js";
 import { setupSearch } from "./search.js";
 import { setupCat } from "./cat.js";
 
+const GAME_LOCKED_MESSAGE = "Games are locked during Pomodoro focus mode.";
+const GAME_BUTTON_IDS = ["open-typing-btn", "open-sketch-btn", "open-snake-btn", "open-catrun-btn"];
+
 async function init() {
   try {
     const savedTheme = localStorage.getItem("gado-theme");
@@ -32,53 +35,99 @@ async function init() {
   setupScrollToTop();
   setupWibClock();
   setupAstroWidgets();
+
+  let focusActive = false;
+  let typing;
+  let sketch;
+  let snake;
+  let catrun;
+  let cat;
+
+  const setGameButtonsLocked = (locked) => {
+    GAME_BUTTON_IDS.forEach((id) => {
+      const btn = byId(id);
+      btn.disabled = locked;
+      btn.setAttribute("aria-disabled", String(locked));
+    });
+  };
+
+  const guardGame = (open) => () => {
+    if (focusActive) {
+      showToast(GAME_LOCKED_MESSAGE);
+      return;
+    }
+    open();
+  };
+
+  const applyFocus = (active) => {
+    focusActive = Boolean(active);
+    document.body.classList.toggle("focus-mode", focusActive);
+    setGameButtonsLocked(focusActive);
+    if (focusActive) {
+      typing?.close();
+      sketch?.close();
+      snake?.close();
+      catrun?.close();
+    }
+    cat?.setFocus(focusActive);
+  };
+
   const lofi = setupLofiRadio();
-  const pomo = setupPomodoro(closeRight);
-  const typing = setupTypingTest(closeRight);
+  const pomo = setupPomodoro(closeRight, applyFocus);
+  typing = setupTypingTest(closeRight);
   const cursor = setupDevCursor();
   const toolbox = setupDevToolbox();
-  const sketch = setupSketchpad();
-  const snake = setupSnake();
-  const catrun = setupCatRun();
-  const cat = setupCat();
+  sketch = setupSketchpad();
+  snake = setupSnake();
+  catrun = setupCatRun();
+  cat = setupCat();
+
+  const openTypingGame = guardGame(typing.openModal);
+  const openSketchGame = guardGame(sketch.open);
+  const openSnakeGame = guardGame(snake.open);
+  const openCatRunGame = guardGame(catrun.open);
+  const isFocusActive = () => focusActive;
+
   const terminal = setupTerminal({
     applyTheme,
     toggleLofi: lofi.toggle,
-    openTyping: typing.openModal,
+    openTyping: openTypingGame,
     openPomodoro: pomo.openModal,
     openToolbox: toolbox.open,
-    openSketch: sketch.open,
-    openSnake: snake.open,
-    openCatRun: catrun.open,
+    openSketch: openSketchGame,
+    openSnake: openSnakeGame,
+    openCatRun: openCatRunGame,
     toggleCursor: cursor.toggle,
     toggleCat: cat.toggle,
+    isFocusActive,
     randomQuote,
     openSurprise,
     randomBookmark: openRandomBookmark,
   });
   setupSearch({
     applyTheme,
-    openTyping: typing.openModal,
+    openTyping: openTypingGame,
     openPomodoro: pomo.openModal,
     openToolbox: toolbox.open,
     openTerminal: terminal.open,
-    openSketch: sketch.open,
-    openSnake: snake.open,
-    openCatRun: catrun.open,
+    openSketch: openSketchGame,
+    openSnake: openSnakeGame,
+    openCatRun: openCatRunGame,
     toggleLofi: lofi.toggle,
     toggleCursor: cursor.toggle,
     toggleCat: cat.toggle,
+    isFocusActive,
     openSurprise,
     randomQuote,
     randomBookmark: openRandomBookmark,
   });
   byId("open-toolbox-btn").addEventListener("click", () => toolbox.open());
-  byId("open-sketch-btn").addEventListener("click", () => sketch.open());
-  byId("open-snake-btn").addEventListener("click", () => snake.open());
-  byId("open-catrun-btn").addEventListener("click", () => catrun.open());
+  byId("open-sketch-btn").addEventListener("click", openSketchGame);
+  byId("open-snake-btn").addEventListener("click", openSnakeGame);
+  byId("open-catrun-btn").addEventListener("click", openCatRunGame);
   byId("open-terminal-btn").addEventListener("click", () => terminal.open());
   byId("open-terminal-panel-btn").addEventListener("click", () => terminal.open());
-  setupEasterEggs({ meow: cat.meow, openSnake: snake.open });
+  setupEasterEggs({ meow: cat.meow, openSnake: openSnakeGame });
   setupImageFallbacks();
 
   byId("copy-cmd-btn").addEventListener("click", async () => {

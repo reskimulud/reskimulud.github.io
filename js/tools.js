@@ -136,7 +136,11 @@ export function setupLofiRadio() {
 }
 
 /* Pomodoro Modal & Background Timer */
-export function setupPomodoro(closeRight) {
+export function isFocusActive(mode, running) {
+  return mode === "focus" && Boolean(running);
+}
+
+export function setupPomodoro(closeRight, onFocusChange) {
   const modal = byId("pomodoro-modal");
   const openBtn = byId("open-pomodoro-btn");
   const closeBtn = byId("pomo-close");
@@ -159,6 +163,14 @@ export function setupPomodoro(closeRight) {
   let totalSec = PRESETS.focus.sec;
   let remainingSec = totalSec;
   let timerId = null;
+  let focusActive = false;
+
+  const syncFocus = () => {
+    const next = isFocusActive(mode, timerId !== null);
+    if (next === focusActive) return;
+    focusActive = next;
+    onFocusChange?.(next);
+  };
 
   const formatMmSs = (sec) => {
     const m = String(Math.floor(sec / 60)).padStart(2, "0");
@@ -174,6 +186,7 @@ export function setupPomodoro(closeRight) {
     barEl.style.width = `${Math.max(0, (remainingSec / totalSec) * 100)}%`;
     miniState.textContent = timerId ? "Running" : remainingSec < totalSec ? "Paused" : "Ready";
     startBtn.textContent = timerId ? "Pause" : remainingSec < totalSec ? "Resume" : "Start";
+    syncFocus();
   };
 
   const pause = () => {
@@ -236,7 +249,7 @@ export function setupPomodoro(closeRight) {
   });
 
   render();
-  return { openModal };
+  return { openModal, isFocusing: () => focusActive };
 }
 
 /* Developer-style Cursor (Desktop Only) */
