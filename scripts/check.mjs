@@ -14,6 +14,22 @@ import {
 import { clampCatX, pickDirection, pickTargetX, pickRestState, CAT_WIDTH } from "../js/cat.js";
 import { filterSearchItems } from "../js/search.js";
 import { stepSnake, pickFood, snakeSpeedMs, SNAKE_DIRS, SNAKE_GRID } from "../js/snake.js";
+import {
+  BASE_SPEED,
+  MAX_SPEED,
+  MIN_GAP_SEC,
+  GROUND_Y,
+  STAND_H,
+  DUCK_H,
+  OBSTACLE_TYPES,
+  speedForTime,
+  createGame,
+  startRun,
+  jumpCat,
+  setDuck,
+  stepGame,
+  isColliding,
+} from "../js/catrun.js";
 
 // --- Typing prompts ---
 assert.ok(TYPING_PROMPTS.length >= 10, "expected at least 10 prompts");
@@ -173,5 +189,59 @@ assert.equal(snakeSpeedMs(3), 200, "starts slower");
 assert.ok(snakeSpeedMs(10) < snakeSpeedMs(3), "speeds up as snake grows");
 assert.ok(snakeSpeedMs(3) - snakeSpeedMs(4) <= 4, "speed increase is gradual");
 assert.equal(snakeSpeedMs(100), 105, "speed capped");
+
+// --- Cat Run logic ---
+assert.equal(speedForTime(0), BASE_SPEED);
+assert.ok(speedForTime(10) > BASE_SPEED, "cat run speeds up over time");
+assert.equal(speedForTime(10000), MAX_SPEED, "cat run speed capped");
+
+const cat = startRun(createGame({ rng: () => 0 }));
+assert.equal(cat.phase, "running");
+assert.equal(cat.player.y, GROUND_Y - STAND_H);
+cat.spawnIn = 1e9;
+assert.equal(jumpCat(cat), true);
+assert.equal(jumpCat(cat), false, "no double jump");
+stepGame(cat, 0.05);
+assert.ok(cat.player.y < GROUND_Y - STAND_H, "jump rises");
+for (let i = 0; i < 50 && !cat.player.onGround; i += 1) stepGame(cat, 0.02);
+assert.equal(cat.player.onGround, true, "cat lands");
+assert.equal(cat.player.y, GROUND_Y - STAND_H);
+setDuck(cat, true);
+assert.equal(cat.player.ducking, true);
+assert.equal(cat.player.h, DUCK_H);
+assert.equal(cat.player.y, GROUND_Y - DUCK_H);
+setDuck(cat, false);
+assert.equal(cat.player.h, STAND_H);
+for (let i = 0; i < 10; i += 1) stepGame(cat, 0.05);
+assert.equal(cat.score, Math.floor(cat.distance / 10), "score tracks distance");
+
+const high = startRun(createGame({ rng: () => 0 }));
+const feather = { id: 1, type: "feather", x: 50, y: GROUND_Y - 29 };
+assert.equal(isColliding(high, feather), true, "standing cat hits hanging feather");
+setDuck(high, true);
+assert.equal(isColliding(high, feather), false, "ducking clears hanging feather");
+high.obstacles = [{ id: 2, type: "milk", x: 50, y: GROUND_Y - OBSTACLE_TYPES.milk.h }];
+assert.equal(isColliding(high, high.obstacles[0]), true, "ducking does not clear low milk");
+
+const leap = startRun(createGame({ rng: () => 0 }));
+leap.spawnIn = 1e9;
+leap.obstacles = [{ id: 1, type: "milk", x: 100, y: GROUND_Y - OBSTACLE_TYPES.milk.h }];
+jumpCat(leap);
+for (let i = 0; i < 60 && leap.phase === "running"; i += 1) stepGame(leap, 0.02);
+assert.equal(leap.phase, "running", "a well-timed jump clears milk");
+assert.equal(leap.obstacles.length, 0, "passed obstacles are removed");
+
+const crash = startRun(createGame({ rng: () => 0 }));
+crash.spawnIn = 1e9;
+crash.obstacles = [{ id: 1, type: "milk", x: 50, y: GROUND_Y - OBSTACLE_TYPES.milk.h }];
+stepGame(crash, 0.016);
+assert.equal(crash.phase, "over", "collision ends the run");
+
+const spawner = startRun(createGame({ rng: () => 0 }));
+spawner.time = 100;
+spawner.spawnIn = 0.001;
+stepGame(spawner, 0.01);
+assert.equal(spawner.obstacles.length, 1);
+assert.ok(spawner.spawnIn >= MAX_SPEED * MIN_GAP_SEC - 1e-9, "minimum gap holds at top speed");
 
 console.log("all checks passed");

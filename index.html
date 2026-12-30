@@ -163,6 +163,7 @@
               <button type="button" id="open-toolbox-btn" class="chip-btn">🧰 Toolbox</button>
               <button type="button" id="open-sketch-btn" class="chip-btn">🎨 Pixel Pad</button>
               <button type="button" id="open-snake-btn" class="chip-btn">🐍 Snake</button>
+              <button type="button" id="open-catrun-btn" class="chip-btn">🐈 Cat Run</button>
               <button type="button" id="surprise-btn" class="chip-btn">🎲 Surprise Me</button>
             </div>
           </div>
@@ -1120,6 +1121,45 @@
           <button type="button" id="snake-pause-btn" class="chip-btn">Pause</button>
         </div>
         <p class="snake-hint">Arrows / WASD · swipe on the screen · Enter start/restart · Space or P pause</p>
+      </div>
+    </div>
+
+    <!-- Pixel Cat Run Mini Game -->
+    <div id="catrun-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Pixel Cat Run mini game">
+      <div class="cmd-dialog tool-dialog catrun-dialog">
+        <div class="modal-head">
+          <div>
+            <span class="card-label">CAT RUN</span>
+            <h3 class="modal-title">Pixel Cat</h3>
+          </div>
+          <button type="button" id="catrun-close" class="copy-btn">ESC</button>
+        </div>
+        <div class="catrun-hud" aria-hidden="true">
+          <span>HI <strong id="catrun-highscore">00000</strong></span>
+          <span>SCORE <strong id="catrun-score">00000</strong></span>
+        </div>
+        <div class="catrun-screen-wrap">
+          <canvas
+            id="catrun-canvas"
+            class="catrun-canvas"
+            width="360"
+            height="120"
+            aria-label="Cat Run game board"
+          ></canvas>
+          <div id="catrun-overlay" class="catrun-overlay" role="status">
+            <strong id="catrun-overlay-title">CAT RUN</strong>
+            <span id="catrun-overlay-text">Press Enter or tap to start</span>
+          </div>
+        </div>
+        <div class="catrun-actions">
+          <button type="button" id="catrun-start-btn" class="primary-btn">Start</button>
+          <button type="button" id="catrun-pause-btn" class="chip-btn" disabled>Pause</button>
+        </div>
+        <div class="catrun-touch" role="group" aria-label="Cat Run touch controls">
+          <button type="button" id="catrun-jump-btn" class="chip-btn">Jump</button>
+          <button type="button" id="catrun-duck-btn" class="chip-btn">Duck</button>
+        </div>
+        <p class="catrun-hint">Space / ↑ jump · ↓ duck · P pause · Enter start/restart</p>
       </div>
     </div>
 

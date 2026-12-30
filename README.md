@@ -21,7 +21,7 @@ That is exactly what this site is: not a formal portfolio, just a grab-bag of wh
 - **Auto-synced GitHub directory** — GitHub Pages, other live URLs, releases, languages, recently pushed repos, gists, repo awards, topic cloud, contribution graphs, and a contribution snake.
 - **Curated links** — a manual "Internet Rabbit Hole" list of tools, reads, AI sites, playgrounds, and weird corners of the web, with category filters, pagination, and a random pick button.
 - **Pocket Desk (right panel)** — live WIB clock with auto status, moon phase and Jakarta sunrise/sunset, year progress, a quick terminal launcher, Pomodoro timer, mini typing test, and a developer-style cursor toggle.
-- **Small tools & toys (modals)** — Dev Toolbox (Unix timestamp ↔ WIB, Base64/URL codec, UUID v4), Mini Terminal (allowlisted commands), Nokia-style Snake mini game (keyboard, swipe, and D-pad controls with a localStorage high score), Pixel Sketchpad (16×16, PNG export, localStorage save), Lofi Radio (laut.fm stream with now-playing metadata, progress bar, and marquee), and a wandering orange-and-white cat you can pet, wake up, or make jump.
+- **Small tools & toys (modals)** — Dev Toolbox (Unix timestamp ↔ WIB, Base64/URL codec, UUID v4), Mini Terminal (allowlisted commands), Nokia-style Snake mini game (keyboard, swipe, and D-pad controls with a localStorage high score), theme-colored pixel Cat Run endless runner (jump yarn and milk, duck under feather toys, localStorage high score), Pixel Sketchpad (16×16, PNG export, localStorage save), Lofi Radio (laut.fm stream with now-playing metadata, progress bar, and marquee), and a wandering orange-and-white cat you can pet, wake up, or make jump.
 - **Quality-of-life bits** — global site search (`Ctrl`/`Cmd` + `Space`) across sections, tools, repos, releases, gists, and bookmarks; command palette (`Ctrl`/`Cmd` + `K`); four themes (Midnight, Tokyo Night, Catppuccin, Retro Amber); random quotes; reading-friendly pagination; easter eggs; and a Giscus guestbook backed by GitHub Discussions.
 
 ## How it works
@@ -29,7 +29,7 @@ That is exactly what this site is: not a formal portfolio, just a grab-bag of wh
 - **Pure static site on GitHub Pages** — vanilla HTML, CSS, and ES modules. No build step, no framework, no backend, no client-side tokens.
 - **Daily data sync** — `.github/workflows/sync-github.yml` runs `scripts/sync.mjs` once a day to fetch public GitHub data into `data/github.json` (profile, pages, live URLs, releases, topics, languages, activity, gists, awards, daily quote), generate `feed.xml`, refresh the contribution snake at `data/snake.svg`, and render the GitHub Metrics cards (`profile`, `isocalendar`, `achievements`, `sponsors`, `followers`, `pagespeed`) under `data/metrics/` with the `gh-metrics/metrics` maintenance fork.
 - **Manual data** — `data/bookmarks.json` is edited by hand and never overwritten by the sync script.
-- **Browser-only utilities** — global search, typing test, dev toolbox, terminal, snake, sketchpad, cat, and theme/cursor preferences all run locally; the only network calls are the GitHub data files, external chart images, Giscus, Google Fonts, and the optional laut.fm radio stream/metadata.
+- **Browser-only utilities** — global search, typing test, dev toolbox, terminal, snake, cat run, sketchpad, cat, and theme/cursor preferences all run locally; the only network calls are the GitHub data files, external chart images, Giscus, Google Fonts, and the optional laut.fm radio stream/metadata.
 - **Strict CSP** — the Content-Security-Policy meta tag in `index.html` restricts scripts, styles, images, media, frames, and connections to the specific hosts the site needs.
 
 ## Project structure
@@ -48,6 +48,7 @@ js/
   navigation.js   drawers, scroll-to-top, WIB clock, command palette, easter eggs
   search.js       global site search index, filtering, keyboard navigation
   snake.js        Nokia-style snake game logic and modal
+  catrun.js       pixel Cat Run endless runner logic and modal
   typing.js       typing prompts, accuracy logic, typing test UI
   astro.js        year progress, moon phase, Jakarta sunrise/sunset
   tools.js        lofi radio player, Pomodoro, dev cursor

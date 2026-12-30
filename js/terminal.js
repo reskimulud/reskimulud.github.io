@@ -24,7 +24,7 @@ export function setupTerminal(actions) {
   const commands = {
     help() {
       print(
-        "Commands: help, clear, theme [midnight|tokyo|catppuccin|amber], lofi, typing, pomo, toolbox, sketch, snake, cursor, cat, quote, surprise, bookmark, moon, sun, year, date, whoami, exit"
+        "Commands: help, clear, theme [midnight|tokyo|catppuccin|amber], lofi, typing, pomo, toolbox, sketch, snake, catrun, cursor, cat, quote, surprise, bookmark, moon, sun, year, date, whoami, exit"
       );
     },
     clear() {
@@ -66,6 +66,10 @@ export function setupTerminal(actions) {
     snake() {
       close();
       actions.openSnake();
+    },
+    catrun() {
+      close();
+      actions.openCatRun();
     },
     cursor() {
       actions.toggleCursor();

@@ -15,6 +15,7 @@ import { setupDevToolbox } from "./devtools.js";
 import { setupTerminal } from "./terminal.js";
 import { setupSketchpad } from "./sketch.js";
 import { setupSnake } from "./snake.js";
+import { setupCatRun } from "./catrun.js";
 import { setupSearch } from "./search.js";
 import { setupCat } from "./cat.js";
 
@@ -39,6 +40,7 @@ async function init() {
   const toolbox = setupDevToolbox();
   const sketch = setupSketchpad();
   const snake = setupSnake();
+  const catrun = setupCatRun();
   const cat = setupCat();
   const terminal = setupTerminal({
     applyTheme,
@@ -48,6 +50,7 @@ async function init() {
     openToolbox: toolbox.open,
     openSketch: sketch.open,
     openSnake: snake.open,
+    openCatRun: catrun.open,
     toggleCursor: cursor.toggle,
     toggleCat: cat.toggle,
     randomQuote,
@@ -62,6 +65,7 @@ async function init() {
     openTerminal: terminal.open,
     openSketch: sketch.open,
     openSnake: snake.open,
+    openCatRun: catrun.open,
     toggleLofi: lofi.toggle,
     toggleCursor: cursor.toggle,
     toggleCat: cat.toggle,
@@ -72,6 +76,7 @@ async function init() {
   byId("open-toolbox-btn").addEventListener("click", () => toolbox.open());
   byId("open-sketch-btn").addEventListener("click", () => sketch.open());
   byId("open-snake-btn").addEventListener("click", () => snake.open());
+  byId("open-catrun-btn").addEventListener("click", () => catrun.open());
   byId("open-terminal-btn").addEventListener("click", () => terminal.open());
   byId("open-terminal-panel-btn").addEventListener("click", () => terminal.open());
   setupCommandPalette({
@@ -81,6 +86,7 @@ async function init() {
     openSketch: sketch.open,
     openTerminal: terminal.open,
     openSnake: snake.open,
+    openCatRun: catrun.open,
     openSearch: search.open,
     toggleLofi: lofi.toggle,
     toggleCursor: cursor.toggle,

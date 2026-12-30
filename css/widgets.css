@@ -1333,12 +1333,106 @@
   gap: 10px;
 }
 
-.snake-hint {
+.snake-hint,
+.catrun-hint {
   margin: 0;
   text-align: center;
   font-size: 11px;
   line-height: 1.45;
   color: var(--muted);
+}
+
+/* Pixel Cat Run (theme-colored endless runner) */
+.catrun-dialog {
+  max-width: 540px;
+}
+
+.catrun-hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.catrun-hud strong {
+  color: var(--text);
+}
+
+.catrun-screen-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.catrun-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+.catrun-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  text-align: center;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  cursor: pointer;
+}
+
+.catrun-overlay strong {
+  font-size: 1.25rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.catrun-overlay span {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.catrun-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.catrun-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.catrun-touch {
+  display: none;
+  justify-content: center;
+  gap: 10px;
+}
+
+.catrun-touch .chip-btn {
+  min-width: 96px;
+  touch-action: none;
+  user-select: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .catrun-touch {
+    display: flex;
+  }
 }
 
 @media (max-width: 960px) {
@@ -1368,6 +1462,11 @@
   .snake-dpad-btn {
     width: 52px;
     height: 42px;
+  }
+
+  .catrun-dialog {
+    padding: 14px;
+    gap: 12px;
   }
 }
 

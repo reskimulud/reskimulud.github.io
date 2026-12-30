@@ -76,6 +76,7 @@ export function setupSearch(actions) {
       { title: "Open Mini Terminal", subtitle: "Allowlisted shell-like commands", icon: ">_", keywords: "shell cmd console command", run: actions.openTerminal },
       { title: "Open Pixel Sketchpad", subtitle: "16×16 pixel drawing with PNG export", icon: "🎨", keywords: "draw pixel art canvas", run: actions.openSketch },
       { title: "Open Nokia Snake", subtitle: "Classic LCD snake mini game", icon: "🐍", keywords: "game ular nokia classic", run: actions.openSnake },
+      { title: "Open Cat Run", subtitle: "Pixel endless runner with cat obstacles", icon: "🐈", keywords: "game kucing dino runner lompat", run: actions.openCatRun },
       { title: "Toggle Lofi Radio", subtitle: "laut.fm stream with now-playing metadata", icon: "🎧", keywords: "music audio stream", run: actions.toggleLofi },
       { title: "Toggle Dev Cursor", subtitle: "Pixel cursor for desktop pointer", icon: "🖱️", keywords: "pointer style", run: actions.toggleCursor },
       { title: "Toggle Cat", subtitle: "Show or hide the wandering cat", icon: "🐈", keywords: "kucing mascot pet", run: actions.toggleCat },
