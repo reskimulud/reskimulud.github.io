@@ -98,7 +98,7 @@ export function setupAstroWidgets() {
     const moon = getMoonPhase(now);
     byId("moon-phase").textContent = `${moon.emoji} ${moon.name}`;
     const sun = getSunTimes(now);
-    byId("sun-times").textContent = `↑ ${formatWibClock(sun.sunriseMs)} ↓ ${formatWibClock(sun.sunsetMs)}`;
+    byId("sun-times").textContent = `🌅 ${formatWibClock(sun.sunriseMs)} 🌇 ${formatWibClock(sun.sunsetMs)}`;
   };
   render();
   setInterval(render, 60000);
