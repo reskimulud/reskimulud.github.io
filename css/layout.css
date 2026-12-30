@@ -236,7 +236,7 @@
   background: var(--sidebar-bg);
   border-left: 1px solid var(--border);
   backdrop-filter: blur(14px);
-  padding: 14px 12px 128px;
+  padding: 14px 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -495,7 +495,7 @@
 }
 
 .quick-link-chatgpt {
-  color: #10a37f;
+  color: #fff;
 }
 
 .quick-link-claude {
