@@ -4,10 +4,10 @@ import {
   setupDrawers,
   setupScrollToTop,
   setupPawTrail,
-  setupWibClock,
   setupEasterEggs,
   setupImageFallbacks,
 } from "./navigation.js";
+import { setupWorldClock } from "./worldclock.js";
 import { setupLofiRadio, setupPomodoro, setupDevCursor } from "./tools.js";
 import { setupAstroWidgets } from "./astro.js";
 import { setupTypingTest } from "./typing.js";
@@ -35,7 +35,7 @@ async function init() {
   const { closeRight } = setupDrawers();
   setupScrollToTop();
   setupPawTrail();
-  setupWibClock();
+  setupWorldClock();
   setupAstroWidgets();
 
   let focusActive = false;

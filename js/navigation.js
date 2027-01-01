@@ -132,51 +132,6 @@ export function setupScrollToTop() {
   onScroll();
 }
 
-/* Live WIB Clock + Auto Status */
-function getWibStatus(hour) {
-  if (hour >= 0 && hour < 5) return { emoji: "🌙", text: "Probably asleep or deep in a bug" };
-  if (hour >= 5 && hour < 9) return { emoji: "🌅", text: "Morning coffee & Gradle sync" };
-  if (hour >= 9 && hour < 12) return { emoji: "💻", text: "Shipping code & pretending to focus" };
-  if (hour >= 12 && hour < 14) return { emoji: "🍜", text: "Lunch break / scrolling memes" };
-  if (hour >= 14 && hour < 18) return { emoji: "⚡", text: "Afternoon sprint & PR reviews" };
-  if (hour >= 18 && hour < 21) return { emoji: "☕", text: "Winding down or tinkering" };
-  return { emoji: "🦉", text: "Late-night side-project hours" };
-}
-
-export function setupWibClock() {
-  const timeFmt = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Jakarta",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  });
-  const dateFmt = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Jakarta",
-    weekday: "short",
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-  const hourFmt = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Jakarta",
-    hour: "2-digit",
-    hour12: false,
-  });
-
-  const tick = () => {
-    const now = new Date();
-    byId("wib-time").textContent = timeFmt.format(now);
-    byId("wib-date").textContent = dateFmt.format(now);
-    const hour = Number(hourFmt.format(now)) % 24;
-    const status = getWibStatus(hour);
-    byId("wib-status-emoji").textContent = status.emoji;
-    byId("wib-status-text").textContent = status.text;
-  };
-  tick();
-  setInterval(tick, 1000);
-}
-
 /* Easter Eggs & Image Fallbacks */
 export function setupEasterEggs({ meow, openSnake } = {}) {
   let seq = [];
@@ -252,7 +207,8 @@ export function setupEasterEggs({ meow, openSnake } = {}) {
     if (clockClicks >= 3) {
       clockClicks = 0;
       clearTimeout(clockTimer);
-      showToast("🕰️ WIB o'clock — Jakarta never sleeps.");
+      const name = byId("clock-label")?.dataset.clockName || "WIB";
+      showToast(`🕰️ ${name} o'clock — clocks never sleep.`);
     }
   });
 }

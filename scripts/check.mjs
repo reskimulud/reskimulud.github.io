@@ -9,6 +9,12 @@ import {
 } from "../js/typing.js";
 import { parseLautTime, formatTrack, lofiArtwork, isFocusActive } from "../js/tools.js";
 import { getMoonPhase, getSunTimes, formatWibClock, getYearProgress } from "../js/astro.js";
+import {
+  formatGmtOffset,
+  zoneOffsetMinutes,
+  formatLocationTime,
+  parseCustomLocations,
+} from "../js/worldclock.js";
 import { paginateItems } from "../js/data.js";
 import {
   encodeBase64,
@@ -133,6 +139,25 @@ const ypEnd = getYearProgress(new Date("2026-12-31T23:59:00+07:00"));
 assert.equal(ypEnd.year, 2026);
 assert.equal(ypEnd.daysLeft, 0);
 assert.ok(ypEnd.pct > 99.9);
+
+// --- World clock helpers ---
+assert.equal(formatGmtOffset(420), "GMT+7");
+assert.equal(formatGmtOffset(330), "GMT+5:30");
+assert.equal(formatGmtOffset(-300), "GMT-5");
+assert.equal(formatGmtOffset(0), "GMT+0");
+assert.equal(zoneOffsetMinutes(new Date("2026-01-15T12:00:00Z"), "Europe/London"), 0);
+assert.equal(zoneOffsetMinutes(new Date("2026-07-15T12:00:00Z"), "Europe/London"), 60);
+
+const fixedClock = formatLocationTime(new Date("2026-12-30T05:00:00Z"), { name: "Test", offsetMinutes: 330 });
+assert.equal(fixedClock.time, "10:30:00");
+assert.equal(fixedClock.offsetLabel, "GMT+5:30");
+assert.equal(fixedClock.hour, 10);
+const tokyoClock = formatLocationTime(new Date("2026-12-30T05:00:00Z"), { name: "Tokyo", zone: "Asia/Tokyo" });
+assert.equal(tokyoClock.time, "14:00:00");
+assert.equal(tokyoClock.offsetLabel, "GMT+9");
+assert.deepEqual(parseCustomLocations("not json"), []);
+assert.equal(parseCustomLocations('[{"id":"x","name":"X","offsetMinutes":9999}]').length, 0);
+assert.equal(parseCustomLocations('[{"id":"x","name":"X","offsetMinutes":120}]')[0].name, "X");
 
 // --- Pagination ---
 const list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];

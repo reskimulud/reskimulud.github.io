@@ -629,8 +629,30 @@
         <!-- Live WIB Clock + Auto Status -->
         <div class="panel-card clock-card">
           <div class="panel-card-top">
-            <span class="sidebar-label">WIB · ASIA/JAKARTA</span>
-            <span class="live-dot" aria-hidden="true"></span>
+            <div class="clock-head-left">
+              <button
+                type="button"
+                id="clock-switch-btn"
+                class="clock-icon-btn"
+                aria-label="Switch clock to next location"
+                title="Switch clock location"
+              >
+                ⇄
+              </button>
+              <span id="clock-label" class="sidebar-label">GMT+7 · JAKARTA</span>
+            </div>
+            <button
+              type="button"
+              id="world-clock-btn"
+              class="clock-icon-btn"
+              aria-label="Open world clocks"
+              title="World clocks"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z" />
+              </svg>
+            </button>
           </div>
           <div id="wib-time" class="wib-time">--:--:--</div>
           <div id="wib-date" class="wib-date">Loading date…</div>
@@ -1287,6 +1309,37 @@
           <button type="button" id="catrun-duck-btn" class="chip-btn">Duck</button>
         </div>
         <p class="catrun-hint">Space / ↑ jump · ↓ duck · P pause · Enter start/restart</p>
+      </div>
+    </div>
+
+    <!-- World Clock Modal -->
+    <div id="worldclock-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="World clocks">
+      <div class="cmd-dialog tool-dialog worldclock-dialog">
+        <div class="modal-head">
+          <div>
+            <span class="card-label">WORLD CLOCKS</span>
+            <h3 class="modal-title">Pick a Clock</h3>
+          </div>
+          <button type="button" id="worldclock-close" class="copy-btn">ESC</button>
+        </div>
+        <ul id="worldclock-list" class="worldclock-list"></ul>
+        <form id="worldclock-add-form" class="worldclock-add" autocomplete="off">
+          <label class="tool-label" for="worldclock-name">Add location (GMT offset)</label>
+          <div class="tool-row">
+            <input
+              type="text"
+              id="worldclock-name"
+              class="tool-input"
+              placeholder="e.g. Mumbai"
+              maxlength="24"
+              required
+            />
+            <select id="worldclock-offset" class="control-select worldclock-offset" aria-label="GMT offset"></select>
+          </div>
+          <div class="tool-btn-row">
+            <button type="submit" class="primary-btn">Add location</button>
+          </div>
+        </form>
       </div>
     </div>
 
