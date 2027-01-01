@@ -3,6 +3,7 @@ import { initData, openSurprise, randomQuote, openRandomBookmark } from "./data.
 import {
   setupDrawers,
   setupScrollToTop,
+  setupPawTrail,
   setupWibClock,
   setupEasterEggs,
   setupImageFallbacks,
@@ -33,6 +34,7 @@ async function init() {
 
   const { closeRight } = setupDrawers();
   setupScrollToTop();
+  setupPawTrail();
   setupWibClock();
   setupAstroWidgets();
 

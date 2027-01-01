@@ -1524,3 +1524,38 @@
     animation: none;
   }
 }
+
+/* Paw-print click trail */
+.paw-print {
+  position: fixed;
+  z-index: 95;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  color: #fb923c;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--paw-rot, 0deg)) scale(0.6);
+  animation: paw-fade 0.9s ease-out forwards;
+}
+
+.paw-print svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+@keyframes paw-fade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--paw-rot, 0deg)) scale(0.6);
+  }
+  15% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) rotate(var(--paw-rot, 0deg)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -58%) rotate(var(--paw-rot, 0deg)) scale(0.92);
+  }
+}

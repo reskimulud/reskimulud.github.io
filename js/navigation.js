@@ -91,6 +91,35 @@ export function setupDrawers() {
   return { closeRight };
 }
 
+/* Paw-print click trail (lightweight micro-interaction) */
+export function setupPawTrail() {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  let side = 1;
+  let last = 0;
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.button !== 0) return;
+      const now = performance.now();
+      if (now - last < 45) return;
+      last = now;
+      const paw = document.createElement("span");
+      paw.className = "paw-print";
+      paw.setAttribute("aria-hidden", "true");
+      paw.style.left = `${e.clientX + side * 7}px`;
+      paw.style.top = `${e.clientY + 5}px`;
+      paw.style.setProperty("--paw-rot", `${side * 16 + (Math.random() * 12 - 6)}deg`);
+      side *= -1;
+      paw.innerHTML =
+        '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4.2"/><circle cx="5.6" cy="10.4" r="2.1"/><circle cx="9.4" cy="6.4" r="2.2"/><circle cx="14.6" cy="6.4" r="2.2"/><circle cx="18.4" cy="10.4" r="2.1"/></svg>';
+      document.body.appendChild(paw);
+      paw.addEventListener("animationend", () => paw.remove(), { once: true });
+      setTimeout(() => paw.remove(), 1200);
+    },
+    { passive: true }
+  );
+}
+
 export function setupScrollToTop() {
   const btn = byId("scroll-top-btn");
   const onScroll = () => {
