@@ -13,6 +13,7 @@ import {
   formatGmtOffset,
   zoneOffsetMinutes,
   formatLocationTime,
+  formatClockLine,
   parseCustomLocations,
 } from "../js/worldclock.js";
 import { paginateItems } from "../js/data.js";
@@ -161,6 +162,14 @@ assert.equal(fixedClock.hour, 10);
 const tokyoClock = formatLocationTime(new Date("2026-12-30T05:00:00Z"), { name: "Tokyo", zone: "Asia/Tokyo" });
 assert.equal(tokyoClock.time, "14:00:00");
 assert.equal(tokyoClock.offsetLabel, "GMT+9");
+assert.equal(
+  formatClockLine({ name: "Test", offsetMinutes: 330 }, new Date("2026-12-30T05:00:00Z")),
+  "GMT+5:30 · Test — 10:30:00 · Wed, Dec 30, 2026"
+);
+assert.equal(
+  formatClockLine({ name: "Tokyo", zone: "Asia/Tokyo" }, new Date("2026-12-30T05:00:00Z")),
+  "GMT+9 · Tokyo — 14:00:00 · Wed, Dec 30, 2026"
+);
 assert.deepEqual(parseCustomLocations("not json"), []);
 assert.equal(parseCustomLocations('[{"id":"x","name":"X","offsetMinutes":9999}]').length, 0);
 assert.equal(parseCustomLocations('[{"id":"x","name":"X","offsetMinutes":120}]')[0].name, "X");

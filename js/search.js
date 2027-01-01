@@ -88,6 +88,7 @@ export function setupSearch(actions) {
       { title: "Open Mini Typing Test", subtitle: "Measure WPM and accuracy", icon: "⌨️", keywords: "wpm speed keyboard", run: actions.openTyping, game: true },
       { title: "Open Dev Toolbox", subtitle: "Timestamp, codec, UUID, JSON, JWT, hash, color", icon: "🧰", keywords: "unix base64 uuid converter json jwt hash color hex rgb hsl", run: actions.openToolbox },
       { title: "Open Mini Terminal", subtitle: "Allowlisted shell-like commands", icon: ">_", keywords: "shell cmd console command", run: actions.openTerminal },
+      { title: "Open World Clocks", subtitle: "World clock list and custom GMT offsets", icon: "🌍", keywords: "jam dunia waktu gmt timezone clock world", run: actions.openWorldClock },
       { title: "Open Pixel Sketchpad", subtitle: "16×16 pixel drawing with PNG export", icon: "🎨", keywords: "draw pixel art canvas", run: actions.openSketch, game: true },
       { title: "Open Retro Snake", subtitle: "Classic LCD snake mini game", icon: "🐍", keywords: "game ular classic retro snake", run: actions.openSnake, game: true },
       { title: "Open Cat Run", subtitle: "Pixel endless runner with cat obstacles", icon: "🐈", keywords: "game kucing dino runner lompat", run: actions.openCatRun, game: true },

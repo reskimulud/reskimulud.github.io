@@ -129,6 +129,7 @@ async function init() {
     openSnake: openSnakeGame,
     openCatRun: openCatRunGame,
     openMines: openMinesGame,
+    openWorldClock: worldClock.open,
     toggleLofi: lofi.toggle,
     toggleCursor: cursor.toggle,
     toggleCat: cat.toggle,

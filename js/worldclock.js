@@ -89,6 +89,11 @@ export function formatLocationTime(date, location) {
   };
 }
 
+export function formatClockLine(location, date = new Date()) {
+  const t = formatLocationTime(date, location);
+  return `${t.offsetLabel} · ${location.name} — ${t.time} · ${t.date}`;
+}
+
 export function parseCustomLocations(raw) {
   try {
     const list = JSON.parse(raw);
@@ -271,6 +276,12 @@ export function setupWorldClock() {
   setInterval(renderClock, 1000);
 
   return {
+    open: () => {
+      renderList();
+      open();
+    },
+    list: () => allLocations(),
+    active: () => findActive(),
     findByOffset: (offsetMinutes) =>
       allLocations().filter((loc) => getLocationOffset(loc, new Date()) === offsetMinutes),
     switchByOffset: (offsetMinutes) => {

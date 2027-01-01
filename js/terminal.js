@@ -1,7 +1,7 @@
 import { byId, setupModal } from "./utils.js";
 import { getMoonPhase, getSunTimes, formatWibClock, getYearProgress } from "./astro.js";
 import { formatWib } from "./devtools.js";
-import { formatGmtOffset, formatLocationTime } from "./worldclock.js";
+import { formatClockLine, formatGmtOffset } from "./worldclock.js";
 
 const THEMES = ["midnight", "tokyo", "catppuccin", "amber"];
 
@@ -25,6 +25,49 @@ export function parseGmtOffset(raw) {
   return minutes >= -720 && minutes <= 840 ? minutes : null;
 }
 
+const SHELL_EGGS = {
+  sudo: () => "🐈 Permission denied: only the cat has root here. Try petting it instead.",
+  rm: (raw, args) =>
+    /-(rf|fr)/.test(raw) && args.some((a) => a === "/" || a.startsWith("/*"))
+      ? "🧶 rm -rf /? The cat rolled the yarn over the delete key — nothing happened."
+      : "🐾 Denied: the cat is curled up in /, nothing gets removed while it sleeps.",
+  pwd: () => "/home/gado-hub/on-the-cat-tree",
+  ls: () =>
+    "snacks/  box/  keyboard/  nap.log  yarn.tmp  cat.lock\n(the cat is sitting on 3 hidden files)",
+  cd: () => "🐈 The cat is sitting on that directory. Use the sidebar to navigate.",
+  echo: (raw, args) => `${args.join(" ") || "meow"} 🐾`,
+  man: () => "CAT(1) — no manual page. Pet to debug, double-click to make it jump.",
+  vim: () => "The cat deleted the :q key. Esc won't save you either.",
+  vi: () => "The cat deleted the :q key. Esc won't save you either.",
+  nvim: () => "The cat deleted the :q key. Esc won't save you either.",
+  nano: () => "The cat deleted the :q key. Esc won't save you either.",
+  emacs: () => "The cat deleted the :q key. Esc won't save you either.",
+  top: () => "PID 1 cat: sleeping · CPU 99% purring · 1 bug being chased",
+  htop: () => "PID 1 cat: sleeping · CPU 99% purring · 1 bug being chased",
+  ps: () => "PID 1 cat: sleeping · CPU 99% purring · 1 bug being chased",
+  kill: () => "Nice try. Nine lives, root access, zero kill signal.",
+  pkill: () => "Nice try. Nine lives, root access, zero kill signal.",
+  mkdir: () => "cat.lock: operation not permitted — the cat is inside it.",
+  rmdir: () => "cat.lock: operation not permitted — the cat is inside it.",
+  touch: () => "The cat touched it first and claimed it as a bed.",
+  chmod: () => "Paws own everything here (mode 777).",
+  chown: () => "Paws own everything here (mode 777).",
+  ping: () => "PONG from 9 lives · 4 paws, 0% packet loss.",
+  curl: () => "The cat refuses to fetch. Privacy first.",
+  wget: () => "The cat refuses to fetch. Privacy first.",
+  ssh: () => "Connection refused: the cat is asleep on the SSH port.",
+  sleep: () => "😴 The cat already took that nap for you.",
+  coffee: () => "☕ The cat knocked the cup off the table.",
+  brew: () => "☕ The cat knocked the cup off the table (and brewed a new mess).",
+  uname: () => "GadoOS 1.0.0-purr64 #1 SMP PREEMPT-CAT · Cat Kernel",
+  id: () => "uid=1(cat) gid=1(paws) groups=1(nap,snacks)",
+  df: () => "Filesystem: 99% full of cat hair · 1% free for code",
+  du: () => "du: snacks/ 42MB · naps/ ∞ · yarn/ unknown",
+  find: () => "find: the cat is hiding in /box, keep looking.",
+  yes: () => "y y y y y… the cat got bored and sat on the keyboard.",
+  which: () => "which: no such binary — the cat ate it.",
+};
+
 export function setupTerminal(actions) {
   const modal = byId("terminal-modal");
   const output = byId("terminal-output");
@@ -42,6 +85,20 @@ export function setupTerminal(actions) {
     output.scrollTop = output.scrollHeight;
   };
 
+  const printLines = (text) => String(text).split("\n").forEach((line) => print(line));
+
+  const neofetchOutput = () => {
+    const loc = actions.worldClock?.active();
+    return [
+      "guest@gado-hub",
+      "----------------",
+      "OS: GadoOS (static, zero backend)",
+      `Theme: ${document.documentElement.dataset.theme || "midnight"}`,
+      `Clock: ${loc ? formatClockLine(loc) : "unknown"}`,
+      "Cat: orange & white, male, asleep on keyboard",
+    ].join("\n");
+  };
+
   const openGame = (open) => {
     if (actions.isFocusActive?.()) {
       print("Game locked: Pomodoro focus mode is active.", "error");
@@ -54,7 +111,7 @@ export function setupTerminal(actions) {
   const commands = {
     help() {
       print(
-        "Commands: help, clear, theme [midnight|tokyo|catppuccin|amber], lofi, typing, pomo, toolbox, sketch, snake, catrun, mines, gmt [offset] [--switch], cursor, cat, quote, surprise, bookmark, moon, sun, year, date, whoami, exit"
+        "Commands: help, clear, theme [midnight|tokyo|catppuccin|amber], lofi, typing, pomo, toolbox, sketch, snake, catrun, mines, gmt [offset|--list] [--switch], cursor, cat, quote, surprise, bookmark, moon, sun, year, date, whoami, exit"
       );
     },
     clear() {
@@ -101,9 +158,25 @@ export function setupTerminal(actions) {
       openGame(actions.openMines);
     },
     gmt(args) {
-      const offset = parseGmtOffset(args[0]);
+      const first = args[0];
+      if (!first) {
+        close();
+        actions.worldClock?.open();
+        return;
+      }
+      if (first === "--list" || first === "list") {
+        const locs = actions.worldClock?.list() || [];
+        const active = actions.worldClock?.active();
+        const now = new Date();
+        print(`Saved clocks (${locs.length}):`);
+        for (const loc of locs) {
+          print(`${loc.id === active?.id ? "* " : "  "}${formatClockLine(loc, now)}`);
+        }
+        return;
+      }
+      const offset = parseGmtOffset(first);
       if (offset === null) {
-        print("Usage: gmt <offset> [--switch] · e.g. gmt 7, gmt -5, gmt 5:30 --switch", "error");
+        print("Usage: gmt | gmt --list | gmt <offset> [--switch] · e.g. gmt 7, gmt -5, gmt 5:30 --switch", "error");
         return;
       }
       const flag = args[1];
@@ -117,10 +190,7 @@ export function setupTerminal(actions) {
         return;
       }
       const now = new Date();
-      for (const loc of matches) {
-        const t = formatLocationTime(now, loc);
-        print(`${t.offsetLabel} · ${loc.name} — ${t.time} · ${t.date}`);
-      }
+      for (const loc of matches) print(formatClockLine(loc, now));
       if (flag === "--switch") {
         const loc = actions.worldClock.switchByOffset(offset);
         if (loc) print(`Clock card switched to ${formatGmtOffset(offset)} · ${loc.name}.`);
@@ -130,7 +200,11 @@ export function setupTerminal(actions) {
       actions.toggleCursor();
       print("Dev cursor toggled.");
     },
-    cat() {
+    cat(args) {
+      if (args.length) {
+        print(`🐈 The cat is sitting on ${args.join(" ")} — can't read it right now.`);
+        return;
+      }
       const on = actions.toggleCat();
       print(on ? "Cat is back on the prowl." : "Cat tucked away (toggle it again from search).");
     },
@@ -171,8 +245,14 @@ export function setupTerminal(actions) {
 
   const run = (raw) => {
     const [name, ...args] = raw.split(/\s+/);
-    const command = commands[name.toLowerCase()];
+    const key = name.toLowerCase();
+    const command = commands[key];
     if (!command) {
+      const egg = key === "neofetch" ? () => neofetchOutput() : SHELL_EGGS[key];
+      if (egg) {
+        printLines(egg(raw, args));
+        return;
+      }
       print(`command not found: ${name} — type 'help'`, "error");
       return;
     }
