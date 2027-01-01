@@ -42,7 +42,7 @@ async function init() {
   const { closeRight } = setupDrawers();
   setupScrollToTop();
   setupPawTrail();
-  setupWorldClock();
+  const worldClock = setupWorldClock();
   setupAstroWidgets();
 
   let focusActive = false;
@@ -111,6 +111,7 @@ async function init() {
     openSnake: openSnakeGame,
     openCatRun: openCatRunGame,
     openMines: openMinesGame,
+    worldClock,
     toggleCursor: cursor.toggle,
     toggleCat: cat.toggle,
     isFocusActive,

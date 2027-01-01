@@ -1,6 +1,7 @@
 import { byId, setupModal } from "./utils.js";
 import { getMoonPhase, getSunTimes, formatWibClock, getYearProgress } from "./astro.js";
 import { formatWib } from "./devtools.js";
+import { formatGmtOffset, formatLocationTime } from "./worldclock.js";
 
 const THEMES = ["midnight", "tokyo", "catppuccin", "amber"];
 
@@ -14,6 +15,14 @@ export function isTerminalShortcut(e) {
       !e.isComposing &&
       (e.code === "Backquote" || e.key === "`")
   );
+}
+
+export function parseGmtOffset(raw) {
+  const m = /^([+-]?\d{1,2})(?::([0-5]\d))?$/.exec(String(raw ?? "").trim());
+  if (!m) return null;
+  const sign = m[1].startsWith("-") ? -1 : 1;
+  const minutes = sign * (Math.abs(Number(m[1])) * 60 + Number(m[2] || 0));
+  return minutes >= -720 && minutes <= 840 ? minutes : null;
 }
 
 export function setupTerminal(actions) {
@@ -45,7 +54,7 @@ export function setupTerminal(actions) {
   const commands = {
     help() {
       print(
-        "Commands: help, clear, theme [midnight|tokyo|catppuccin|amber], lofi, typing, pomo, toolbox, sketch, snake, catrun, mines, cursor, cat, quote, surprise, bookmark, moon, sun, year, date, whoami, exit"
+        "Commands: help, clear, theme [midnight|tokyo|catppuccin|amber], lofi, typing, pomo, toolbox, sketch, snake, catrun, mines, gmt [offset] [--switch], cursor, cat, quote, surprise, bookmark, moon, sun, year, date, whoami, exit"
       );
     },
     clear() {
@@ -90,6 +99,32 @@ export function setupTerminal(actions) {
     },
     mines() {
       openGame(actions.openMines);
+    },
+    gmt(args) {
+      const offset = parseGmtOffset(args[0]);
+      if (offset === null) {
+        print("Usage: gmt <offset> [--switch] · e.g. gmt 7, gmt -5, gmt 5:30 --switch", "error");
+        return;
+      }
+      const flag = args[1];
+      if (flag && flag !== "--switch") {
+        print(`Unknown option: ${flag} (only --switch is supported)`, "error");
+        return;
+      }
+      const matches = actions.worldClock?.findByOffset(offset) || [];
+      if (!matches.length) {
+        print(`No saved location at ${formatGmtOffset(offset)}. Add one from the world clock modal.`, "error");
+        return;
+      }
+      const now = new Date();
+      for (const loc of matches) {
+        const t = formatLocationTime(now, loc);
+        print(`${t.offsetLabel} · ${loc.name} — ${t.time} · ${t.date}`);
+      }
+      if (flag === "--switch") {
+        const loc = actions.worldClock.switchByOffset(offset);
+        if (loc) print(`Clock card switched to ${formatGmtOffset(offset)} · ${loc.name}.`);
+      }
     },
     cursor() {
       actions.toggleCursor();

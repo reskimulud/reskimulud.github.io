@@ -37,7 +37,7 @@ import { createMinesweeper, revealCell, toggleFlag } from "../js/minesweeper.js"
 import { clampCatX, pickDirection, pickTargetX, pickRestState, CAT_WIDTH } from "../js/cat.js";
 import { filterSearchItems, isSearchShortcut } from "../js/search.js";
 import { usesCommandKey, searchShortcutHint } from "../js/utils.js";
-import { isTerminalShortcut } from "../js/terminal.js";
+import { isTerminalShortcut, parseGmtOffset } from "../js/terminal.js";
 import { stepSnake, pickFood, snakeSpeedMs, SNAKE_DIRS, SNAKE_GRID } from "../js/snake.js";
 import {
   BASE_SPEED,
@@ -282,6 +282,18 @@ assert.equal(isTerminalShortcut({ ctrlKey: true, repeat: true, code: "Backquote"
 assert.equal(isTerminalShortcut({ ctrlKey: true, isComposing: true, code: "Backquote", key: "`" }), false);
 assert.equal(isTerminalShortcut({ ctrlKey: true, code: "KeyT", key: "t" }), false);
 assert.equal(isTerminalShortcut({ ctrlKey: true, key: "`" }), true, "falls back to key when code is absent");
+
+assert.equal(parseGmtOffset("7"), 420);
+assert.equal(parseGmtOffset("+2"), 120);
+assert.equal(parseGmtOffset("-5"), -300);
+assert.equal(parseGmtOffset("0"), 0);
+assert.equal(parseGmtOffset("5:30"), 330);
+assert.equal(parseGmtOffset("-0:30"), -30);
+assert.equal(parseGmtOffset("14"), 840);
+assert.equal(parseGmtOffset("15"), null);
+assert.equal(parseGmtOffset("5:60"), null);
+assert.equal(parseGmtOffset("abc"), null);
+assert.equal(parseGmtOffset(""), null);
 
 // --- Snake logic ---
 const startSnake = [

@@ -269,4 +269,17 @@ export function setupWorldClock() {
 
   renderClock();
   setInterval(renderClock, 1000);
+
+  return {
+    findByOffset: (offsetMinutes) =>
+      allLocations().filter((loc) => getLocationOffset(loc, new Date()) === offsetMinutes),
+    switchByOffset: (offsetMinutes) => {
+      const loc = allLocations().find(
+        (item) => getLocationOffset(item, new Date()) === offsetMinutes
+      );
+      if (!loc) return null;
+      setActive(loc.id);
+      return loc;
+    },
+  };
 }
