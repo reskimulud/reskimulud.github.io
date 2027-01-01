@@ -86,7 +86,7 @@ export function setupSearch(actions) {
     const tools = [
       { title: "Open Pomodoro Timer", subtitle: "Focus, short and long break presets", icon: "🍅", keywords: "timer focus break", run: actions.openPomodoro },
       { title: "Open Mini Typing Test", subtitle: "Measure WPM and accuracy", icon: "⌨️", keywords: "wpm speed keyboard", run: actions.openTyping, game: true },
-      { title: "Open Dev Toolbox", subtitle: "Timestamp, Base64/URL codec, UUID v4", icon: "🧰", keywords: "unix base64 uuid converter", run: actions.openToolbox },
+      { title: "Open Dev Toolbox", subtitle: "Timestamp, codec, UUID, JSON, JWT, hash, color", icon: "🧰", keywords: "unix base64 uuid converter json jwt hash color hex rgb hsl", run: actions.openToolbox },
       { title: "Open Mini Terminal", subtitle: "Allowlisted shell-like commands", icon: ">_", keywords: "shell cmd console command", run: actions.openTerminal },
       { title: "Open Pixel Sketchpad", subtitle: "16×16 pixel drawing with PNG export", icon: "🎨", keywords: "draw pixel art canvas", run: actions.openSketch, game: true },
       { title: "Open Retro Snake", subtitle: "Classic LCD snake mini game", icon: "🐍", keywords: "game ular classic retro snake", run: actions.openSnake, game: true },

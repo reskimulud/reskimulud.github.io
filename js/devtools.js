@@ -46,6 +46,93 @@ export async function sha256Hex(text) {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+const clampColor = (n) => Math.min(255, Math.max(0, Math.round(n)));
+
+export function rgbToHex({ r, g, b }) {
+  return `#${[r, g, b].map((v) => clampColor(v).toString(16).padStart(2, "0")).join("")}`;
+}
+
+export function hslToRgb({ h, s, l }) {
+  const hh = (((h % 360) + 360) % 360) / 360;
+  const ss = Math.min(100, Math.max(0, s)) / 100;
+  const ll = Math.min(100, Math.max(0, l)) / 100;
+  if (ss === 0) {
+    const v = clampColor(ll * 255);
+    return { r: v, g: v, b: v };
+  }
+  const q = ll < 0.5 ? ll * (1 + ss) : ll + ss - ll * ss;
+  const p = 2 * ll - q;
+  const hue = (t) => {
+    let x = t;
+    if (x < 0) x += 1;
+    if (x > 1) x -= 1;
+    if (x < 1 / 6) return p + (q - p) * 6 * x;
+    if (x < 1 / 2) return q;
+    if (x < 2 / 3) return p + (q - p) * (2 / 3 - x) * 6;
+    return p;
+  };
+  return {
+    r: clampColor(hue(hh + 1 / 3) * 255),
+    g: clampColor(hue(hh) * 255),
+    b: clampColor(hue(hh - 1 / 3) * 255),
+  };
+}
+
+export function rgbToHsl({ r, g, b }) {
+  const rn = clampColor(r) / 255;
+  const gn = clampColor(g) / 255;
+  const bn = clampColor(b) / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const l = (max + min) / 2;
+  let h = 0;
+  let s = 0;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+    else if (max === gn) h = (bn - rn) / d + 2;
+    else h = (rn - gn) / d + 4;
+    h *= 60;
+  }
+  return { h: Math.round(h) % 360, s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+
+export function parseColor(raw) {
+  const s = String(raw ?? "").trim().toLowerCase();
+  if (!s) return null;
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/.exec(s) || /^([0-9a-f]{6})$/.exec(s);
+  if (hex) {
+    let h = hex[1];
+    if (h.length === 3) h = [...h].map((c) => c + c).join("");
+    return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+  }
+  const rgb = /^rgba?\(\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*(?:[,/]\s*[\d.]+%?\s*)?\)$/.exec(s);
+  if (rgb) {
+    const vals = [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
+    if (vals.some((v) => v > 255)) return null;
+    return { r: vals[0], g: vals[1], b: vals[2] };
+  }
+  const hsl = /^hsla?\(\s*(-?\d+(?:\.\d+)?)(?:deg)?\s*[, ]\s*(\d+(?:\.\d+)?)%\s*[, ]\s*(\d+(?:\.\d+)?)%\s*(?:[,/]\s*[\d.]+%?\s*)?\)$/.exec(s);
+  if (hsl) return hslToRgb({ h: Number(hsl[1]), s: Number(hsl[2]), l: Number(hsl[3]) });
+  return null;
+}
+
+function relativeLuminance({ r, g, b }) {
+  const [rn, gn, bn] = [r, g, b].map((v) => {
+    const c = clampColor(v) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * rn + 0.7152 * gn + 0.0722 * bn;
+}
+
+export function contrastRatio(a, b) {
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  const [hi, lo] = la > lb ? [la, lb] : [lb, la];
+  return Number(((hi + 0.05) / (lo + 0.05)).toFixed(2));
+}
+
 export function parseUnixInput(raw) {
   const s = String(raw ?? "").trim();
   if (!/^-?\d{1,16}$/.test(s)) return null;
@@ -263,6 +350,55 @@ export function setupDevToolbox() {
   hashInput.addEventListener("input", renderHash);
   byId("hash-copy-btn").addEventListener("click", () => copyOut(hashOut));
   renderHash();
+
+  // Color converter
+  const colorInput = byId("color-input");
+  const colorPicker = byId("color-picker");
+  const colorSwatch = byId("color-swatch");
+  const colorOut = byId("color-out");
+  let currentHex = "";
+  const renderColor = () => {
+    const rgb = parseColor(colorInput.value);
+    if (!rgb) {
+      currentHex = "";
+      colorSwatch.style.background = "transparent";
+      colorOut.textContent = colorInput.value.trim()
+        ? "Not a valid HEX, RGB, or HSL color."
+        : "Enter a color to convert.";
+      return;
+    }
+    currentHex = rgbToHex(rgb);
+    const hsl = rgbToHsl(rgb);
+    colorSwatch.style.background = currentHex;
+    colorPicker.value = currentHex;
+    const white = contrastRatio(rgb, { r: 255, g: 255, b: 255 });
+    const black = contrastRatio(rgb, { r: 0, g: 0, b: 0 });
+    colorOut.textContent = [
+      `HEX: ${currentHex}`,
+      `RGB: rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`,
+      `HSL: hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`,
+      `Contrast: ${white}:1 vs white · ${black}:1 vs black`,
+    ].join("\n");
+  };
+  colorInput.addEventListener("input", renderColor);
+  colorPicker.addEventListener("input", () => {
+    colorInput.value = colorPicker.value;
+    renderColor();
+  });
+  byId("color-copy-btn").addEventListener("click", async () => {
+    if (!currentHex) {
+      showToast("Enter a valid color first.");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(currentHex);
+      showToast(`Copied ${currentHex}`);
+    } catch {
+      showToast("Copy failed.");
+    }
+  });
+  colorInput.value = "#38bdf8";
+  renderColor();
 
   return {
     open: () => {

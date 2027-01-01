@@ -1053,6 +1053,9 @@
           <button type="button" class="tool-tab-btn" data-tool="hash" role="tab" aria-selected="false">
             SHA-256
           </button>
+          <button type="button" class="tool-tab-btn" data-tool="color" role="tab" aria-selected="false">
+            Color
+          </button>
         </div>
 
         <div class="tool-pane" data-pane="timestamp">
@@ -1168,6 +1171,26 @@
             <button type="button" id="hash-copy-btn" class="chip-btn">Copy hash</button>
           </div>
           <output id="hash-out" class="tool-output">…</output>
+        </div>
+
+        <div class="tool-pane hidden" data-pane="color">
+          <label class="tool-label" for="color-input">HEX / RGB / HSL</label>
+          <div class="tool-row">
+            <input
+              type="text"
+              id="color-input"
+              class="tool-input"
+              placeholder="#38bdf8"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <input type="color" id="color-picker" class="color-picker" value="#38bdf8" aria-label="Pick a color" />
+          </div>
+          <div id="color-swatch" class="tool-swatch" aria-hidden="true"></div>
+          <output id="color-out" class="tool-output">Enter a color to convert.</output>
+          <div class="tool-btn-row">
+            <button type="button" id="color-copy-btn" class="chip-btn">Copy HEX</button>
+          </div>
         </div>
       </div>
     </div>

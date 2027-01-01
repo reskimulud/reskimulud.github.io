@@ -27,6 +27,11 @@ import {
   decodeJwt,
   parseIsoDate,
   sha256Hex,
+  parseColor,
+  rgbToHex,
+  rgbToHsl,
+  hslToRgb,
+  contrastRatio,
 } from "../js/devtools.js";
 import { clampCatX, pickDirection, pickTargetX, pickRestState, CAT_WIDTH } from "../js/cat.js";
 import { filterSearchItems, isSearchShortcut } from "../js/search.js";
@@ -202,6 +207,18 @@ assert.equal(parseIsoDate(""), null);
 
 assert.equal(await sha256Hex("abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
 assert.equal(await sha256Hex(""), "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+
+assert.deepEqual(parseColor("#fff"), { r: 255, g: 255, b: 255 });
+assert.deepEqual(parseColor("#38bdf8"), { r: 56, g: 189, b: 248 });
+assert.deepEqual(parseColor("rgb(56, 189, 248)"), { r: 56, g: 189, b: 248 });
+assert.deepEqual(parseColor("hsl(0, 100%, 50%)"), { r: 255, g: 0, b: 0 });
+assert.equal(parseColor("#12345"), null);
+assert.equal(parseColor("rgb(300, 0, 0)"), null);
+assert.equal(rgbToHex({ r: 56, g: 189, b: 248 }), "#38bdf8");
+assert.deepEqual(rgbToHsl({ r: 56, g: 189, b: 248 }), { h: 199, s: 93, l: 60 });
+assert.deepEqual(rgbToHsl({ r: 255, g: 255, b: 255 }), { h: 0, s: 0, l: 100 });
+assert.deepEqual(hslToRgb({ h: 120, s: 100, l: 25 }), { r: 0, g: 128, b: 0 });
+assert.equal(contrastRatio({ r: 255, g: 255, b: 255 }, { r: 0, g: 0, b: 0 }), 21);
 
 // --- Cat helpers ---
 assert.equal(clampCatX(-5, 400), 4);
