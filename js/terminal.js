@@ -45,7 +45,7 @@ export function setupTerminal(actions) {
   const commands = {
     help() {
       print(
-        "Commands: help, clear, theme [midnight|tokyo|catppuccin|amber], lofi, typing, pomo, toolbox, sketch, snake, catrun, cursor, cat, quote, surprise, bookmark, moon, sun, year, date, whoami, exit"
+        "Commands: help, clear, theme [midnight|tokyo|catppuccin|amber], lofi, typing, pomo, toolbox, sketch, snake, catrun, mines, cursor, cat, quote, surprise, bookmark, moon, sun, year, date, whoami, exit"
       );
     },
     clear() {
@@ -87,6 +87,9 @@ export function setupTerminal(actions) {
     },
     catrun() {
       openGame(actions.openCatRun);
+    },
+    mines() {
+      openGame(actions.openMines);
     },
     cursor() {
       actions.toggleCursor();

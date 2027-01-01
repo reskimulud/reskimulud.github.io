@@ -91,6 +91,7 @@ export function setupSearch(actions) {
       { title: "Open Pixel Sketchpad", subtitle: "16×16 pixel drawing with PNG export", icon: "🎨", keywords: "draw pixel art canvas", run: actions.openSketch, game: true },
       { title: "Open Retro Snake", subtitle: "Classic LCD snake mini game", icon: "🐍", keywords: "game ular classic retro snake", run: actions.openSnake, game: true },
       { title: "Open Cat Run", subtitle: "Pixel endless runner with cat obstacles", icon: "🐈", keywords: "game kucing dino runner lompat", run: actions.openCatRun, game: true },
+      { title: "Open Minesweeper", subtitle: "9×9 retro minesweeper with flag mode", icon: "💣", keywords: "game bom ranjau mines minesweeper puzzle", run: actions.openMines, game: true },
       { title: "Toggle Lofi Radio", subtitle: "laut.fm stream with now-playing metadata", icon: "🎧", keywords: "music audio stream", run: actions.toggleLofi },
       { title: "Toggle Dev Cursor", subtitle: "Pixel cursor for desktop pointer", icon: "🖱️", keywords: "pointer style", run: actions.toggleCursor },
       { title: "Toggle Cat", subtitle: "Show or hide the wandering cat", icon: "🐈", keywords: "kucing mascot pet", run: actions.toggleCat },

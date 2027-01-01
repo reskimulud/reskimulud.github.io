@@ -204,6 +204,7 @@
               <button type="button" id="open-sketch-btn" class="chip-btn">🎨 Pixel Pad</button>
               <button type="button" id="open-snake-btn" class="chip-btn">🐍 Snake</button>
               <button type="button" id="open-catrun-btn" class="chip-btn">🐈 Cat Run</button>
+              <button type="button" id="open-mines-btn" class="chip-btn">💣 Minesweeper</button>
               <button type="button" id="surprise-btn" class="chip-btn">🎲 Surprise Me</button>
             </div>
           </div>
@@ -1332,6 +1333,30 @@
           <button type="button" id="catrun-duck-btn" class="chip-btn">Duck</button>
         </div>
         <p class="catrun-hint">Space / ↑ jump · ↓ duck · P pause · Enter start/restart</p>
+      </div>
+    </div>
+
+    <!-- Minesweeper Mini Game -->
+    <div id="mines-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Minesweeper mini game">
+      <div class="cmd-dialog tool-dialog mines-dialog">
+        <div class="modal-head">
+          <div>
+            <span class="card-label">RETRO GRID</span>
+            <h3 class="modal-title">Minesweeper</h3>
+          </div>
+          <button type="button" id="mines-close" class="copy-btn">ESC</button>
+        </div>
+        <div class="mines-hud">
+          <span>💣 <strong id="mines-left">10</strong></span>
+          <span>⏱ <strong id="mines-timer">000</strong></span>
+          <span>BEST <strong id="mines-best">—</strong></span>
+        </div>
+        <div id="mines-board" class="mines-board" role="grid" aria-label="Minesweeper board"></div>
+        <p id="mines-status" class="mines-status">First click is always safe · right-click or flag mode to mark</p>
+        <div class="mines-actions">
+          <button type="button" id="mines-new-btn" class="primary-btn">New Game</button>
+          <button type="button" id="mines-flag-btn" class="chip-btn" aria-pressed="false">🚩 Flag Mode</button>
+        </div>
       </div>
     </div>
 

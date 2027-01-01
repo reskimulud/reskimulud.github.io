@@ -16,11 +16,18 @@ import { setupTerminal } from "./terminal.js";
 import { setupSketchpad } from "./sketch.js";
 import { setupSnake } from "./snake.js";
 import { setupCatRun } from "./catrun.js";
+import { setupMinesweeper } from "./minesweeper.js";
 import { setupSearch } from "./search.js";
 import { setupCat } from "./cat.js";
 
 const GAME_LOCKED_MESSAGE = "Games are locked during Pomodoro focus mode.";
-const GAME_BUTTON_IDS = ["open-typing-btn", "open-sketch-btn", "open-snake-btn", "open-catrun-btn"];
+const GAME_BUTTON_IDS = [
+  "open-typing-btn",
+  "open-sketch-btn",
+  "open-snake-btn",
+  "open-catrun-btn",
+  "open-mines-btn",
+];
 
 async function init() {
   try {
@@ -43,6 +50,7 @@ async function init() {
   let sketch;
   let snake;
   let catrun;
+  let mines;
   let cat;
 
   const setGameButtonsLocked = (locked) => {
@@ -70,6 +78,7 @@ async function init() {
       sketch?.close();
       snake?.close();
       catrun?.close();
+      mines?.close();
     }
     cat?.setFocus(focusActive);
   };
@@ -82,12 +91,14 @@ async function init() {
   sketch = setupSketchpad();
   snake = setupSnake();
   catrun = setupCatRun();
+  mines = setupMinesweeper();
   cat = setupCat();
 
   const openTypingGame = guardGame(typing.openModal);
   const openSketchGame = guardGame(sketch.open);
   const openSnakeGame = guardGame(snake.open);
   const openCatRunGame = guardGame(catrun.open);
+  const openMinesGame = guardGame(mines.open);
   const isFocusActive = () => focusActive;
 
   const terminal = setupTerminal({
@@ -99,6 +110,7 @@ async function init() {
     openSketch: openSketchGame,
     openSnake: openSnakeGame,
     openCatRun: openCatRunGame,
+    openMines: openMinesGame,
     toggleCursor: cursor.toggle,
     toggleCat: cat.toggle,
     isFocusActive,
@@ -115,6 +127,7 @@ async function init() {
     openSketch: openSketchGame,
     openSnake: openSnakeGame,
     openCatRun: openCatRunGame,
+    openMines: openMinesGame,
     toggleLofi: lofi.toggle,
     toggleCursor: cursor.toggle,
     toggleCat: cat.toggle,
@@ -127,6 +140,7 @@ async function init() {
   byId("open-sketch-btn").addEventListener("click", openSketchGame);
   byId("open-snake-btn").addEventListener("click", openSnakeGame);
   byId("open-catrun-btn").addEventListener("click", openCatRunGame);
+  byId("open-mines-btn").addEventListener("click", openMinesGame);
   byId("open-terminal-btn").addEventListener("click", () => terminal.open());
   byId("open-terminal-panel-btn").addEventListener("click", () => terminal.open());
   setupEasterEggs({ meow: cat.meow, openSnake: openSnakeGame });

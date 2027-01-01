@@ -33,6 +33,7 @@ import {
   hslToRgb,
   contrastRatio,
 } from "../js/devtools.js";
+import { createMinesweeper, revealCell, toggleFlag } from "../js/minesweeper.js";
 import { clampCatX, pickDirection, pickTargetX, pickRestState, CAT_WIDTH } from "../js/cat.js";
 import { filterSearchItems, isSearchShortcut } from "../js/search.js";
 import { usesCommandKey, searchShortcutHint } from "../js/utils.js";
@@ -215,7 +216,7 @@ assert.deepEqual(parseColor("hsl(0, 100%, 50%)"), { r: 255, g: 0, b: 0 });
 assert.equal(parseColor("#12345"), null);
 assert.equal(parseColor("rgb(300, 0, 0)"), null);
 assert.equal(rgbToHex({ r: 56, g: 189, b: 248 }), "#38bdf8");
-assert.deepEqual(rgbToHsl({ r: 56, g: 189, b: 248 }), { h: 199, s: 93, l: 60 });
+assert.deepEqual(rgbToHsl({ r: 56, g: 189, b: 248 }), { h: 198, s: 93, l: 60 });
 assert.deepEqual(rgbToHsl({ r: 255, g: 255, b: 255 }), { h: 0, s: 0, l: 100 });
 assert.deepEqual(hslToRgb({ h: 120, s: 100, l: 25 }), { r: 0, g: 128, b: 0 });
 assert.equal(contrastRatio({ r: 255, g: 255, b: 255 }, { r: 0, g: 0, b: 0 }), 21);
@@ -324,6 +325,47 @@ assert.equal(snakeSpeedMs(3), 200, "starts slower");
 assert.ok(snakeSpeedMs(10) < snakeSpeedMs(3), "speeds up as snake grows");
 assert.ok(snakeSpeedMs(3) - snakeSpeedMs(4) <= 4, "speed increase is gradual");
 assert.equal(snakeSpeedMs(100), 105, "speed capped");
+
+// --- Minesweeper logic ---
+const seededRng = (seed) => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const ms = createMinesweeper();
+assert.equal(ms.cells.length, 81);
+assert.equal(revealCell(ms, 40, seededRng(1)).status, "playing");
+assert.equal(ms.cells.filter((c) => c.mine).length, 10);
+for (const i of [30, 31, 32, 39, 40, 41, 48, 49, 50]) {
+  assert.equal(ms.cells[i].mine, false, "first click and its neighbors are safe");
+}
+assert.equal(ms.cells[40].revealed, true);
+
+const flagged = createMinesweeper();
+toggleFlag(flagged, 5);
+assert.equal(flagged.cells[5].flagged, true);
+assert.equal(flagged.flags, 1);
+revealCell(flagged, 5, () => 0);
+assert.equal(flagged.status, "ready", "flagged cell cannot be revealed");
+toggleFlag(flagged, 5);
+assert.equal(flagged.flags, 0);
+
+const lostGame = createMinesweeper(2, 2, 1);
+revealCell(lostGame, 0, () => 0);
+assert.equal(lostGame.status, "playing");
+assert.equal(lostGame.cells[1].mine, true);
+revealCell(lostGame, 1);
+assert.equal(lostGame.status, "lost");
+assert.equal(lostGame.cells[1].revealed, true);
+
+const wonGame = createMinesweeper(3, 3, 1);
+revealCell(wonGame, 8, () => 0);
+assert.equal(wonGame.cells[0].mine, true);
+assert.equal(wonGame.status, "won");
+assert.equal(wonGame.cells.filter((c) => c.revealed).length, 8);
+toggleFlag(wonGame, 0);
+assert.equal(wonGame.cells[0].flagged, false, "no flags after game over");
 
 // --- Cat Run logic ---
 assert.equal(speedForTime(0), BASE_SPEED);
