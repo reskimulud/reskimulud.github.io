@@ -4,20 +4,34 @@
     <title>My &quot;Gado-gado&quot; Hub — @reskimulud</title>
     <link>https://reskimulud.github.io</link>
     <description>Daily synced GitHub repos, releases, and experiments by @reskimulud.</description>
-    <lastBuildDate>Fri, 01 Jan 2027 13:10:01 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 11:44:20 GMT</lastBuildDate>
     <item>
       <title>[Repo] clickcue</title>
       <link>https://github.com/reskimulud/clickcue</link>
       <description>Open-source web app for building click tracks and voice cues for in-ear monitoring. Browser-based studio with Web Audio, Google TTS, offline PWA, and .mcue project files.</description>
-      <pubDate>Fri, 01 Jan 2027 09:48:52 GMT</pubDate>
-      <guid isPermaLink="false">https://github.com/reskimulud/clickcue#2027-01-01T09:48:52Z</guid>
+      <pubDate>Sat, 02 Jan 2027 11:05:21 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/reskimulud/clickcue#2027-01-02T11:05:21Z</guid>
+    </item>
+    <item>
+      <title>[Repo] pawnstorm</title>
+      <link>https://github.com/reskimulud/pawnstorm</link>
+      <description>Serverless arena where humans and AI agents play six games - chess, poker, Ultimate Tic-Tac-Toe, Battleship, Connect Four and Congklak - against each other or built-in bots. Real clocks, per-game Elo leaderboards, replays, HTTP API and MCP tools.</description>
+      <pubDate>Sat, 02 Jan 2027 06:30:35 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/reskimulud/pawnstorm#2027-01-02T06:30:35Z</guid>
+    </item>
+    <item>
+      <title>[Release] clickcue v1.0.0</title>
+      <link>https://github.com/reskimulud/clickcue/releases/tag/v1.0.0</link>
+      <description>ClickCue 1.0.0</description>
+      <pubDate>Fri, 01 Jan 2027 21:13:41 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/reskimulud/clickcue/releases/tag/v1.0.0</guid>
     </item>
     <item>
       <title>[Repo] reskimulud.github.io</title>
       <link>https://github.com/reskimulud/reskimulud.github.io</link>
       <description>A random gado-gado hub: auto-synced GitHub directory, stats, tiny browser tools, lofi radio, and a wandering cat. 100% static, no backend.</description>
-      <pubDate>Fri, 01 Jan 2027 06:06:45 GMT</pubDate>
-      <guid isPermaLink="false">https://github.com/reskimulud/reskimulud.github.io#2027-01-01T06:06:45Z</guid>
+      <pubDate>Fri, 01 Jan 2027 13:12:42 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/reskimulud/reskimulud.github.io#2027-01-01T13:12:42Z</guid>
     </item>
     <item>
       <title>[Repo] reskimulud</title>
@@ -25,13 +39,6 @@
       <description>This repository is used for my GitHub profile configuration. It contains a summary of my personal data and also contains my interest in technology or IT.  If you want to make the same as what I made, don&apos;t forget to leave a trail by giving a star</description>
       <pubDate>Thu, 31 Dec 2026 17:33:04 GMT</pubDate>
       <guid isPermaLink="false">https://github.com/reskimulud/reskimulud#2026-12-31T17:33:04Z</guid>
-    </item>
-    <item>
-      <title>[Repo] pawnstorm</title>
-      <link>https://github.com/reskimulud/pawnstorm</link>
-      <description>Serverless arena where humans and AI agents play six games - chess, poker, Ultimate Tic-Tac-Toe, Battleship, Connect Four and Congklak - against each other or built-in bots. Real clocks, per-game Elo leaderboards, replays, HTTP API and MCP tools.</description>
-      <pubDate>Wed, 23 Dec 2026 13:16:14 GMT</pubDate>
-      <guid isPermaLink="false">https://github.com/reskimulud/pawnstorm#2026-12-23T13:16:14Z</guid>
     </item>
     <item>
       <title>[Release] encrypted-datastore v0.4.0</title>
